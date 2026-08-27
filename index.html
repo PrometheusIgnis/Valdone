@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Syndicate — Personnel Roster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#3F4A2C;
+    --olive-dark:#262E1B;
+    --khaki:#C7B888;
+    --sand:#EDE6D0;
+    --rust:#B5502B;
+    --steel:#5B6355;
+    --ink:#17190F;
+    --line: rgba(237,230,208,0.16);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:var(--ink);
+    color:var(--sand);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(ellipse 480px 340px at 5% -8%, rgba(63,74,44,0.85), transparent 62%),
+      radial-gradient(ellipse 420px 380px at 96% 10%, rgba(91,99,85,0.55), transparent 58%),
+      radial-gradient(ellipse 520px 400px at 15% 55%, rgba(38,46,27,0.7), transparent 60%),
+      radial-gradient(ellipse 460px 360px at 85% 95%, rgba(63,74,44,0.6), transparent 55%),
+      radial-gradient(ellipse 300px 260px at 50% 30%, rgba(181,80,43,0.08), transparent 60%);
+    background-attachment:fixed;
+  }
+
+  /* grit / grain texture on the whole page */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image:repeating-linear-gradient(45deg, var(--sand) 0 2px, transparent 2px 22px);
+    z-index:0;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.4;
+    background-image:radial-gradient(circle, rgba(0,0,0,0.55) 0.6px, transparent 0.6px);
+    background-size:3px 3px;
+    z-index:0;
+    mix-blend-mode:multiply;
+  }
+
+  header, main, footer{ position:relative; z-index:1; }
+
+  /* ---------- HEADER / BRIEFING STRIP ---------- */
+  header{
+    max-width:960px;
+    margin:0 auto;
+    padding:44px 24px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+  }
+
+  .stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.2em;
+    color:var(--rust);
+    border:2px solid var(--rust);
+    padding:4px 10px;
+    transform:rotate(-2deg);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    box-shadow:0 0 0 1px rgba(181,80,43,0.25);
+  }
+  .stamp::before{ content:"◆"; font-size:8px; }
+
+  h1{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:clamp(42px, 8.5vw, 76px);
+    line-height:0.88;
+    letter-spacing:0.005em;
+    text-transform:uppercase;
+    -webkit-text-stroke:1.5px rgba(237,230,208,0.15);
+    text-shadow:3px 3px 0 rgba(0,0,0,0.35);
+  }
+  h1 span{
+    color:var(--khaki);
+    -webkit-text-stroke:1.5px rgba(23,25,15,0.4);
+  }
+
+  .subtitle{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--khaki);
+    margin-top:14px;
+    letter-spacing:0.06em;
+    max-width:460px;
+    font-weight:700;
+  }
+
+  .qr-block{
+    text-align:center;
+    flex-shrink:0;
+  }
+  .qr-frame{
+    background:var(--sand);
+    padding:8px;
+    border:3px solid var(--khaki);
+    display:inline-block;
+    line-height:0;
+    box-shadow:4px 4px 0 rgba(181,80,43,0.3);
+  }
+  #qrcode{ width:100px; height:100px; }
+  .qr-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--khaki);
+    margin-top:9px;
+    font-weight:700;
+  }
+
+  /* hazard stripe divider */
+  .hazard{
+    max-width:960px;
+    margin:32px auto 0;
+    height:8px;
+    background-image:repeating-linear-gradient(-45deg, var(--rust) 0 14px, var(--ink) 14px 28px);
+    opacity:0.85;
+  }
+
+  /* ---------- LEADER CARD (featured) ---------- */
+  .leader{
+    position:relative;
+    background:linear-gradient(155deg, #414D2C, #202815);
+    border:2px solid var(--khaki);
+    padding:30px 28px 26px;
+    margin-bottom:36px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+    box-shadow:6px 6px 0 rgba(0,0,0,0.3);
+  }
+  .leader::before{
+    content:"";
+    position:absolute;
+    top:-10px;
+    left:28px;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2.5px solid var(--khaki);
+  }
+  .leader::after{
+    content:"";
+    position:absolute;
+    top:12px; right:14px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--ink);
+    box-shadow:0 0 0 2px rgba(199,184,136,0.5);
+  }
+  .leader-star{
+    font-family:'Anton', sans-serif;
+    font-size:40px;
+    color:var(--rust);
+    flex-shrink:0;
+    line-height:1;
+    text-shadow:2px 2px 0 rgba(0,0,0,0.35);
+  }
+  .leader-info{ flex:1; }
+  .leader-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--khaki);
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  .leader-name{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:30px;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .leader-name .flag{
+    height:0.5em;
+    width:auto;
+    vertical-align:middle;
+    margin-left:6px;
+    border-radius:2px;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.3);
+  }
+  .leader-role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--rust);
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-top:5px;
+  }
+  .leader-bio{
+    font-size:13.5px;
+    color:#C9CFB9;
+    line-height:1.55;
+    margin-top:11px;
+  }
+
+  @media (max-width:560px){
+    .leader{ flex-direction:column; align-items:flex-start; gap:14px; }
+  }
+
+  /* ---------- GRID ---------- */
+  main{
+    max-width:960px;
+    margin:0 auto;
+    padding:44px 24px 100px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:20px;
+  }
+
+  /* ---------- DOG-TAG CARD (signature element) ---------- */
+  .badge{
+    position:relative;
+    background:linear-gradient(155deg, #2E3722, #1A2013);
+    border:1.5px solid var(--line);
+    padding:28px 22px 22px;
+    overflow:visible;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow:3px 3px 0 rgba(0,0,0,0.25);
+  }
+  .badge:hover{
+    transform:translate(-2px,-4px);
+    border-color:var(--rust);
+    box-shadow:6px 8px 0 rgba(0,0,0,0.3);
+  }
+  /* dog-tag hole punch */
+  .badge::before{
+    content:"";
+    position:absolute;
+    top:-9px;
+    left:22px;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--ink);
+    border:2px solid var(--khaki);
+  }
+
+  .badge-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--khaki);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:700;
+  }
+
+  .rank-bar{
+    height:4px;
+    width:38px;
+    background:var(--rust);
+    margin:15px 0 12px;
+    clip-path:polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+  }
+
+  .name{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    font-size:23px;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+  }
+  .flag{
+    height:0.62em;
+    width:auto;
+    vertical-align:middle;
+    margin-left:4px;
+    border-radius:2px;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.3);
+  }
+  .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--rust);
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-weight:700;
+  }
+  .bio{
+    font-size:13.5px;
+    color:#B9BFA9;
+    line-height:1.55;
+    margin-top:13px;
+  }
+
+  footer{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px 48px;
+    color:var(--steel);
+    font-size:11.5px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  footer::before{
+    content:"";
+    width:16px; height:2px;
+    background:var(--rust);
+    display:inline-block;
+  }
+
+  @media (max-width:560px){
+    header{ flex-direction:column; align-items:flex-start; }
+    .qr-block{ align-self:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="stamp">Classified / Personnel</div>
+    <h1>2 <span>Syndicate</span></h1>
+    <p class="subtitle">OPERATION: TEAM INTRODUCTION — SCAN QR CODE FOR FILE ACCESS</p>
+  </div>
+  <div class="qr-block">
+    <div class="qr-frame"><div id="qrcode"></div></div>
+    <div class="qr-label">Scan me</div>
+  </div>
+</header>
+
+<div class="hazard"></div>
+
+<main>
+  <div id="leader-slot"></div>
+  <div class="grid" id="team-grid"></div>
+</main>
+
+<footer>2 Syndicate · Personnel File · © <span id="year"></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============================================================
+   EDIT HERE.
+   LEADER: the one person shown in the featured card up top.
+   TEAM: the other members shown in the grid below.
+   rank/role: title, military-style (shown in rust orange)
+   ============================================================ */
+const LEADER = {
+  name: "Algis",
+  role: "Team Leader",
+  bio: "Leads the team and liaises with clients and partners.",
+  flag: "lt"
+};
+
+const TEAM = [
+  { name: "Lukas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Andrius", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Vladislav", rank: "Captain", bio: "Short description of what this person does.", flag: "md" },
+  { name: "Valdas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Justinas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Valdas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Ats", rank: "Captain", bio: "Short description of what this person does.", flag: "ee" },
+  { name: "Renatas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
+  { name: "Vytautas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" }
+];
+/* ============================================================ */
+
+const leaderSlot = document.getElementById('leader-slot');
+leaderSlot.innerHTML = `
+  <div class="leader">
+    <div class="leader-star">&#9733;</div>
+    <div class="leader-info">
+      <div class="leader-id">Leadership</div>
+      <div class="leader-name">${LEADER.name} <img class="flag" src="https://flagcdn.com/w40/${LEADER.flag}.png" alt="${LEADER.flag}"></div>
+      <div class="leader-role">${LEADER.role}</div>
+      <div class="leader-bio">${LEADER.bio}</div>
+    </div>
+  </div>
+`;
+
+const grid = document.getElementById('team-grid');
+TEAM.forEach((m) => {
+  const card = document.createElement('div');
+  card.className = 'badge';
+  card.innerHTML = `
+    <div class="badge-id"><span>2 SYNDICATE</span></div>
+    <div class="rank-bar"></div>
+    <div class="name">${m.name} <img class="flag" src="https://flagcdn.com/w40/${m.flag}.png" alt="${m.flag}"></div>
+    <div class="role">${m.rank}</div>
+    <div class="bio">${m.bio}</div>
+  `;
+  grid.appendChild(card);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* The QR code encodes this page's own URL.
+   Once you publish this page online, the QR code will
+   automatically point to whatever address you see in the browser. */
+new QRCode(document.getElementById("qrcode"), {
+  text: window.location.href,
+  width: 100,
+  height: 100,
+  colorDark: "#17190F",
+  colorLight: "#EDE6D0",
+  correctLevel: QRCode.CorrectLevel.M
+});
+</script>
+
+</body>
+</html>
