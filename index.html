@@ -3,439 +3,580 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2 Syndicate — Personnel Roster</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<title>M101 Fundamentals — Quiz</title>
 <style>
   :root{
-    --olive:#3F4A2C;
-    --olive-dark:#262E1B;
-    --khaki:#C7B888;
-    --sand:#EDE6D0;
-    --rust:#B5502B;
-    --steel:#5B6355;
-    --ink:#17190F;
-    --line: rgba(237,230,208,0.16);
+    --bg: #1b1c16;
+    --panel: #24261d;
+    --line: #3a3c2d;
+    --khaki: #8d8f5f;
+    --khaki-bright: #b7ba82;
+    --cream: #e9e6d8;
+    --muted: #9a9c86;
+    --ok: #6f8f57;
+    --ok-bg: #2a3320;
+    --bad: #a24b3f;
+    --bad-bg: #332019;
   }
-
-  *{ box-sizing:border-box; margin:0; padding:0; }
-
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
   body{
-    background:var(--ink);
-    color:var(--sand);
-    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
     min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    background-image:
-      radial-gradient(ellipse 480px 340px at 5% -8%, rgba(63,74,44,0.85), transparent 62%),
-      radial-gradient(ellipse 420px 380px at 96% 10%, rgba(91,99,85,0.55), transparent 58%),
-      radial-gradient(ellipse 520px 400px at 15% 55%, rgba(38,46,27,0.7), transparent 60%),
-      radial-gradient(ellipse 460px 360px at 85% 95%, rgba(63,74,44,0.6), transparent 55%),
-      radial-gradient(ellipse 300px 260px at 50% 30%, rgba(181,80,43,0.08), transparent 60%);
-    background-attachment:fixed;
+    display:flex;
+    justify-content:center;
+    padding: 40px 20px 80px;
   }
-
-  /* grit / grain texture on the whole page */
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    opacity:0.05;
-    background-image:repeating-linear-gradient(45deg, var(--sand) 0 2px, transparent 2px 22px);
-    z-index:0;
+  .wrap{
+    width:100%;
+    max-width:680px;
   }
-  body::after{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    opacity:0.4;
-    background-image:radial-gradient(circle, rgba(0,0,0,0.55) 0.6px, transparent 0.6px);
-    background-size:3px 3px;
-    z-index:0;
-    mix-blend-mode:multiply;
-  }
-
-  header, main, footer{ position:relative; z-index:1; }
-
-  /* ---------- HEADER / BRIEFING STRIP ---------- */
   header{
-    max-width:960px;
-    margin:0 auto;
-    padding:44px 24px 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
     display:flex;
     justify-content:space-between;
-    align-items:flex-end;
-    gap:24px;
-  }
-
-  .stamp{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:0.2em;
-    color:var(--rust);
-    border:2px solid var(--rust);
-    padding:4px 10px;
-    transform:rotate(-2deg);
-    text-transform:uppercase;
-    margin-bottom:18px;
-    box-shadow:0 0 0 1px rgba(181,80,43,0.25);
-  }
-  .stamp::before{ content:"◆"; font-size:8px; }
-
-  h1{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    font-size:clamp(42px, 8.5vw, 76px);
-    line-height:0.88;
-    letter-spacing:0.005em;
-    text-transform:uppercase;
-    -webkit-text-stroke:1.5px rgba(237,230,208,0.15);
-    text-shadow:3px 3px 0 rgba(0,0,0,0.35);
-  }
-  h1 span{
-    color:var(--khaki);
-    -webkit-text-stroke:1.5px rgba(23,25,15,0.4);
-  }
-
-  .subtitle{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color:var(--khaki);
-    margin-top:14px;
-    letter-spacing:0.06em;
-    max-width:460px;
-    font-weight:700;
-  }
-
-  .qr-block{
-    text-align:center;
-    flex-shrink:0;
-  }
-  .qr-frame{
-    background:var(--sand);
-    padding:8px;
-    border:3px solid var(--khaki);
-    display:inline-block;
-    line-height:0;
-    box-shadow:4px 4px 0 rgba(181,80,43,0.3);
-  }
-  #qrcode{ width:100px; height:100px; }
-  .qr-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    color:var(--khaki);
-    margin-top:9px;
-    font-weight:700;
-  }
-
-  /* hazard stripe divider */
-  .hazard{
-    max-width:960px;
-    margin:32px auto 0;
-    height:8px;
-    background-image:repeating-linear-gradient(-45deg, var(--rust) 0 14px, var(--ink) 14px 28px);
-    opacity:0.85;
-  }
-
-  /* ---------- LEADER CARD (featured) ---------- */
-  .leader{
-    position:relative;
-    background:linear-gradient(155deg, #414D2C, #202815);
-    border:2px solid var(--khaki);
-    padding:30px 28px 26px;
-    margin-bottom:36px;
-    display:flex;
-    align-items:center;
-    gap:26px;
-    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
-    box-shadow:6px 6px 0 rgba(0,0,0,0.3);
-  }
-  .leader::before{
-    content:"";
-    position:absolute;
-    top:-10px;
-    left:28px;
-    width:18px; height:18px;
-    border-radius:50%;
-    background:var(--ink);
-    border:2.5px solid var(--khaki);
-  }
-  .leader::after{
-    content:"";
-    position:absolute;
-    top:12px; right:14px;
-    width:9px; height:9px;
-    border-radius:50%;
-    background:var(--ink);
-    box-shadow:0 0 0 2px rgba(199,184,136,0.5);
-  }
-  .leader-star{
-    font-family:'Anton', sans-serif;
-    font-size:40px;
-    color:var(--rust);
-    flex-shrink:0;
-    line-height:1;
-    text-shadow:2px 2px 0 rgba(0,0,0,0.35);
-  }
-  .leader-info{ flex:1; }
-  .leader-id{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    color:var(--khaki);
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    margin-bottom:6px;
-    font-weight:700;
-  }
-  .leader-name{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    font-size:30px;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-  }
-  .leader-name .flag{
-    height:0.5em;
-    width:auto;
-    vertical-align:middle;
-    margin-left:6px;
-    border-radius:2px;
-    box-shadow:0 0 0 1px rgba(0,0,0,0.3);
-  }
-  .leader-role{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color:var(--rust);
-    font-weight:700;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    margin-top:5px;
-  }
-  .leader-bio{
-    font-size:13.5px;
-    color:#C9CFB9;
-    line-height:1.55;
-    margin-top:11px;
-  }
-
-  @media (max-width:560px){
-    .leader{ flex-direction:column; align-items:flex-start; gap:14px; }
-  }
-
-  /* ---------- GRID ---------- */
-  main{
-    max-width:960px;
-    margin:0 auto;
-    padding:44px 24px 100px;
-  }
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
-    gap:20px;
-  }
-
-  /* ---------- DOG-TAG CARD (signature element) ---------- */
-  .badge{
-    position:relative;
-    background:linear-gradient(155deg, #2E3722, #1A2013);
-    border:1.5px solid var(--line);
-    padding:28px 22px 22px;
-    overflow:visible;
-    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-    transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    box-shadow:3px 3px 0 rgba(0,0,0,0.25);
-  }
-  .badge:hover{
-    transform:translate(-2px,-4px);
-    border-color:var(--rust);
-    box-shadow:6px 8px 0 rgba(0,0,0,0.3);
-  }
-  /* dog-tag hole punch */
-  .badge::before{
-    content:"";
-    position:absolute;
-    top:-9px;
-    left:22px;
-    width:16px; height:16px;
-    border-radius:50%;
-    background:var(--ink);
-    border:2px solid var(--khaki);
-  }
-
-  .badge-id{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    color:var(--khaki);
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    font-weight:700;
-  }
-
-  .rank-bar{
-    height:4px;
-    width:38px;
-    background:var(--rust);
-    margin:15px 0 12px;
-    clip-path:polygon(0 0, 100% 0, 90% 100%, 0% 100%);
-  }
-
-  .name{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    font-size:23px;
-    letter-spacing:0.01em;
-    text-transform:uppercase;
-  }
-  .flag{
-    height:0.62em;
-    width:auto;
-    vertical-align:middle;
-    margin-left:4px;
-    border-radius:2px;
-    box-shadow:0 0 0 1px rgba(0,0,0,0.3);
-  }
-  .role{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    color:var(--rust);
-    margin-top:6px;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    font-weight:700;
-  }
-  .bio{
-    font-size:13.5px;
-    color:#B9BFA9;
-    line-height:1.55;
-    margin-top:13px;
-  }
-
-  footer{
-    max-width:960px;
-    margin:0 auto;
-    padding:0 24px 48px;
-    color:var(--steel);
-    font-size:11.5px;
-    font-family:'JetBrains Mono', monospace;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    display:flex;
-    align-items:center;
+    align-items:baseline;
+    flex-wrap:wrap;
     gap:8px;
   }
-  footer::before{
-    content:"";
-    width:16px; height:2px;
-    background:var(--rust);
-    display:inline-block;
+  h1{
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    margin:0;
+    font-weight:700;
+    color:var(--khaki-bright);
   }
+  .counter{
+    font-family: "Courier New", monospace;
+    font-size:0.85rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .progress-track{
+    height:3px;
+    background:var(--line);
+    margin-bottom:36px;
+    position:relative;
+  }
+  .progress-fill{
+    height:3px;
+    background:var(--khaki);
+    transition:width 0.3s ease;
+  }
+  .qnum{
+    font-family:"Courier New",monospace;
+    color:var(--khaki);
+    font-size:0.9rem;
+    margin-bottom:8px;
+  }
+  .qtext{
+    font-size:1.25rem;
+    line-height:1.45;
+    margin: 0 0 24px 0;
+    color:var(--cream);
+  }
+  .hint{
+    font-size:0.8rem;
+    color:var(--muted);
+    font-style:italic;
+    margin:-16px 0 20px 0;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom: 28px;
+  }
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:14px 16px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--cream);
+    line-height:1.4;
+  }
+  .opt:hover{ border-color:var(--khaki); }
+  .opt .mark{
+    flex:0 0 20px;
+    font-family:"Courier New",monospace;
+    color:var(--muted);
+  }
+  .opt.selected{
+    border-color:var(--khaki-bright);
+    background:#2c2e21;
+  }
+  .opt.selected .mark{ color:var(--khaki-bright); }
+  .opt.correct{
+    border-color:var(--ok);
+    background:var(--ok-bg);
+  }
+  .opt.incorrect{
+    border-color:var(--bad);
+    background:var(--bad-bg);
+  }
+  .opt.disabled{ cursor:default; }
+  .controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+  button.action{
+    font-family:"Courier New",monospace;
+    font-size:0.9rem;
+    letter-spacing:0.02em;
+    background:transparent;
+    color:var(--khaki-bright);
+    border:1px solid var(--khaki);
+    padding:11px 22px;
+    cursor:pointer;
+  }
+  button.action:hover{ background:var(--khaki); color:var(--bg); }
+  button.action:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    background:transparent;
+    color:var(--muted);
+    border-color:var(--line);
+  }
+  button.ghost{
+    background:transparent;
+    border:none;
+    color:var(--muted);
+    font-family:"Courier New",monospace;
+    font-size:0.85rem;
+    cursor:pointer;
+    text-decoration:underline;
+  }
+  .feedback{
+    font-family:"Courier New",monospace;
+    font-size:0.85rem;
+    margin-bottom:18px;
+    min-height:1.2em;
+  }
+  .feedback.ok{ color:var(--ok); }
+  .feedback.bad{ color:var(--bad); }
 
-  @media (max-width:560px){
-    header{ flex-direction:column; align-items:flex-start; }
-    .qr-block{ align-self:flex-start; }
+  /* results screen */
+  .score-headline{
+    font-size:2.4rem;
+    color:var(--khaki-bright);
+    margin:0 0 4px 0;
+  }
+  .score-sub{
+    color:var(--muted);
+    margin-bottom:32px;
+    font-size:0.95rem;
+  }
+  .review-item{
+    border-top:1px solid var(--line);
+    padding:16px 0;
+  }
+  .review-item .rq{
+    font-size:1rem;
+    margin-bottom:8px;
+    line-height:1.4;
+  }
+  .review-item .ra{
+    font-family:"Courier New",monospace;
+    font-size:0.85rem;
+    margin:3px 0;
+  }
+  .review-item .ra.your-wrong{ color:var(--bad); }
+  .review-item .ra.correct{ color:var(--ok); }
+  .review-item .tag{
+    display:inline-block;
+    font-family:"Courier New",monospace;
+    font-size:0.75rem;
+    padding:2px 8px;
+    margin-bottom:8px;
+  }
+  .tag.ok{ background:var(--ok-bg); color:var(--ok); }
+  .tag.bad{ background:var(--bad-bg); color:var(--bad); }
+  .restart-row{
+    margin-top:36px;
+    display:flex;
+    justify-content:center;
+  }
+  .menu-title{
+    font-size:1.15rem;
+    color:var(--cream);
+    margin: 0 0 24px 0;
+    line-height:1.4;
+  }
+  .menu-options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .menu-opt{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    padding:18px 20px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+    color:var(--cream);
+    width:100%;
+  }
+  .menu-opt:hover{ border-color:var(--khaki); }
+  .menu-opt .mtitle{
+    font-size:1.05rem;
+    margin-bottom:4px;
+  }
+  .menu-opt .mcount{
+    font-family:"Courier New",monospace;
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+  .menu-opt .marrow{
+    color:var(--khaki);
+    font-family:"Courier New",monospace;
+    flex:0 0 auto;
+  }
+  footer{
+    margin-top:50px;
+    text-align:center;
+    color:var(--line);
+    font-family:"Courier New",monospace;
+    font-size:0.75rem;
   }
 </style>
 </head>
 <body>
-
-<header>
-  <div>
-    <div class="stamp">Classified / Personnel</div>
-    <h1>2 <span>Syndicate</span></h1>
-    <p class="subtitle">OPERATION: TEAM INTRODUCTION — SCAN QR CODE FOR FILE ACCESS</p>
-  </div>
-  <div class="qr-block">
-    <div class="qr-frame"><div id="qrcode"></div></div>
-    <div class="qr-label">Scan me</div>
-  </div>
-</header>
-
-<div class="hazard"></div>
-
-<main>
-  <div id="leader-slot"></div>
-  <div class="grid" id="team-grid"></div>
-</main>
-
-<footer>2 Syndicate · Personnel File · © <span id="year"></span></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-/* ============================================================
-   EDIT HERE.
-   LEADER: the one person shown in the featured card up top.
-   TEAM: the other members shown in the grid below.
-   rank/role: title, military-style (shown in rust orange)
-   ============================================================ */
-const LEADER = {
-  name: "Algis",
-  role: "Team Leader",
-  bio: "Leads the team and liaises with clients and partners.",
-  flag: "lt"
-};
-
-const TEAM = [
-  { name: "Lukas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Andrius", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Vladislav", rank: "Captain", bio: "Short description of what this person does.", flag: "md" },
-  { name: "Valdas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Justinas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Valdas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Ats", rank: "Captain", bio: "Short description of what this person does.", flag: "ee" },
-  { name: "Renatas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" },
-  { name: "Vytautas", rank: "Captain", bio: "Short description of what this person does.", flag: "lt" }
-];
-/* ============================================================ */
-
-const leaderSlot = document.getElementById('leader-slot');
-leaderSlot.innerHTML = `
-  <div class="leader">
-    <div class="leader-star">&#9733;</div>
-    <div class="leader-info">
-      <div class="leader-id">Leadership</div>
-      <div class="leader-name">${LEADER.name} <img class="flag" src="https://flagcdn.com/w40/${LEADER.flag}.png" alt="${LEADER.flag}"></div>
-      <div class="leader-role">${LEADER.role}</div>
-      <div class="leader-bio">${LEADER.bio}</div>
+<div class="wrap">
+  <header>
+    <h1>M101 FUNDAMENTALS</h1>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button class="ghost" id="menuHeaderBtn">Sections</button>
+      <div class="counter" id="counter"></div>
     </div>
-  </div>
-`;
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="menuArea"></div>
+  <div id="quizArea" style="display:none;"></div>
+  <div id="resultsArea" style="display:none;"></div>
+  <footer>Results are calculated locally — nothing is sent anywhere.</footer>
+</div>
 
-const grid = document.getElementById('team-grid');
-TEAM.forEach((m) => {
-  const card = document.createElement('div');
-  card.className = 'badge';
-  card.innerHTML = `
-    <div class="badge-id"><span>2 SYNDICATE</span></div>
-    <div class="rank-bar"></div>
-    <div class="name">${m.name} <img class="flag" src="https://flagcdn.com/w40/${m.flag}.png" alt="${m.flag}"></div>
-    <div class="role">${m.rank}</div>
-    <div class="bio">${m.bio}</div>
-  `;
-  grid.appendChild(card);
-});
+<script>
+const QUESTIONS = [
+{q:"Ukraine's war on drones:", opts:{A:"Proved that generals are always right",B:"Proved that the tank is the most important",C:"Has not fundamentally changed anything",D:"Made a multi-sided revolution"}, correct:["D"]},
+{q:"Advantage of FPV drone is:", opts:{A:"Multiple use",B:"Ability to choose the time and place of the impact",C:"Long flight range",D:"Powerful warhead"}, correct:["B"]},
+{q:"Mark the right answer about RF Armed forces:", opts:{A:"According doctrine BTG has attached aviation unit",B:"According doctrine Motorized Rifle BN consist of 40 x BMP-2",C:"According doctrine Tank BN consist of 38 x T-72"}, correct:["B"]},
+{q:"Mark the right answer. RF armed forces weapon systems shooting ranges:", opts:{A:"T-72 ~ 2–5 km",B:"2S19 (MSTA) ~ 12 km",C:"BM-21 (GRAD) ~ 30 km"}, correct:["A"]},
+{q:"What is the correct sequence of Intelligence cycle?", opts:{A:"Processing – Collection – Dissemination – Direction",B:"Direction – Collection – Processing – Dissemination",C:"Direction – Collection – Dissemination – Processing"}, correct:["B"]},
+{q:"Mark the correct Intelligence definition:", opts:{
+  A:"Intelligence – the product resulting from the directed collection and processing of information regarding the environment and the capabilities and intentions of actors, in order to identify threats and offer opportunities for exploitation by decision-makers",
+  B:"Intelligence – directed collection and processing of information regarding the environment and the capabilities and intentions of opposing forces, in order to identify opposing forces composition, disposition and provide for decision makers best solution how to defeat adversary",
+  C:"Intelligence – the ability to understand Enemy and solve complex problems or make decisions with outcomes benefiting to our forces"}, correct:["A"]},
+{q:"Mark the right Intelligence collection disciplines:", opts:{A:"GEOINT, HUMINT, DARKINT",B:"AI, MEDINT, TECHINT",C:"CI, MASINT, ACINT"}, correct:["C"]},
+{q:"What is the maintenance timeline at the Brigade support area (BSA)?", opts:{A:"36 hours",B:"24 hours",C:"2 hours",D:"6 hours"}, correct:["B"]},
+{q:"Levels of sustainment are:", opts:{A:"Strategical, Administrative, Units",B:"Strategical, Operational, Tactical",C:"Operational, Units, Theater"}, correct:["B"]},
+{q:"Push supply system in Sustainment means:", opts:{A:"Supplies are passed after request",B:"Supplies are passed without request"}, correct:["B"]},
+{q:"What is the maximum effect that tactical obstacles can have on the enemy if they are NOT covered by fire?", opts:{A:"Disrupt",B:"Fix",C:"If obstacles are not covered, no effect at all",D:"Delay"}, correct:["A"]},
+{q:"What are the types of battle positions?", opts:{A:"Individual-emplaced, special design barricades, inside combat vehicles",B:"Trench shovel, folding spade, excavator",C:"Primary, Alternate, Supplementary, Subsequent"}, correct:["C"]},
+{q:"Which of the following is NOT a mobility task for engineers?", opts:{A:"Clearance of Fields of fire",B:"Combined arms breaching",C:"Constructing and maintaining combat roads and trails",D:"Performing forward aviation combat engineering (FACE)",E:"Gap crossing operations"}, correct:["A"]},
+{q:"What is the purpose for Fire Support Coordination Measures?", opts:{A:"Coordinate the movement of FS system",B:"Facilitate the rapid engagement of targets",C:"Restrict areas of IF engagement"}, correct:["B"]},
+{q:"Which statement represents correct definitions of Neutralization effect?", opts:{
+  A:"Render a target out of action permanently or ineffective for a long period of time producing 10–30 percent casualties or material damage",
+  B:"Render a target ineffective for a short period of time producing 10–30 percent casualties or material damage",
+  C:"Temporarily degrade the performance of a force or weapons system below the level needed to accomplish the mission and producing 10–30 percent casualties or material damage"}, correct:["B"]},
+{q:"Which element is not a part of fire support system?", opts:{A:"Surveillance Target Acquisition",B:"Delivery System",C:"Battle damage assessment"}, correct:["C"]},
+{q:"What are the fundamentals of total air defence? How is NATINAMDS?", opts:{
+  A:"Active air and Missile defence, Passive air and Missile defence, Air policing, Ballistic and cruise missile defence",
+  B:"Surveillance, Active air and Missile defence, Passive air and Missile defence, Battle Management Command, Control, Communications and Intelligence",
+  C:"Active air and Missile defence, Passive air and Missile defence, Ballistic missile defence, Fighter air defence"}, correct:["B"]},
+{q:"What are the fundamentals of Air defence planning?", opts:{A:"MASS, MIX, MOBILITY, INTEGRATION",B:"SURVEILANCE, MASS, MIX, OVERKILL",C:"EARLY WARNING, OVERKILL, CONTROL ENGAGEMANT"}, correct:["A"]},
+{q:"What are the air defence employment guidelines?", opts:{A:"Mutual support, Overlapping fires, Balanced fires",B:"Mutual support, Defence 360°, defence in depth",C:"Defence 360°, support blue force, engagement in the air"}, correct:["A"]},
+{q:"Choose the right definition of P.A.C.E plan in CIS:", opts:{
+  A:"It designates the order in which an element will move through available communications systems until contact can be established with the desired distant element",
+  B:"It is a tool, used to precisely program radio stations with frequencies that best suits them",
+  C:"It is a combination of code words, passwords and technical means as a whole used to ensure discipline in voice and data networks"}, correct:["A"]},
+{q:"Which radio waves have the ability to be reflected from upper layers of ionosphere?", opts:{A:"Very high frequency (30–300 MHz)",B:"High frequency (3–30 MHz)",C:"Ultra high frequency (300–3000 MHz)"}, correct:["B"]},
+{q:"Mark the right answer. Information operations are aimed to effect target audiences:", opts:{A:"Will, understanding, capabilities",B:"Effects, integrity, will",C:"Centralized planning, integrity, capabilities"}, correct:["A"]},
+{q:"Which element is not part of INFO OPS?", opts:{A:"Public affairs",B:"Electronic warfare",C:"PPP"}, correct:["A"]},
+{q:"Which INFO OPS cycle of operational level is correct?", opts:{A:"Propaganda analyses, planning, counter propaganda measures",B:"Assessment, planning, preparation, execution",C:"Planning, execution, assessment"}, correct:["B"]},
+{q:"Please select one of core CIMIC functions:", opts:{A:"Cultural heritage objects protection",B:"Support to the Force",C:"Coordination and control of troop's movement"}, correct:["B"]},
+{q:"What is a Civil-Military Interaction?", opts:{A:"Function",B:"Type of operation",C:"Group of activities"}, correct:["C"]},
+{q:"Please select the right answer:", opts:{
+  A:"PSYOPS are activities designed to support CIMIC function and STRATCOM",
+  B:"PSYOPS are activities designed to influence the perceptions, attitudes, and behaviours of selected target audiences",
+  C:"PSYOPS are activities designed to change enemy thinking, civilians support, commanders decision making"}, correct:["B"]},
+{q:"CORE functions are:", opts:{
+  A:"Get the Task, Plan the OPS, Prepare, Move, Execute, Report",
+  B:"Find, Fix, Strike, Exploit",
+  C:"Intelligence, Info activities, Sustainment, Fires, C2, Protection, Manoeuver, CIMIC"}, correct:["B"]},
+{q:"Battle steps correct sequence is:", opts:{A:"Plan, Rehearsals, Movement",B:"Plan, Movement, Execution, EOM",C:"Task, Plan, Execute"}, correct:["A"]},
+{q:'One of the Principles How to lead the Battle "Psychological Warfare" statement: ATTACKS DESIGNED TO DEMORALIZE THE ENEMY CAN CAUSE THEM TO REGROUP AND COUNTERATTACK is:', opts:{A:"True",B:"False"}, correct:["B"]},
+{q:'Principle\'s How to lead the Battle "Learning from Past Battles" Self-Assessment main criteria is:', opts:{
+  A:"After each action analyze what went right or wrong",
+  B:"Analyze how it became wrong or right",
+  C:"After each action analyze yourself decisions"}, correct:["B"]},
+{q:'Principle of war "Concentration of force" correct statement:', opts:{A:"Condition – Complicated coordination",B:"Condition – High risk",C:"Condition – Exact place and time"}, correct:["A"]},
+{q:"Command (C2) is:", opts:{A:"Leadership, Decision making, Authority",B:"Leadership, Information, Authority",C:"Decision making, Authority, CIS"}, correct:["A"]},
+{q:'Statement "a commander\'s position during the battle is in TAC CP" is:', opts:{A:"True",B:"False"}, correct:["B"]},
+{q:"Which one is not a characteristic of Territorial Defence?", opts:{A:"Defensive in nature",B:"Use of light weapons",C:"Mobile defence",D:"Small unit's tactics",E:"Close cooperation with civil society"}, correct:["C"]},
+{q:"Which element is not considered as LTU Territorial Defence player?", opts:{A:"Regular Forces",B:"National Defence Voluntary Forces",C:"Commandant Unit",D:"Lithuanian Rifleman Union",E:"Civil Society"}, correct:["A"]},
+{q:"You are the battalion commander. For the operation you have got CS platoon under Operational control (OPCON). According to this Authority you can reorganize this unit and give a new task.", opts:{A:"True",B:"False"}, correct:["B"]},
+{q:"Select one or more:", opts:{
+  A:"Disciplined initiative following the intent of a HHQ",
+  B:"Centralized decision making",
+  C:"Subordinates must deal with HHQ before deviating from the plan",
+  D:"Orders are as simple and short as possible"}, correct:["A","D"], multi:true},
+{q:"What does IPOE stand for?", opts:{A:"Intelligence Preparation of Operational Environment",B:"Intelligence Planning of Operational Engagement",C:"Intelligence Preparation of Operational Execution"}, correct:["A"], cat:"abbr"},
+{q:"What does ICP stand for?", opts:{A:"Intelligence Coordination Plan",B:"Intelligence Collection Plan",C:"Intelligence Control Procedure"}, correct:["B"], cat:"abbr"},
+{q:"What does PIR stand for?", opts:{A:"Priority Intelligence Requirements",B:"Primary Intelligence Report",C:"Priority Information Request"}, correct:["A"], cat:"abbr"},
+{q:"What does SIR stand for?", opts:{A:"Strategic Intelligence Requirements",B:"Specific Intelligence Requirements",C:"Surveillance Information Report"}, correct:["B"], cat:"abbr"},
+{q:"What does NAI stand for?", opts:{A:"National Area of Intelligence",B:"Named Area of Interest",C:"Notified Area of Interest"}, correct:["B"], cat:"abbr"},
+{q:"What does TAI stand for?", opts:{A:"Tactical Area of Intelligence",B:"Target Area of Interest",C:"Target Assessment Information"}, correct:["B"], cat:"abbr"},
+{q:"What does HVT stand for?", opts:{A:"High Value Target",B:"High Vulnerability Target",C:"Hostile Verified Target"}, correct:["A"], cat:"abbr"},
+{q:"What does HPT stand for?", opts:{A:"High Priority Target",B:"High Payoff Target",C:"Hostile Primary Target"}, correct:["B"], cat:"abbr"},
+{q:"What does AO stand for?", opts:{A:"Attack Object",B:"Area of Operations",C:"Assigned Objective"}, correct:["A"], cat:"abbr"},
+{q:"What does IAO stand for?", opts:{A:"Intelligence Area of Operations",B:"Intermediate Attack Object",C:"Initial Attack Objective"}, correct:["B"], cat:"abbr"},
+{q:"What does ACOA stand for?", opts:{A:"Adversary Course of Action",B:"Adversary Concept of Attack",C:"Assessment of Combat Operations"}, correct:["A"], cat:"abbr"},
+{q:"What does MD stand for?", opts:{A:"Main Defence",B:"Most Dangerous",C:"Military Direction"}, correct:["B"], cat:"abbr"},
+{q:"What does ML stand for?", opts:{A:"Mission Line",B:"Most Likely",C:"Main Location"}, correct:["B"], cat:"abbr"},
+{q:"What does ENY stand for?", opts:{A:"Enemy",B:"Engagement",C:"Entry"}, correct:["A"], cat:"abbr"},
+{q:"What does ME stand for?", opts:{A:"Main Effort",B:"Military Element",C:"Mission Execution"}, correct:["A"], cat:"abbr"},
+{q:"What does SE stand for?", opts:{A:"Strategic Element",B:"Supporting Effort",C:"Secondary Engagement"}, correct:["B"], cat:"abbr"},
+{q:"What does PL stand for?", opts:{A:"Phase Line",B:"Planning Limit",C:"Position Line"}, correct:["A"], cat:"abbr"},
+{q:"What does ASIC stand for?", opts:{A:"All Sources Intelligence Center",B:"Allied Strategic Intelligence Command",C:"All Systems Intelligence Coordination"}, correct:["A"], cat:"abbr"},
+{q:"What does CTL stand for?", opts:{A:"Combat Target List",B:"Collection Task List",C:"Command Task Line"}, correct:["B"], cat:"abbr"},
+{q:"What does ISR stand for?", opts:{A:"Intelligence Surveillance Reconnaissance",B:"Intelligence Strategic Reporting",C:"Information Surveillance Response"}, correct:["A"], cat:"abbr"},
+{q:"What does ISTAR stand for?", opts:{A:"Intelligence Surveillance Target Acquisition and Reconnaissance",B:"Intelligence Support Tactical Assessment and Reporting",C:"Intelligence Surveillance Tactical Analysis and Response"}, correct:["A"], cat:"abbr"},
+{q:"What does INTREP stand for?", opts:{A:"Intelligence Report",B:"Intelligence Representation",C:"Intelligence Response"}, correct:["A"], cat:"abbr"},
+{q:"What does INTSUM stand for?", opts:{A:"Intelligence Support Mission",B:"Intelligence Summary",C:"Intelligence Surveillance Update"}, correct:["B"], cat:"abbr"},
+{q:"What does GRINTSUM stand for?", opts:{A:"Ground Intelligence Summary",B:"Graphic Intelligence Summary",C:"General Reconnaissance Intelligence Summary"}, correct:["B"], cat:"abbr"},
+{q:"Which list contains the units shown in the provided Kaliningrad diagram?", opts:{
+  A:"11 AC, 18 M Div, 9 M Regt, 79 M Regt, 11 T Regt, 7 M Regt, 336 N I Bde",
+  B:"11 AC, 18 T Div, 9 T Regt, 79 N I Regt, 11 M Regt, 7 T Regt, 336 M Bde",
+  C:"18 AC, 11 M Div, 7 M Regt, 79 T Regt, 9 T Regt, 336 AC"}, correct:["A"]},
+{q:"Which statement best describes a Company in the Russian Federation Armed Forces?", opts:{
+  A:"The smallest military unit commanded by a lieutenant",
+  B:"The lowest tactical unit capable to conduct small ops alone on the battlefield",
+  C:"A tactical unit consisting of several battalions"}, correct:["B"]},
+{q:"Which statement best describes a Regiment in the Russian Federation Armed Forces?", opts:{
+  A:"A support unit primarily responsible for logistics and maintenance",
+  B:"Regiment is the main tactical formation",
+  C:"The lowest tactical unit capable to conduct small operations alone on the battlefield"}, correct:["B"]},
+{q:"What are the three main doctrinal pillars of the Lithuanian Armed Forces (LAF)?", opts:{
+  A:"Maneuver warfare, Mission command, Active territorial defence",
+  B:"Maneuver warfare, Centralized command, Passive territorial defence",
+  C:"Attrition warfare, Mission command, Collective defence"}, correct:["A"]}
+];
 
-document.getElementById('year').textContent = new Date().getFullYear();
+let ACTIVE = [];
+let current = 0;
+let userAnswers = [];
+let answered = [];
 
-/* The QR code encodes this page's own URL.
-   Once you publish this page online, the QR code will
-   automatically point to whatever address you see in the browser. */
-new QRCode(document.getElementById("qrcode"), {
-  text: window.location.href,
-  width: 100,
-  height: 100,
-  colorDark: "#17190F",
-  colorLight: "#EDE6D0",
-  correctLevel: QRCode.CorrectLevel.M
-});
+const menuArea = document.getElementById('menuArea');
+const quizArea = document.getElementById('quizArea');
+const resultsArea = document.getElementById('resultsArea');
+const counter = document.getElementById('counter');
+const progressFill = document.getElementById('progressFill');
+
+function showMenu(){
+  quizArea.style.display = 'none';
+  resultsArea.style.display = 'none';
+  menuArea.style.display = 'block';
+  progressFill.style.width = '0%';
+  counter.textContent = 'CHOOSE A SECTION';
+  document.getElementById('menuHeaderBtn').style.visibility = 'hidden';
+
+  const abbrCount = QUESTIONS.filter(q=>q.cat==='abbr').length;
+  const generalCount = QUESTIONS.length - abbrCount;
+
+  let html = `<div class="menu-title">Choose which questions you'd like to practice.</div>`;
+  html += `<div class="menu-options">`;
+  html += `<button class="menu-opt" data-cat="all"><span><span class="mtitle">All questions</span><span class="mcount">${QUESTIONS.length} questions</span></span><span class="marrow">→</span></button>`;
+  html += `<button class="menu-opt" data-cat="general"><span><span class="mtitle">General questions</span><span class="mcount">${generalCount} questions</span></span><span class="marrow">→</span></button>`;
+  html += `<button class="menu-opt" data-cat="abbr"><span><span class="mtitle">Abbreviations</span><span class="mcount">${abbrCount} questions</span></span><span class="marrow">→</span></button>`;
+  html += `</div>`;
+  menuArea.innerHTML = html;
+
+  document.querySelectorAll('.menu-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const cat = btn.dataset.cat;
+      if(cat === 'all') ACTIVE = QUESTIONS.slice();
+      else if(cat === 'abbr') ACTIVE = QUESTIONS.filter(q=>q.cat==='abbr');
+      else ACTIVE = QUESTIONS.filter(q=>q.cat!=='abbr');
+      startQuiz();
+    });
+  });
+}
+
+function startQuiz(){
+  current = 0;
+  userAnswers = new Array(ACTIVE.length).fill(null).map(()=>[]);
+  answered = new Array(ACTIVE.length).fill(false);
+  menuArea.style.display = 'none';
+  resultsArea.style.display = 'none';
+  quizArea.style.display = 'block';
+  document.getElementById('menuHeaderBtn').style.visibility = 'visible';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = ACTIVE[current];
+  const isMulti = !!q.multi;
+  counter.textContent = `QUESTION ${current+1} / ${ACTIVE.length}`;
+  progressFill.style.width = `${(current/ACTIVE.length)*100}%`;
+
+  const isAnswered = answered[current];
+  let html = `<div class="qnum">Q${current+1}${isMulti ? ' · select one or more' : ''}</div>`;
+  html += `<div class="qtext">${escapeHtml(q.q)}</div>`;
+  html += `<div class="options">`;
+  Object.entries(q.opts).forEach(([key,text])=>{
+    let cls = "opt";
+    const isSelected = userAnswers[current].includes(key);
+    if(isSelected && !isAnswered) cls += " selected";
+    if(isAnswered){
+      cls += " disabled";
+      const isCorrectOpt = q.correct.includes(key);
+      if(isCorrectOpt) cls += " correct";
+      else if(isSelected && !isCorrectOpt) cls += " incorrect";
+    }
+    html += `<button class="${cls}" data-key="${key}" ${isAnswered ? 'disabled' : ''}>
+      <span class="mark">${key}</span><span>${escapeHtml(text)}</span>
+    </button>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="feedback ${isAnswered ? (isCorrectAnswer(current) ? 'ok' : 'bad') : ''}">`;
+  if(isAnswered){
+    html += isCorrectAnswer(current) ? "Correct." : `Incorrect. Correct answer: ${q.correct.join(', ')}.`;
+  }
+  html += `</div>`;
+
+  html += `<div class="controls">`;
+  html += `<button class="ghost" id="prevBtn" ${current===0 ? 'style="visibility:hidden;"' : ''}>&larr; Back</button>`;
+  if(!isAnswered && isMulti){
+    html += `<button class="action" id="checkBtn" disabled>Check</button>`;
+  } else if(isAnswered){
+    html += `<button class="action" id="nextBtn">${current === ACTIVE.length-1 ? 'Results' : 'Next →'}</button>`;
+  } else {
+    html += `<span></span>`;
+  }
+  html += `</div>`;
+
+  quizArea.innerHTML = html;
+  attachHandlers();
+}
+
+function isCorrectAnswer(idx){
+  const q = ACTIVE[idx];
+  const sel = userAnswers[idx].slice().sort();
+  const cor = q.correct.slice().sort();
+  return sel.length === cor.length && sel.every((v,i)=>v===cor[i]);
+}
+
+function attachHandlers(){
+  const q = ACTIVE[current];
+  const isMulti = !!q.multi;
+  const isAnswered = answered[current];
+
+  if(!isAnswered){
+    document.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const key = btn.dataset.key;
+        if(isMulti){
+          const idx = userAnswers[current].indexOf(key);
+          if(idx > -1) userAnswers[current].splice(idx,1);
+          else userAnswers[current].push(key);
+          renderQuestion();
+        } else {
+          userAnswers[current] = [key];
+          answered[current] = true;
+          renderQuestion();
+        }
+      });
+    });
+    if(isMulti){
+      const checkBtn = document.getElementById('checkBtn');
+      checkBtn.disabled = userAnswers[current].length === 0;
+      checkBtn.addEventListener('click', ()=>{
+        answered[current] = true;
+        renderQuestion();
+      });
+    }
+  } else {
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.addEventListener('click', ()=>{
+      if(current === ACTIVE.length-1){
+        showResults();
+      } else {
+        current++;
+        renderQuestion();
+      }
+    });
+  }
+  const prevBtn = document.getElementById('prevBtn');
+  if(prevBtn) prevBtn.addEventListener('click', ()=>{
+    if(current > 0){ current--; renderQuestion(); }
+  });
+}
+
+function showResults(){
+  progressFill.style.width = '100%';
+  counter.textContent = 'RESULTS';
+  quizArea.style.display = 'none';
+  resultsArea.style.display = 'block';
+
+  let correctCount = 0;
+  ACTIVE.forEach((q,i)=>{ if(isCorrectAnswer(i)) correctCount++; });
+  const pct = Math.round((correctCount/ACTIVE.length)*100);
+
+  let html = `<div class="score-headline">${correctCount} / ${ACTIVE.length}</div>`;
+  html += `<div class="score-sub">${pct}% answered correctly</div>`;
+
+  ACTIVE.forEach((q,i)=>{
+    const correct = isCorrectAnswer(i);
+    html += `<div class="review-item">`;
+    html += `<span class="tag ${correct ? 'ok':'bad'}">${correct ? 'CORRECT' : 'INCORRECT'}</span>`;
+    html += `<div class="rq">Q${i+1}. ${escapeHtml(q.q)}</div>`;
+    if(!correct){
+      const yourText = userAnswers[i].map(k=>`${k}: ${q.opts[k]}`).join(' | ') || '(not answered)';
+      html += `<div class="ra your-wrong">Your answer — ${escapeHtml(yourText)}</div>`;
+    }
+    const corText = q.correct.map(k=>`${k}: ${q.opts[k]}`).join(' | ');
+    html += `<div class="ra correct">Correct answer — ${escapeHtml(corText)}</div>`;
+    html += `</div>`;
+  });
+
+  html += `<div class="restart-row" style="gap:14px;">
+    <button class="action" id="restartBtn">Retry this section</button>
+    <button class="action" id="menuBtn">Choose another section</button>
+  </div>`;
+  resultsArea.innerHTML = html;
+
+  document.getElementById('restartBtn').addEventListener('click', startQuiz);
+  document.getElementById('menuBtn').addEventListener('click', showMenu);
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('menuHeaderBtn').addEventListener('click', showMenu);
+showMenu();
 </script>
-
 </body>
 </html>
