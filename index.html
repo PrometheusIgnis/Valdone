@@ -362,6 +362,23 @@ const QUESTIONS = [
 {q:"What does INTREP stand for?", opts:{A:"Intelligence Report",B:"Intelligence Representation",C:"Intelligence Response"}, correct:["A"], cat:"abbr"},
 {q:"What does INTSUM stand for?", opts:{A:"Intelligence Support Mission",B:"Intelligence Summary",C:"Intelligence Surveillance Update"}, correct:["B"], cat:"abbr"},
 {q:"What does GRINTSUM stand for?", opts:{A:"Ground Intelligence Summary",B:"Graphic Intelligence Summary",C:"General Reconnaissance Intelligence Summary"}, correct:["B"], cat:"abbr"},
+{q:"What does TCT stand for in CIMIC?", opts:{A:"Tactical Coordination Team",B:"Tactical CIMIC Team",C:"Tactical Civilian Taskforce"}, correct:["B"], cat:"abbr"},
+{q:"What does FSG stand for in CIMIC?", opts:{A:"Force Support Group",B:"Functional Support Group",C:"Functional Specialists Group"}, correct:["C"], cat:"abbr"},
+{q:"What does MSR stand for?", opts:{A:"Military Supply Route",B:"Main Supply Route",C:"Main Support Road"}, correct:["B"], cat:"abbr"},
+{q:"What does ASR stand for?", opts:{A:"Alternative Supply Route",B:"Additional Support Route",C:"Area Supply Route"}, correct:["A"], cat:"abbr"},
+{q:"What does BSA/DSA stand for?", opts:{A:"Battalion/Division Supply Area",B:"Brigade/Division Support Area",C:"Brigade/Deployment Support Area"}, correct:["B"], cat:"abbr"},
+{q:"What does FSA stand for?", opts:{A:"Field Support Area",B:"Force Supply Area",C:"Forward Support Area"}, correct:["C"], cat:"abbr"},
+{q:"What does CBT TR stand for?", opts:{A:"Combat Transport",B:"Combat Train",C:"Combat Training"}, correct:["B"], cat:"abbr"},
+{q:"What does FLD TR stand for?", opts:{A:"Field Train",B:"Forward Logistics Train",C:"Field Transport"}, correct:["A"], cat:"abbr"},
+{q:"What does CSS stand for?", opts:{A:"Combat Supply System",B:"Combat Service Support (Sustainment)",C:"Combat Support Service"}, correct:["B"], cat:"abbr"},
+{q:"What does LRP stand for?", opts:{A:"Logistics Resupply Point",B:"Logistic Release Point",C:"Logistics Rear Position"}, correct:["B"], cat:"abbr"},
+{q:"What does MCP stand for?", opts:{A:"Main Collection Point",B:"Maintenance Collection Point",C:"Military Control Point"}, correct:["B"], cat:"abbr"},
+{q:"What does UMCP stand for?", opts:{A:"Unit Medical Collection Point",B:"Unit Maintenance Collection Point",C:"Unit Main Control Point"}, correct:["B"], cat:"abbr"},
+{q:"What does BAS stand for?", opts:{A:"Brigade Aid Station",B:"Battalion Aid Station",C:"Battalion Ammunition Supply"}, correct:["B"], cat:"abbr"},
+{q:"What does CRT stand for?", opts:{A:"Combat Recovery Team",B:"Combat Repair Team",C:"Combat Resupply Team"}, correct:["B"], cat:"abbr"},
+{q:"What does R3P stand for?", opts:{A:"Rearm, Repair, Recovery Point",B:"Rearm, Resupply, Refuel Point",C:"Repair, Resupply, Refuel Point"}, correct:["B"], cat:"abbr"},
+{q:"What does AXP stand for?", opts:{A:"Aid Exchange Point",B:"Ambulance Exchange Point",C:"Ammunition Exchange Point"}, correct:["B"], cat:"abbr"},
+{q:"What does JLSG stand for?", opts:{A:"Joint Land Support Group",B:"Joint Logistics Service Group",C:"Joint Logistics Support Group"}, correct:["C"], cat:"abbr"},
 {q:"Which list contains the units shown in the provided Kaliningrad diagram?", opts:{
   A:"11 AC, 18 M Div, 9 M Regt, 79 M Regt, 11 T Regt, 7 M Regt, 336 N I Bde",
   B:"11 AC, 18 T Div, 9 T Regt, 79 N I Regt, 11 M Regt, 7 T Regt, 336 M Bde",
@@ -377,7 +394,190 @@ const QUESTIONS = [
 {q:"What are the three main doctrinal pillars of the Lithuanian Armed Forces (LAF)?", opts:{
   A:"Maneuver warfare, Mission command, Active territorial defence",
   B:"Maneuver warfare, Centralized command, Passive territorial defence",
-  C:"Attrition warfare, Mission command, Collective defence"}, correct:["A"]}
+  C:"Attrition warfare, Mission command, Collective defence"}, correct:["A"]},
+{q:"What are the fundamentals of Air Defence planning?", opts:{
+  A:"Mutual Support, Overlapping Fires, Balanced Fires",
+  B:"Mass, Mix, Mobility, Integration",
+  C:"Surveillance, Early Warning, Overkill, Control"}, correct:["B"], cat:"notes"},
+{q:"What are the four Air Defence (AD) tasks?", opts:{
+  A:"Mass, Mix, Mobility, Integration",
+  B:"Unit AD, Area AD, Point AD, Axis AD",
+  C:"Mutual Support, Overlapping Fires, Balanced Fires",
+  D:"Active AD, Passive AD, Air Policing, Missile Defence"}, correct:["B"], cat:"notes"},
+{q:"What is Civil-Military Interaction (CMI)?", opts:{
+  A:"A military function",
+  B:"A type of operation",
+  C:"A group of activities"}, correct:["C"], cat:"notes"},
+{q:"What are Information Operations (INFO OPS) aimed to affect?", opts:{
+  A:"Will, Understanding, Capabilities",
+  B:"Morale, Logistics, Command",
+  C:"Information, Intelligence, Communication"}, correct:["A"], cat:"notes"},
+{q:"What is Civil-Military Cooperation (CIMIC)?", opts:{
+  A:"A military joint function that integrates the understanding of civil factors and enables, facilitates and conducts civil-military interaction",
+  B:"A civilian organization responsible for coordinating military operations",
+  C:"An information activity designed to influence enemy will and capabilities"}, correct:["A"], cat:"notes"},
+{q:"What are the three main CIMIC focus areas?", opts:{
+  A:"Civil-Military Liaison, Support to the Force, Support to Non-Military Actors and to the Civil Environment",
+  B:"Civil-Military Liaison, Psychological Operations, Support to the Force",
+  C:"Support to the Force, Information Operations, Civil-Military Interaction"}, correct:["A"], cat:"notes"},
+{q:"How are CIMIC activities conducted across Rear, Close and Deep operations?", opts:{
+  A:"Rear – no entry; Close – unlimited actions; Deep – limited actions",
+  B:"Rear – actions without limitations; Close – actions with limitations; Deep – no entry, information is collected through other sources",
+  C:"Rear – actions with limitations; Close – no entry; Deep – actions without limitations"}, correct:["B"], cat:"notes"},
+{q:"What four factors are required for indirect fire to have the desired effect?", opts:{
+  A:"Accurate in time, accurate on the ground, correct type of ammunition, correct amount of ammunition",
+  B:"Accurate in distance, correct weapon system, correct target, maximum amount of ammunition",
+  C:"Accurate in time, correct firing position, correct weapon system, minimum amount of ammunition"}, correct:["A"], cat:"notes"},
+{q:"What are the three main Fire Support effects?", opts:{
+  A:"Harassment, Terrain effects, Psychological effects",
+  B:"Suppression, Neutralization, Destruction",
+  C:"Delay, Disrupt, Defeat"}, correct:["B"], cat:"notes"},
+{q:"What are the three types of Fire Support Delivery Systems?", opts:{
+  A:"Land based, Air based, Sea based",
+  B:"Mortar, Artillery, Rocket",
+  C:"Land based, Space based, Air based"}, correct:["A"], cat:"notes"},
+{q:"What is the role of Field Artillery Support?", opts:{
+  A:"To protect friendly forces from enemy air attacks",
+  B:"To assist the supported commander's maneuver by suppressing, neutralizing, or destroying enemy attack and defence formations",
+  C:"To provide intelligence and reconnaissance for maneuver units"}, correct:["B"], cat:"notes"},
+{q:"What are the three levels of Sustainment?", opts:{
+  A:"Strategic, Operational, Tactical",
+  B:"Strategic, Administrative, Unit",
+  C:"Operational, Tactical, Combat"}, correct:["A"], cat:"notes"},
+{q:"What is Sustainment?", opts:{
+  A:"The provision of logistics, personnel services and health services necessary to maintain operations",
+  B:"The provision of supplies and ammunition only",
+  C:"The coordination of combat operations and intelligence"}, correct:["A"], cat:"notes"},
+{q:"What does Class I Supply include?", opts:{A:"Ammunition",B:"Fuel and oil",C:"Food and water"}, correct:["C"], cat:"notes"},
+{q:"What does Class II Supply include?", opts:{A:"Clothing and equipment",B:"Construction materials",C:"Fuel and lubricants"}, correct:["A"], cat:"notes"},
+{q:"What does Class III Supply include?", opts:{A:"Ammunition",B:"Fuel and oil",C:"Food and water"}, correct:["B"], cat:"notes"},
+{q:"What does Class IV Supply include?", opts:{A:"Clothing and equipment",B:"Construction materials",C:"Ammunition"}, correct:["B"], cat:"notes"},
+{q:"What does Class V Supply include?", opts:{A:"Fuel and oil",B:"Construction materials",C:"Ammunition"}, correct:["C"], cat:"notes"},
+{q:"What is Supply Point Distribution?", opts:{
+  A:"Supplies are delivered directly to the unit",
+  B:"The unit collects supplies from a supply point",
+  C:"Supplies are delivered only after a request"}, correct:["B"], cat:"notes"},
+{q:"What is Unit Distribution?", opts:{
+  A:"The unit travels to a supply point to collect supplies",
+  B:"Supplies are delivered directly to the unit",
+  C:"Supplies are stored at the BSA until requested"}, correct:["B"], cat:"notes"},
+{q:"What does the Push Supply System mean?", opts:{
+  A:"Supplies are provided only after the unit sends a request",
+  B:"Supplies are provided without a specific request from the unit",
+  C:"The unit must collect supplies from a supply point"}, correct:["B"], cat:"notes"},
+{q:"What does the Pull Supply System mean?", opts:{
+  A:"Supplies are provided based on a unit's request",
+  B:"Supplies are automatically delivered without request",
+  C:"Supplies are delivered only to the BSA"}, correct:["A"], cat:"notes"},
+{q:"Which answer correctly matches the Medical Roles with their levels?", opts:{
+  A:"Role 1 – Battalion; Role 2 – Brigade; Role 3 – National; Role 4 – National",
+  B:"Role 1 – Brigade; Role 2 – Battalion; Role 3 – Division; Role 4 – National",
+  C:"Role 1 – Battalion; Role 2 – Division; Role 3 – Brigade; Role 4 – Strategic"}, correct:["A"], cat:"notes"},
+{q:"What are the four Key CSS Functions at the Tactical Level?", opts:{
+  A:"Supply, Maintenance, Transportation, Combat Health Support",
+  B:"Supply, Intelligence, Transportation, Fire Support",
+  C:"Maintenance, Medical Evacuation, Engineering, Transportation"}, correct:["A"], cat:"notes"},
+{q:"What is the maintenance timeline at Brigade level?", opts:{A:"2–4 hours",B:"24–48 hours",C:"48–72 hours"}, correct:["B"], cat:"notes"},
+{q:"What is the maintenance timeline at Division level?", opts:{A:"24–48 hours",B:"48–72 hours",C:"72+ hours"}, correct:["C"], cat:"notes"},
+{q:"What is the correct sequence of the Intelligence Cycle?", opts:{
+  A:"Collection → Direction → Processing → Dissemination",
+  B:"Direction → Collection → Processing → Dissemination",
+  C:"Direction → Processing → Collection → Dissemination"}, correct:["B"], cat:"notes"},
+{q:"Which stage of the Intelligence Cycle involves gathering information from different sources?", opts:{A:"Direction",B:"Collection",C:"Dissemination"}, correct:["B"], cat:"notes"},
+{q:"Which stage of the Intelligence Cycle transforms collected information into usable intelligence?", opts:{A:"Collection",B:"Processing",C:"Direction"}, correct:["B"], cat:"notes"},
+{q:"Which stage of the Intelligence Cycle delivers intelligence to the appropriate users/decision-makers?", opts:{A:"Processing",B:"Collection",C:"Dissemination"}, correct:["C"], cat:"notes"},
+{q:"Which statement correctly defines Intelligence?", opts:{
+  A:"Information collected only about enemy forces and their locations",
+  B:"The product resulting from the directed collection and processing of information regarding the environment and the capabilities and intentions of actors, in order to identify threats and offer opportunities for decision-makers",
+  C:"The process of collecting information without analysis or processing"}, correct:["B"], cat:"notes"},
+{q:"What are the five Russian Federation Military Districts?", opts:{
+  A:"Moscow, Leningrad, Southern, Central, Eastern",
+  B:"Moscow, Western, Northern, Central, Eastern",
+  C:"Leningrad, Moscow, Western, Siberian, Southern"}, correct:["A"], cat:"notes"},
+{q:"Which statement correctly describes a Company in the Russian Federation Armed Forces?", opts:{
+  A:"It is the main tactical formation",
+  B:"It is the lowest tactical unit capable of conducting small operations alone on the battlefield",
+  C:"It is primarily a support and logistics unit"}, correct:["B"], cat:"notes"},
+{q:"Which statement correctly describes a Regiment in the Russian Federation Armed Forces?", opts:{
+  A:"It is the lowest tactical unit capable of conducting small operations alone",
+  B:"It is primarily an administrative formation",
+  C:"It is the main tactical formation"}, correct:["C"], cat:"notes"},
+{q:"Which statement correctly describes a Brigade in the Russian Federation Armed Forces?", opts:{
+  A:"It is a strategic-level formation",
+  B:"It is the main tactical formation at the same level as a Regiment",
+  C:"It is a formation between Division and Army"}, correct:["B"], cat:"notes"},
+{q:"Which statement correctly describes a Corps in the Russian Federation Armed Forces?", opts:{
+  A:"It can be formed in an area which is not suitable for an Army",
+  B:"It is always formed as a permanent strategic formation",
+  C:"It is the lowest tactical formation capable of independent operations"}, correct:["A"], cat:"notes"},
+{q:"At what level does an Army operate in the Russian Federation Armed Forces?", opts:{
+  A:"Tactical level",
+  B:"Operational level",
+  C:"Strategic level"}, correct:["B"], cat:"notes"},
+{q:"What are the two main types of warfare in the U.S. doctrinal framing?", opts:{
+  A:"Conventional Warfare and Unconventional Warfare",
+  B:"Conventional Warfare and Irregular Warfare",
+  C:"Irregular Warfare and Hybrid Warfare"}, correct:["B"], cat:"notes"},
+{q:"Which statement best describes Irregular Warfare (IW)?", opts:{
+  A:"A violent struggle between states fought primarily with conventional forces",
+  B:"Indirect, asymmetric or non-attributable activities using military and non-military capabilities",
+  C:"Warfare conducted exclusively by Special Operations Forces"}, correct:["B"], cat:"notes"},
+{q:"What is the relationship between Unconventional Warfare (UW) and Irregular Warfare (IW)?", opts:{
+  A:"UW and IW are separate and unrelated types of warfare",
+  B:"IW is a specific activity within UW",
+  C:"UW is a specific activity within IW"}, correct:["C"], cat:"notes"},
+{q:"Which of the following are Principles of War?", opts:{
+  A:"Freedom of Action, Flexibility, Initiative, Security",
+  B:"Intelligence, Fire Support, Logistics, Command",
+  C:"Direction, Collection, Processing, Dissemination"}, correct:["A"], cat:"notes"},
+{q:"Which of the following are also Principles of War?", opts:{
+  A:"Mass, Mix, Mobility, Integration",
+  B:"Surprise and Deception, Simplicity, Legitimacy, Restraint",
+  C:"Shaping, Decisive, Sustaining, Supporting"}, correct:["B"], cat:"notes"},
+{q:"What are the five basic elements of a Mission Statement?", opts:{
+  A:"Who, What, Where, When, Why",
+  B:"Who, How, Where, Mission, Purpose",
+  C:"What, Where, How, Task, End State"}, correct:["A"], cat:"notes"},
+{q:"What are the four types of Conceptual Framework?", opts:{
+  A:"Fighting Power, Geographic Framework, Functional Framework, Operations Framework",
+  B:"Fighting Power, Tactical Framework, Operational Framework, Strategic Framework",
+  C:"Geographic Framework, Mission Framework, Combat Framework, Operations Framework"}, correct:["A"], cat:"notes"},
+{q:"Which answer correctly matches the Geographic Framework areas with their primary purpose?", opts:{
+  A:"Deep – engage ENY; Close – ensure freedom of action; Rear – find and fix ENY",
+  B:"Deep – find and fix ENY; Close – engage ENY; Rear – ensure freedom of action",
+  C:"Deep – ensure freedom of action; Close – find and fix ENY; Rear – engage ENY"}, correct:["B"], cat:"notes"},
+{q:"What are the four Core Functions of the Functional Framework?", opts:{
+  A:"Find, Fix, Strike, Exploit",
+  B:"Find, Engage, Destroy, Sustain",
+  C:"Shape, Fix, Strike, Decisive"}, correct:["A"], cat:"notes"},
+{q:"What are the three types of actions in the Operations Framework?", opts:{
+  A:"Find, Fix, Strike",
+  B:"Deep, Close, Rear",
+  C:"Shaping, Decisive, Sustaining"}, correct:["C"], cat:"notes"},
+{q:"What is the correct sequence of the Battle Steps?", opts:{
+  A:"Task → Plan → Rehearsals → Movement → Execution → EOM",
+  B:"Plan → Task → Movement → Rehearsals → EOM → Execution",
+  C:"Task → Movement → Plan → Execution → Rehearsals → EOM"}, correct:["A"], cat:"notes"},
+{q:"What is the main purpose of Psychological Operations (PSYOPS)?", opts:{
+  A:"To influence the perceptions, attitudes, and behaviors of selected target audiences",
+  B:"To physically destroy enemy capabilities",
+  C:"To collect intelligence about selected target audiences"}, correct:["A"], cat:"notes"},
+{q:"What are the three types of PSYOPS?", opts:{
+  A:"White, Gray, Black PSYOPS",
+  B:"Overt, Direct, Indirect PSYOPS",
+  C:"Strategic, Operational, Tactical PSYOPS"}, correct:["A"], cat:"notes"},
+{q:"What is the STRATCOM process?", opts:{
+  A:"Analyze, Plan, Integrate, Assess",
+  B:"Plan, Execute, Control, Report",
+  C:"Analyze, Collect, Execute, Disseminate"}, correct:["A"], cat:"notes"},
+{q:"In which operational domains does STRATCOM operate?", opts:{
+  A:"Air, Land, Maritime, Space, Cyberspace",
+  B:"Strategic, Operational, Tactical, Information",
+  C:"Physical, Virtual, Cognitive, Social"}, correct:["A"], cat:"notes"},
+{q:"What does INFO OPS stand for?", opts:{
+  A:"Intelligence Operations",
+  B:"Information Operations",
+  C:"Integrated Operations"}, correct:["B"], cat:"notes"}
 ];
 
 let ACTIVE = [];
@@ -400,13 +600,15 @@ function showMenu(){
   document.getElementById('menuHeaderBtn').style.visibility = 'hidden';
 
   const abbrCount = QUESTIONS.filter(q=>q.cat==='abbr').length;
-  const generalCount = QUESTIONS.length - abbrCount;
+  const notesCount = QUESTIONS.filter(q=>q.cat==='notes').length;
+  const generalCount = QUESTIONS.length - abbrCount - notesCount;
 
   let html = `<div class="menu-title">Choose which questions you'd like to practice.</div>`;
   html += `<div class="menu-options">`;
   html += `<button class="menu-opt" data-cat="all"><span><span class="mtitle">All questions</span><span class="mcount">${QUESTIONS.length} questions</span></span><span class="marrow">→</span></button>`;
   html += `<button class="menu-opt" data-cat="general"><span><span class="mtitle">General questions</span><span class="mcount">${generalCount} questions</span></span><span class="marrow">→</span></button>`;
   html += `<button class="menu-opt" data-cat="abbr"><span><span class="mtitle">Abbreviations</span><span class="mcount">${abbrCount} questions</span></span><span class="marrow">→</span></button>`;
+  html += `<button class="menu-opt" data-cat="notes"><span><span class="mtitle">Notes</span><span class="mcount">${notesCount} questions</span></span><span class="marrow">→</span></button>`;
   html += `</div>`;
   menuArea.innerHTML = html;
 
@@ -414,8 +616,8 @@ function showMenu(){
     btn.addEventListener('click', ()=>{
       const cat = btn.dataset.cat;
       if(cat === 'all') ACTIVE = QUESTIONS.slice();
-      else if(cat === 'abbr') ACTIVE = QUESTIONS.filter(q=>q.cat==='abbr');
-      else ACTIVE = QUESTIONS.filter(q=>q.cat!=='abbr');
+      else if(cat === 'general') ACTIVE = QUESTIONS.filter(q=>!q.cat);
+      else ACTIVE = QUESTIONS.filter(q=>q.cat===cat);
       startQuiz();
     });
   });
