@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M101 Fundamentals — Quiz</title>
+<title>M102 — Quiz</title>
 <style>
   :root{
     --bg: #1b1c16;
@@ -78,12 +78,6 @@
     line-height:1.45;
     margin: 0 0 24px 0;
     color:var(--cream);
-  }
-  .hint{
-    font-size:0.8rem;
-    color:var(--muted);
-    font-style:italic;
-    margin:-16px 0 20px 0;
   }
   .options{
     display:flex;
@@ -248,397 +242,382 @@
     font-family:"Courier New",monospace;
     flex:0 0 auto;
   }
-  footer{
-    margin-top:50px;
-    text-align:center;
-    color:var(--line);
-    font-family:"Courier New",monospace;
-    font-size:0.75rem;
+  .empty-note{
+    color:var(--muted);
+    font-size:0.95rem;
+    line-height:1.5;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>M101 FUNDAMENTALS</h1>
-    <div style="display:flex; align-items:center; gap:16px;">
-      <button class="ghost" id="menuHeaderBtn">Sections</button>
-      <div class="counter" id="counter"></div>
-    </div>
+    <h1>M102</h1>
+    <div class="counter" id="counter"></div>
   </header>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div id="menuArea"></div>
-  <div id="quizArea" style="display:none;"></div>
+  <div id="quizArea"></div>
   <div id="resultsArea" style="display:none;"></div>
-  <footer>Results are calculated locally — nothing is sent anywhere.</footer>
+  <footer style="margin-top:50px; text-align:center; color:var(--line); font-family:'Courier New',monospace; font-size:0.75rem;">Results are calculated locally — nothing is sent anywhere.</footer>
 </div>
 
 <script>
+// Question bank. Each question: {q, opts:{A,B,C[,D]}, correct:["X"], multi?:true}
 const QUESTIONS = [
-{q:"Ukraine's war on drones:", opts:{A:"Proved that generals are always right",B:"Proved that the tank is the most important",C:"Has not fundamentally changed anything",D:"Made a multi-sided revolution"}, correct:["D"]},
-{q:"Advantage of FPV drone is:", opts:{A:"Multiple use",B:"Ability to choose the time and place of the impact",C:"Long flight range",D:"Powerful warhead"}, correct:["B"]},
-{q:"Mark the right answer about RF Armed forces:", opts:{A:"According doctrine BTG has attached aviation unit",B:"According doctrine Motorized Rifle BN consist of 40 x BMP-2",C:"According doctrine Tank BN consist of 38 x T-72"}, correct:["B"]},
-{q:"Mark the right answer. RF armed forces weapon systems shooting ranges:", opts:{A:"T-72 ~ 2–5 km",B:"2S19 (MSTA) ~ 12 km",C:"BM-21 (GRAD) ~ 30 km"}, correct:["A"]},
-{q:"What is the correct sequence of Intelligence cycle?", opts:{A:"Processing – Collection – Dissemination – Direction",B:"Direction – Collection – Processing – Dissemination",C:"Direction – Collection – Dissemination – Processing"}, correct:["B"]},
-{q:"Mark the correct Intelligence definition:", opts:{
-  A:"Intelligence – the product resulting from the directed collection and processing of information regarding the environment and the capabilities and intentions of actors, in order to identify threats and offer opportunities for exploitation by decision-makers",
-  B:"Intelligence – directed collection and processing of information regarding the environment and the capabilities and intentions of opposing forces, in order to identify opposing forces composition, disposition and provide for decision makers best solution how to defeat adversary",
-  C:"Intelligence – the ability to understand Enemy and solve complex problems or make decisions with outcomes benefiting to our forces"}, correct:["A"]},
-{q:"Mark the right Intelligence collection disciplines:", opts:{A:"GEOINT, HUMINT, DARKINT",B:"AI, MEDINT, TECHINT",C:"CI, MASINT, ACINT"}, correct:["C"]},
-{q:"What is the maintenance timeline at the Brigade support area (BSA)?", opts:{A:"36 hours",B:"24 hours",C:"2 hours",D:"6 hours"}, correct:["B"]},
-{q:"Levels of sustainment are:", opts:{A:"Strategical, Administrative, Units",B:"Strategical, Operational, Tactical",C:"Operational, Units, Theater"}, correct:["B"]},
-{q:"Push supply system in Sustainment means:", opts:{A:"Supplies are passed after request",B:"Supplies are passed without request"}, correct:["B"]},
-{q:"What is the maximum effect that tactical obstacles can have on the enemy if they are NOT covered by fire?", opts:{A:"Disrupt",B:"Fix",C:"If obstacles are not covered, no effect at all",D:"Delay"}, correct:["A"]},
-{q:"What are the types of battle positions?", opts:{A:"Individual-emplaced, special design barricades, inside combat vehicles",B:"Trench shovel, folding spade, excavator",C:"Primary, Alternate, Supplementary, Subsequent"}, correct:["C"]},
-{q:"Which of the following is NOT a mobility task for engineers?", opts:{A:"Clearance of Fields of fire",B:"Combined arms breaching",C:"Constructing and maintaining combat roads and trails",D:"Performing forward aviation combat engineering (FACE)",E:"Gap crossing operations"}, correct:["A"]},
-{q:"What is the purpose for Fire Support Coordination Measures?", opts:{A:"Coordinate the movement of FS system",B:"Facilitate the rapid engagement of targets",C:"Restrict areas of IF engagement"}, correct:["B"]},
-{q:"Which statement represents correct definitions of Neutralization effect?", opts:{
-  A:"Render a target out of action permanently or ineffective for a long period of time producing 10–30 percent casualties or material damage",
-  B:"Render a target ineffective for a short period of time producing 10–30 percent casualties or material damage",
-  C:"Temporarily degrade the performance of a force or weapons system below the level needed to accomplish the mission and producing 10–30 percent casualties or material damage"}, correct:["B"]},
-{q:"Which element is not a part of fire support system?", opts:{A:"Surveillance Target Acquisition",B:"Delivery System",C:"Battle damage assessment"}, correct:["C"]},
-{q:"What are the fundamentals of total air defence? How is NATINAMDS?", opts:{
-  A:"Active air and Missile defence, Passive air and Missile defence, Air policing, Ballistic and cruise missile defence",
-  B:"Surveillance, Active air and Missile defence, Passive air and Missile defence, Battle Management Command, Control, Communications and Intelligence",
-  C:"Active air and Missile defence, Passive air and Missile defence, Ballistic missile defence, Fighter air defence"}, correct:["B"]},
-{q:"What are the fundamentals of Air defence planning?", opts:{A:"MASS, MIX, MOBILITY, INTEGRATION",B:"SURVEILANCE, MASS, MIX, OVERKILL",C:"EARLY WARNING, OVERKILL, CONTROL ENGAGEMANT"}, correct:["A"]},
-{q:"What are the air defence employment guidelines?", opts:{A:"Mutual support, Overlapping fires, Balanced fires",B:"Mutual support, Defence 360°, defence in depth",C:"Defence 360°, support blue force, engagement in the air"}, correct:["A"]},
-{q:"Choose the right definition of P.A.C.E plan in CIS:", opts:{
-  A:"It designates the order in which an element will move through available communications systems until contact can be established with the desired distant element",
-  B:"It is a tool, used to precisely program radio stations with frequencies that best suits them",
-  C:"It is a combination of code words, passwords and technical means as a whole used to ensure discipline in voice and data networks"}, correct:["A"]},
-{q:"Which radio waves have the ability to be reflected from upper layers of ionosphere?", opts:{A:"Very high frequency (30–300 MHz)",B:"High frequency (3–30 MHz)",C:"Ultra high frequency (300–3000 MHz)"}, correct:["B"]},
-{q:"Mark the right answer. Information operations are aimed to effect target audiences:", opts:{A:"Will, understanding, capabilities",B:"Effects, integrity, will",C:"Centralized planning, integrity, capabilities"}, correct:["A"]},
-{q:"Which element is not part of INFO OPS?", opts:{A:"Public affairs",B:"Electronic warfare",C:"PPP"}, correct:["A"]},
-{q:"Which INFO OPS cycle of operational level is correct?", opts:{A:"Propaganda analyses, planning, counter propaganda measures",B:"Assessment, planning, preparation, execution",C:"Planning, execution, assessment"}, correct:["B"]},
-{q:"Please select one of core CIMIC functions:", opts:{A:"Cultural heritage objects protection",B:"Support to the Force",C:"Coordination and control of troop's movement"}, correct:["B"]},
-{q:"What is a Civil-Military Interaction?", opts:{A:"Function",B:"Type of operation",C:"Group of activities"}, correct:["C"]},
-{q:"Please select the right answer:", opts:{
-  A:"PSYOPS are activities designed to support CIMIC function and STRATCOM",
-  B:"PSYOPS are activities designed to influence the perceptions, attitudes, and behaviours of selected target audiences",
-  C:"PSYOPS are activities designed to change enemy thinking, civilians support, commanders decision making"}, correct:["B"]},
-{q:"CORE functions are:", opts:{
-  A:"Get the Task, Plan the OPS, Prepare, Move, Execute, Report",
-  B:"Find, Fix, Strike, Exploit",
-  C:"Intelligence, Info activities, Sustainment, Fires, C2, Protection, Manoeuver, CIMIC"}, correct:["B"]},
-{q:"Battle steps correct sequence is:", opts:{A:"Plan, Rehearsals, Movement",B:"Plan, Movement, Execution, EOM",C:"Task, Plan, Execute"}, correct:["A"]},
-{q:'One of the Principles How to lead the Battle "Psychological Warfare" statement: ATTACKS DESIGNED TO DEMORALIZE THE ENEMY CAN CAUSE THEM TO REGROUP AND COUNTERATTACK is:', opts:{A:"True",B:"False"}, correct:["B"]},
-{q:'Principle\'s How to lead the Battle "Learning from Past Battles" Self-Assessment main criteria is:', opts:{
-  A:"After each action analyze what went right or wrong",
-  B:"Analyze how it became wrong or right",
-  C:"After each action analyze yourself decisions"}, correct:["B"]},
-{q:'Principle of war "Concentration of force" correct statement:', opts:{A:"Condition – Complicated coordination",B:"Condition – High risk",C:"Condition – Exact place and time"}, correct:["A"]},
-{q:"Command (C2) is:", opts:{A:"Leadership, Decision making, Authority",B:"Leadership, Information, Authority",C:"Decision making, Authority, CIS"}, correct:["A"]},
-{q:'Statement "a commander\'s position during the battle is in TAC CP" is:', opts:{A:"True",B:"False"}, correct:["B"]},
-{q:"Which one is not a characteristic of Territorial Defence?", opts:{A:"Defensive in nature",B:"Use of light weapons",C:"Mobile defence",D:"Small unit's tactics",E:"Close cooperation with civil society"}, correct:["C"]},
-{q:"Which element is not considered as LTU Territorial Defence player?", opts:{A:"Regular Forces",B:"National Defence Voluntary Forces",C:"Commandant Unit",D:"Lithuanian Rifleman Union",E:"Civil Society"}, correct:["A"]},
-{q:"You are the battalion commander. For the operation you have got CS platoon under Operational control (OPCON). According to this Authority you can reorganize this unit and give a new task.", opts:{A:"True",B:"False"}, correct:["B"]},
-{q:"Select one or more:", opts:{
-  A:"Disciplined initiative following the intent of a HHQ",
-  B:"Centralized decision making",
-  C:"Subordinates must deal with HHQ before deviating from the plan",
-  D:"Orders are as simple and short as possible"}, correct:["A","D"], multi:true},
-{q:"What does IPOE stand for?", opts:{A:"Intelligence Preparation of Operational Environment",B:"Intelligence Planning of Operational Engagement",C:"Intelligence Preparation of Operational Execution"}, correct:["A"], cat:"abbr"},
-{q:"What does ICP stand for?", opts:{A:"Intelligence Coordination Plan",B:"Intelligence Collection Plan",C:"Intelligence Control Procedure"}, correct:["B"], cat:"abbr"},
-{q:"What does PIR stand for?", opts:{A:"Priority Intelligence Requirements",B:"Primary Intelligence Report",C:"Priority Information Request"}, correct:["A"], cat:"abbr"},
-{q:"What does SIR stand for?", opts:{A:"Strategic Intelligence Requirements",B:"Specific Intelligence Requirements",C:"Surveillance Information Report"}, correct:["B"], cat:"abbr"},
-{q:"What does NAI stand for?", opts:{A:"National Area of Intelligence",B:"Named Area of Interest",C:"Notified Area of Interest"}, correct:["B"], cat:"abbr"},
-{q:"What does TAI stand for?", opts:{A:"Tactical Area of Intelligence",B:"Target Area of Interest",C:"Target Assessment Information"}, correct:["B"], cat:"abbr"},
-{q:"What does HVT stand for?", opts:{A:"High Value Target",B:"High Vulnerability Target",C:"Hostile Verified Target"}, correct:["A"], cat:"abbr"},
-{q:"What does HPT stand for?", opts:{A:"High Priority Target",B:"High Payoff Target",C:"Hostile Primary Target"}, correct:["B"], cat:"abbr"},
-{q:"What does AO stand for?", opts:{A:"Attack Object",B:"Area of Operations",C:"Assigned Objective"}, correct:["A"], cat:"abbr"},
-{q:"What does IAO stand for?", opts:{A:"Intelligence Area of Operations",B:"Intermediate Attack Object",C:"Initial Attack Objective"}, correct:["B"], cat:"abbr"},
-{q:"What does ACOA stand for?", opts:{A:"Adversary Course of Action",B:"Adversary Concept of Attack",C:"Assessment of Combat Operations"}, correct:["A"], cat:"abbr"},
-{q:"What does MD stand for?", opts:{A:"Main Defence",B:"Most Dangerous",C:"Military Direction"}, correct:["B"], cat:"abbr"},
-{q:"What does ML stand for?", opts:{A:"Mission Line",B:"Most Likely",C:"Main Location"}, correct:["B"], cat:"abbr"},
-{q:"What does ENY stand for?", opts:{A:"Enemy",B:"Engagement",C:"Entry"}, correct:["A"], cat:"abbr"},
-{q:"What does ME stand for?", opts:{A:"Main Effort",B:"Military Element",C:"Mission Execution"}, correct:["A"], cat:"abbr"},
-{q:"What does SE stand for?", opts:{A:"Strategic Element",B:"Supporting Effort",C:"Secondary Engagement"}, correct:["B"], cat:"abbr"},
-{q:"What does PL stand for?", opts:{A:"Phase Line",B:"Planning Limit",C:"Position Line"}, correct:["A"], cat:"abbr"},
-{q:"What does ASIC stand for?", opts:{A:"All Sources Intelligence Center",B:"Allied Strategic Intelligence Command",C:"All Systems Intelligence Coordination"}, correct:["A"], cat:"abbr"},
-{q:"What does CTL stand for?", opts:{A:"Combat Target List",B:"Collection Task List",C:"Command Task Line"}, correct:["B"], cat:"abbr"},
-{q:"What does ISR stand for?", opts:{A:"Intelligence Surveillance Reconnaissance",B:"Intelligence Strategic Reporting",C:"Information Surveillance Response"}, correct:["A"], cat:"abbr"},
-{q:"What does ISTAR stand for?", opts:{A:"Intelligence Surveillance Target Acquisition and Reconnaissance",B:"Intelligence Support Tactical Assessment and Reporting",C:"Intelligence Surveillance Tactical Analysis and Response"}, correct:["A"], cat:"abbr"},
-{q:"What does INTREP stand for?", opts:{A:"Intelligence Report",B:"Intelligence Representation",C:"Intelligence Response"}, correct:["A"], cat:"abbr"},
-{q:"What does INTSUM stand for?", opts:{A:"Intelligence Support Mission",B:"Intelligence Summary",C:"Intelligence Surveillance Update"}, correct:["B"], cat:"abbr"},
-{q:"What does GRINTSUM stand for?", opts:{A:"Ground Intelligence Summary",B:"Graphic Intelligence Summary",C:"General Reconnaissance Intelligence Summary"}, correct:["B"], cat:"abbr"},
-{q:"What does TCT stand for in CIMIC?", opts:{A:"Tactical Coordination Team",B:"Tactical CIMIC Team",C:"Tactical Civilian Taskforce"}, correct:["B"], cat:"abbr"},
-{q:"What does FSG stand for in CIMIC?", opts:{A:"Force Support Group",B:"Functional Support Group",C:"Functional Specialists Group"}, correct:["C"], cat:"abbr"},
-{q:"What does MSR stand for?", opts:{A:"Military Supply Route",B:"Main Supply Route",C:"Main Support Road"}, correct:["B"], cat:"abbr"},
-{q:"What does ASR stand for?", opts:{A:"Alternative Supply Route",B:"Additional Support Route",C:"Area Supply Route"}, correct:["A"], cat:"abbr"},
-{q:"What does BSA/DSA stand for?", opts:{A:"Battalion/Division Supply Area",B:"Brigade/Division Support Area",C:"Brigade/Deployment Support Area"}, correct:["B"], cat:"abbr"},
-{q:"What does FSA stand for?", opts:{A:"Field Support Area",B:"Force Supply Area",C:"Forward Support Area"}, correct:["C"], cat:"abbr"},
-{q:"What does CBT TR stand for?", opts:{A:"Combat Transport",B:"Combat Train",C:"Combat Training"}, correct:["B"], cat:"abbr"},
-{q:"What does FLD TR stand for?", opts:{A:"Field Train",B:"Forward Logistics Train",C:"Field Transport"}, correct:["A"], cat:"abbr"},
-{q:"What does CSS stand for?", opts:{A:"Combat Supply System",B:"Combat Service Support (Sustainment)",C:"Combat Support Service"}, correct:["B"], cat:"abbr"},
-{q:"What does LRP stand for?", opts:{A:"Logistics Resupply Point",B:"Logistic Release Point",C:"Logistics Rear Position"}, correct:["B"], cat:"abbr"},
-{q:"What does MCP stand for?", opts:{A:"Main Collection Point",B:"Maintenance Collection Point",C:"Military Control Point"}, correct:["B"], cat:"abbr"},
-{q:"What does UMCP stand for?", opts:{A:"Unit Medical Collection Point",B:"Unit Maintenance Collection Point",C:"Unit Main Control Point"}, correct:["B"], cat:"abbr"},
-{q:"What does BAS stand for?", opts:{A:"Brigade Aid Station",B:"Battalion Aid Station",C:"Battalion Ammunition Supply"}, correct:["B"], cat:"abbr"},
-{q:"What does CRT stand for?", opts:{A:"Combat Recovery Team",B:"Combat Repair Team",C:"Combat Resupply Team"}, correct:["B"], cat:"abbr"},
-{q:"What does R3P stand for?", opts:{A:"Rearm, Repair, Recovery Point",B:"Rearm, Resupply, Refuel Point",C:"Repair, Resupply, Refuel Point"}, correct:["B"], cat:"abbr"},
-{q:"What does AXP stand for?", opts:{A:"Aid Exchange Point",B:"Ambulance Exchange Point",C:"Ammunition Exchange Point"}, correct:["B"], cat:"abbr"},
-{q:"What does JLSG stand for?", opts:{A:"Joint Land Support Group",B:"Joint Logistics Service Group",C:"Joint Logistics Support Group"}, correct:["C"], cat:"abbr"},
-{q:"Which list contains the units shown in the provided Kaliningrad diagram?", opts:{
-  A:"11 AC, 18 M Div, 9 M Regt, 79 M Regt, 11 T Regt, 7 M Regt, 336 N I Bde",
-  B:"11 AC, 18 T Div, 9 T Regt, 79 N I Regt, 11 M Regt, 7 T Regt, 336 M Bde",
-  C:"18 AC, 11 M Div, 7 M Regt, 79 T Regt, 9 T Regt, 336 AC"}, correct:["A"]},
-{q:"Which statement best describes a Company in the Russian Federation Armed Forces?", opts:{
-  A:"The smallest military unit commanded by a lieutenant",
-  B:"The lowest tactical unit capable to conduct small ops alone on the battlefield",
-  C:"A tactical unit consisting of several battalions"}, correct:["B"]},
-{q:"Which statement best describes a Regiment in the Russian Federation Armed Forces?", opts:{
-  A:"A support unit primarily responsible for logistics and maintenance",
-  B:"Regiment is the main tactical formation",
-  C:"The lowest tactical unit capable to conduct small operations alone on the battlefield"}, correct:["B"]},
-{q:"What are the three main doctrinal pillars of the Lithuanian Armed Forces (LAF)?", opts:{
-  A:"Maneuver warfare, Mission command, Active territorial defence",
-  B:"Maneuver warfare, Centralized command, Passive territorial defence",
-  C:"Attrition warfare, Mission command, Collective defence"}, correct:["A"]},
-{q:"What are the fundamentals of Air Defence planning?", opts:{
-  A:"Mutual Support, Overlapping Fires, Balanced Fires",
-  B:"Mass, Mix, Mobility, Integration",
-  C:"Surveillance, Early Warning, Overkill, Control"}, correct:["B"], cat:"notes"},
-{q:"What are the four Air Defence (AD) tasks?", opts:{
-  A:"Mass, Mix, Mobility, Integration",
-  B:"Unit AD, Area AD, Point AD, Axis AD",
-  C:"Mutual Support, Overlapping Fires, Balanced Fires",
-  D:"Active AD, Passive AD, Air Policing, Missile Defence"}, correct:["B"], cat:"notes"},
-{q:"What is Civil-Military Interaction (CMI)?", opts:{
-  A:"A military function",
-  B:"A type of operation",
-  C:"A group of activities"}, correct:["C"], cat:"notes"},
-{q:"What are Information Operations (INFO OPS) aimed to affect?", opts:{
-  A:"Will, Understanding, Capabilities",
-  B:"Morale, Logistics, Command",
-  C:"Information, Intelligence, Communication"}, correct:["A"], cat:"notes"},
-{q:"What is Civil-Military Cooperation (CIMIC)?", opts:{
-  A:"A military joint function that integrates the understanding of civil factors and enables, facilitates and conducts civil-military interaction",
-  B:"A civilian organization responsible for coordinating military operations",
-  C:"An information activity designed to influence enemy will and capabilities"}, correct:["A"], cat:"notes"},
-{q:"What are the three main CIMIC focus areas?", opts:{
-  A:"Civil-Military Liaison, Support to the Force, Support to Non-Military Actors and to the Civil Environment",
-  B:"Civil-Military Liaison, Psychological Operations, Support to the Force",
-  C:"Support to the Force, Information Operations, Civil-Military Interaction"}, correct:["A"], cat:"notes"},
-{q:"How are CIMIC activities conducted across Rear, Close and Deep operations?", opts:{
-  A:"Rear – no entry; Close – unlimited actions; Deep – limited actions",
-  B:"Rear – actions without limitations; Close – actions with limitations; Deep – no entry, information is collected through other sources",
-  C:"Rear – actions with limitations; Close – no entry; Deep – actions without limitations"}, correct:["B"], cat:"notes"},
-{q:"What four factors are required for indirect fire to have the desired effect?", opts:{
-  A:"Accurate in time, accurate on the ground, correct type of ammunition, correct amount of ammunition",
-  B:"Accurate in distance, correct weapon system, correct target, maximum amount of ammunition",
-  C:"Accurate in time, correct firing position, correct weapon system, minimum amount of ammunition"}, correct:["A"], cat:"notes"},
-{q:"What are the three main Fire Support effects?", opts:{
-  A:"Harassment, Terrain effects, Psychological effects",
-  B:"Suppression, Neutralization, Destruction",
-  C:"Delay, Disrupt, Defeat"}, correct:["B"], cat:"notes"},
-{q:"What are the three types of Fire Support Delivery Systems?", opts:{
-  A:"Land based, Air based, Sea based",
-  B:"Mortar, Artillery, Rocket",
-  C:"Land based, Space based, Air based"}, correct:["A"], cat:"notes"},
-{q:"What is the role of Field Artillery Support?", opts:{
-  A:"To protect friendly forces from enemy air attacks",
-  B:"To assist the supported commander's maneuver by suppressing, neutralizing, or destroying enemy attack and defence formations",
-  C:"To provide intelligence and reconnaissance for maneuver units"}, correct:["B"], cat:"notes"},
-{q:"What are the three levels of Sustainment?", opts:{
-  A:"Strategic, Operational, Tactical",
-  B:"Strategic, Administrative, Unit",
-  C:"Operational, Tactical, Combat"}, correct:["A"], cat:"notes"},
-{q:"What is Sustainment?", opts:{
-  A:"The provision of logistics, personnel services and health services necessary to maintain operations",
-  B:"The provision of supplies and ammunition only",
-  C:"The coordination of combat operations and intelligence"}, correct:["A"], cat:"notes"},
-{q:"What does Class I Supply include?", opts:{A:"Ammunition",B:"Fuel and oil",C:"Food and water"}, correct:["C"], cat:"notes"},
-{q:"What does Class II Supply include?", opts:{A:"Clothing and equipment",B:"Construction materials",C:"Fuel and lubricants"}, correct:["A"], cat:"notes"},
-{q:"What does Class III Supply include?", opts:{A:"Ammunition",B:"Fuel and oil",C:"Food and water"}, correct:["B"], cat:"notes"},
-{q:"What does Class IV Supply include?", opts:{A:"Clothing and equipment",B:"Construction materials",C:"Ammunition"}, correct:["B"], cat:"notes"},
-{q:"What does Class V Supply include?", opts:{A:"Fuel and oil",B:"Construction materials",C:"Ammunition"}, correct:["C"], cat:"notes"},
-{q:"What is Supply Point Distribution?", opts:{
-  A:"Supplies are delivered directly to the unit",
-  B:"The unit collects supplies from a supply point",
-  C:"Supplies are delivered only after a request"}, correct:["B"], cat:"notes"},
-{q:"What is Unit Distribution?", opts:{
-  A:"The unit travels to a supply point to collect supplies",
-  B:"Supplies are delivered directly to the unit",
-  C:"Supplies are stored at the BSA until requested"}, correct:["B"], cat:"notes"},
-{q:"What does the Push Supply System mean?", opts:{
-  A:"Supplies are provided only after the unit sends a request",
-  B:"Supplies are provided without a specific request from the unit",
-  C:"The unit must collect supplies from a supply point"}, correct:["B"], cat:"notes"},
-{q:"What does the Pull Supply System mean?", opts:{
-  A:"Supplies are provided based on a unit's request",
-  B:"Supplies are automatically delivered without request",
-  C:"Supplies are delivered only to the BSA"}, correct:["A"], cat:"notes"},
-{q:"Which answer correctly matches the Medical Roles with their levels?", opts:{
-  A:"Role 1 – Battalion; Role 2 – Brigade; Role 3 – National; Role 4 – National",
-  B:"Role 1 – Brigade; Role 2 – Battalion; Role 3 – Division; Role 4 – National",
-  C:"Role 1 – Battalion; Role 2 – Division; Role 3 – Brigade; Role 4 – Strategic"}, correct:["A"], cat:"notes"},
-{q:"What are the four Key CSS Functions at the Tactical Level?", opts:{
-  A:"Supply, Maintenance, Transportation, Combat Health Support",
-  B:"Supply, Intelligence, Transportation, Fire Support",
-  C:"Maintenance, Medical Evacuation, Engineering, Transportation"}, correct:["A"], cat:"notes"},
-{q:"What is the maintenance timeline at Brigade level?", opts:{A:"2–4 hours",B:"24–48 hours",C:"48–72 hours"}, correct:["B"], cat:"notes"},
-{q:"What is the maintenance timeline at Division level?", opts:{A:"24–48 hours",B:"48–72 hours",C:"72+ hours"}, correct:["C"], cat:"notes"},
-{q:"What is the correct sequence of the Intelligence Cycle?", opts:{
-  A:"Collection → Direction → Processing → Dissemination",
-  B:"Direction → Collection → Processing → Dissemination",
-  C:"Direction → Processing → Collection → Dissemination"}, correct:["B"], cat:"notes"},
-{q:"Which stage of the Intelligence Cycle involves gathering information from different sources?", opts:{A:"Direction",B:"Collection",C:"Dissemination"}, correct:["B"], cat:"notes"},
-{q:"Which stage of the Intelligence Cycle transforms collected information into usable intelligence?", opts:{A:"Collection",B:"Processing",C:"Direction"}, correct:["B"], cat:"notes"},
-{q:"Which stage of the Intelligence Cycle delivers intelligence to the appropriate users/decision-makers?", opts:{A:"Processing",B:"Collection",C:"Dissemination"}, correct:["C"], cat:"notes"},
-{q:"Which statement correctly defines Intelligence?", opts:{
-  A:"Information collected only about enemy forces and their locations",
-  B:"The product resulting from the directed collection and processing of information regarding the environment and the capabilities and intentions of actors, in order to identify threats and offer opportunities for decision-makers",
-  C:"The process of collecting information without analysis or processing"}, correct:["B"], cat:"notes"},
-{q:"What are the five Russian Federation Military Districts?", opts:{
-  A:"Moscow, Leningrad, Southern, Central, Eastern",
-  B:"Moscow, Western, Northern, Central, Eastern",
-  C:"Leningrad, Moscow, Western, Siberian, Southern"}, correct:["A"], cat:"notes"},
-{q:"Which statement correctly describes a Company in the Russian Federation Armed Forces?", opts:{
-  A:"It is the main tactical formation",
-  B:"It is the lowest tactical unit capable of conducting small operations alone on the battlefield",
-  C:"It is primarily a support and logistics unit"}, correct:["B"], cat:"notes"},
-{q:"Which statement correctly describes a Regiment in the Russian Federation Armed Forces?", opts:{
-  A:"It is the lowest tactical unit capable of conducting small operations alone",
-  B:"It is primarily an administrative formation",
-  C:"It is the main tactical formation"}, correct:["C"], cat:"notes"},
-{q:"Which statement correctly describes a Brigade in the Russian Federation Armed Forces?", opts:{
-  A:"It is a strategic-level formation",
-  B:"It is the main tactical formation at the same level as a Regiment",
-  C:"It is a formation between Division and Army"}, correct:["B"], cat:"notes"},
-{q:"Which statement correctly describes a Corps in the Russian Federation Armed Forces?", opts:{
-  A:"It can be formed in an area which is not suitable for an Army",
-  B:"It is always formed as a permanent strategic formation",
-  C:"It is the lowest tactical formation capable of independent operations"}, correct:["A"], cat:"notes"},
-{q:"At what level does an Army operate in the Russian Federation Armed Forces?", opts:{
-  A:"Tactical level",
-  B:"Operational level",
-  C:"Strategic level"}, correct:["B"], cat:"notes"},
-{q:"What are the two main types of warfare in the U.S. doctrinal framing?", opts:{
-  A:"Conventional Warfare and Unconventional Warfare",
-  B:"Conventional Warfare and Irregular Warfare",
-  C:"Irregular Warfare and Hybrid Warfare"}, correct:["B"], cat:"notes"},
-{q:"Which statement best describes Irregular Warfare (IW)?", opts:{
-  A:"A violent struggle between states fought primarily with conventional forces",
-  B:"Indirect, asymmetric or non-attributable activities using military and non-military capabilities",
-  C:"Warfare conducted exclusively by Special Operations Forces"}, correct:["B"], cat:"notes"},
-{q:"What is the relationship between Unconventional Warfare (UW) and Irregular Warfare (IW)?", opts:{
-  A:"UW and IW are separate and unrelated types of warfare",
-  B:"IW is a specific activity within UW",
-  C:"UW is a specific activity within IW"}, correct:["C"], cat:"notes"},
-{q:"Which of the following are Principles of War?", opts:{
-  A:"Freedom of Action, Flexibility, Initiative, Security",
-  B:"Intelligence, Fire Support, Logistics, Command",
-  C:"Direction, Collection, Processing, Dissemination"}, correct:["A"], cat:"notes"},
-{q:"Which of the following are also Principles of War?", opts:{
-  A:"Mass, Mix, Mobility, Integration",
-  B:"Surprise and Deception, Simplicity, Legitimacy, Restraint",
-  C:"Shaping, Decisive, Sustaining, Supporting"}, correct:["B"], cat:"notes"},
-{q:"What are the five basic elements of a Mission Statement?", opts:{
-  A:"Who, What, Where, When, Why",
-  B:"Who, How, Where, Mission, Purpose",
-  C:"What, Where, How, Task, End State"}, correct:["A"], cat:"notes"},
-{q:"What are the four types of Conceptual Framework?", opts:{
-  A:"Fighting Power, Geographic Framework, Functional Framework, Operations Framework",
-  B:"Fighting Power, Tactical Framework, Operational Framework, Strategic Framework",
-  C:"Geographic Framework, Mission Framework, Combat Framework, Operations Framework"}, correct:["A"], cat:"notes"},
-{q:"Which answer correctly matches the Geographic Framework areas with their primary purpose?", opts:{
-  A:"Deep – engage ENY; Close – ensure freedom of action; Rear – find and fix ENY",
-  B:"Deep – find and fix ENY; Close – engage ENY; Rear – ensure freedom of action",
-  C:"Deep – ensure freedom of action; Close – find and fix ENY; Rear – engage ENY"}, correct:["B"], cat:"notes"},
-{q:"What are the four Core Functions of the Functional Framework?", opts:{
-  A:"Find, Fix, Strike, Exploit",
-  B:"Find, Engage, Destroy, Sustain",
-  C:"Shape, Fix, Strike, Decisive"}, correct:["A"], cat:"notes"},
-{q:"What are the three types of actions in the Operations Framework?", opts:{
-  A:"Find, Fix, Strike",
-  B:"Deep, Close, Rear",
-  C:"Shaping, Decisive, Sustaining"}, correct:["C"], cat:"notes"},
-{q:"What is the correct sequence of the Battle Steps?", opts:{
-  A:"Task → Plan → Rehearsals → Movement → Execution → EOM",
-  B:"Plan → Task → Movement → Rehearsals → EOM → Execution",
-  C:"Task → Movement → Plan → Execution → Rehearsals → EOM"}, correct:["A"], cat:"notes"},
-{q:"What is the main purpose of Psychological Operations (PSYOPS)?", opts:{
-  A:"To influence the perceptions, attitudes, and behaviors of selected target audiences",
-  B:"To physically destroy enemy capabilities",
-  C:"To collect intelligence about selected target audiences"}, correct:["A"], cat:"notes"},
-{q:"What are the three types of PSYOPS?", opts:{
-  A:"White, Gray, Black PSYOPS",
-  B:"Overt, Direct, Indirect PSYOPS",
-  C:"Strategic, Operational, Tactical PSYOPS"}, correct:["A"], cat:"notes"},
-{q:"What is the STRATCOM process?", opts:{
-  A:"Analyze, Plan, Integrate, Assess",
-  B:"Plan, Execute, Control, Report",
-  C:"Analyze, Collect, Execute, Disseminate"}, correct:["A"], cat:"notes"},
-{q:"In which operational domains does STRATCOM operate?", opts:{
-  A:"Air, Land, Maritime, Space, Cyberspace",
-  B:"Strategic, Operational, Tactical, Information",
-  C:"Physical, Virtual, Cognitive, Social"}, correct:["A"], cat:"notes"},
-{q:"What does INFO OPS stand for?", opts:{
-  A:"Intelligence Operations",
-  B:"Information Operations",
-  C:"Integrated Operations"}, correct:["B"], cat:"notes"}
+{q:"What are Tactical Activities?", opts:{
+  A:"Defensive, Offensive, Stability, Enabling",
+  B:"Defensive, Offensive, Security, Warfighting",
+  C:"Peace Support, Security, Stability, Enabling",
+  D:"Defensive, Security, Peace Support, Warfighting"}, correct:["A"]},
+{q:"What are Land Tactical Operations?", opts:{
+  A:"Defensive, Offensive, Stability",
+  B:"Defensive, Offensive, Enabling",
+  C:"Offensive, Security, Warfighting",
+  D:"Defensive, Stability, Enabling"}, correct:["A"]},
+{q:"What are Operations Themes?", opts:{
+  A:"Defensive, Offensive, Stability, Enabling",
+  B:"Peacetime Military Engagement, Peace Support, Security, Warfighting",
+  C:"Defensive, Offensive, Security, Stability",
+  D:"Peace Support, Defensive, Enabling, Warfighting"}, correct:["B"]},
+{q:"What is FEBA?", opts:{
+  A:"A line indicating the most forward positions of friendly forces",
+  B:"The foremost limits of areas in which ground combat units are deployed, excluding areas where covering, guard or screening forces operate",
+  C:"A line used only for coordination of fire support",
+  D:"The maximum range of friendly artillery"}, correct:["B"]},
+{q:"What is FLOT?", opts:{
+  A:"A line indicating the most forward positions of friendly forces at a specific time",
+  B:"A line where troops must report to their command echelon",
+  C:"The boundary of the friendly rear area",
+  D:"The foremost limit of ground combat units, excluding security forces"}, correct:["A"]},
+{q:"What is a Phase Line (PL)?", opts:{
+  A:"A line separating friendly and enemy forces",
+  B:"A line used for control and coordination of military operations",
+  C:"A line showing maximum artillery range",
+  D:"A line where troops must stop and report"}, correct:["B"]},
+{q:"What is a Report Line (RL)?", opts:{
+  A:"A line used to identify enemy positions",
+  B:"A line indicating the most forward friendly forces",
+  C:"A line at which troops, after reaching it, must report to their command echelon",
+  D:"A line separating the main body from security forces"}, correct:["C"]},
+{q:"What is the main difference between FLOT and FEBA?", opts:{
+  A:"FLOT indicates the most forward friendly positions, while FEBA marks the foremost limits of areas where ground combat units are deployed",
+  B:"FEBA is always farther forward than FLOT",
+  C:"FLOT applies only to enemy forces",
+  D:"There is no difference"}, correct:["A"]},
+{q:"Where is the FLOT located in relation to friendly security forces?", opts:{
+  A:"Behind the friendly main body",
+  B:"At the rear boundary",
+  C:"Forward of the areas where covering, guard or screening forces are operating",
+  D:"At the same position as FEBA"}, correct:["C"]},
+{q:"What are the three types of forces?", opts:{
+  A:"Heavy, Medium, Light",
+  B:"Heavy, Mechanized, Light",
+  C:"Armored, Medium, Infantry",
+  D:"Heavy, Mobile, Light"}, correct:["A"]},
+{q:"What are the three key characteristics used to classify forces?", opts:{
+  A:"Protection, Firepower, Mobility",
+  B:"Protection, Speed, Firepower",
+  C:"Mobility, Intelligence, Protection",
+  D:"Firepower, Sustainability, Mobility"}, correct:["A"]},
+{q:"What is a Start Point (SP)?", opts:{
+  A:"A point where units return under the authority of their respective commanders",
+  B:"A point where vehicle movement begins to be under the control of the march commander",
+  C:"A point used to assist units in complying with the timetable",
+  D:"A manned post used to control traffic"}, correct:["B"]},
+{q:"What is a Release Point (RP)?", opts:{
+  A:"A point where the march begins",
+  B:"A point used to check the timetable",
+  C:"A point where elements of a column return under the authority of their respective commanders",
+  D:"A point where military police stop all movement"}, correct:["C"]},
+{q:"What is a Check Point (CP)?", opts:{
+  A:"A well-defined point on a route used to assist marching units in complying with the timetable",
+  B:"A point where the column returns to unit control",
+  C:"A point where the march commander assumes control",
+  D:"A manned traffic-control position"}, correct:["A"]},
+{q:"What is a Traffic Control Post (TCP)?", opts:{
+  A:"A point marking the beginning of a march",
+  B:"A manned post used to prevent interruption of traffic flow or movement along a designated route",
+  C:"A point where units leave the march column",
+  D:"A point used only to calculate movement time"}, correct:["B"]},
+{q:"What are the three march techniques?", opts:{
+  A:"Open Column, Close Column, Infiltration",
+  B:"Open Column, Tactical Column, Infiltration",
+  C:"Close Column, March Column, Dispersion",
+  D:"Open Column, Close Column, Tactical March"}, correct:["A"]},
+{q:"What are the three main security tasks?", opts:{
+  A:"Screen, Guard, Cover",
+  B:"Screen, Protect, Defend",
+  C:"Guard, Attack, Cover",
+  D:"Observe, Guard, Defend"}, correct:["A"]},
+{q:"What is the main task of a Screen force?", opts:{
+  A:"Protect the main body by fighting to gain time",
+  B:"Observe, identify and report information",
+  C:"Operate independently of the main body",
+  D:"Protect key infrastructure"}, correct:["B"]},
+{q:"How does a Screen force ordinarily fight?", opts:{
+  A:"To destroy the enemy",
+  B:"To gain time",
+  C:"Only in self-defence",
+  D:"Independently of the main body"}, correct:["C"]},
+{q:"What is the main task of a Guard force?", opts:{
+  A:"Observe and report only",
+  B:"Protect the main body by observing and reporting information on the enemy and fighting to gain time",
+  C:"Protect key infrastructure in the rear area",
+  D:"Operate independently of the main body"}, correct:["B"]},
+{q:"What is the main task of a Cover force?", opts:{
+  A:"Observe and identify the enemy only",
+  B:"Protect the main body by intercepting, engaging, disrupting and deceiving the enemy",
+  C:"Fight only in self-defence",
+  D:"Protect installations and LOC"}, correct:["B"]},
+{q:"Which security force operates independently of the main body?", opts:{
+  A:"Screen",
+  B:"Guard",
+  C:"Cover",
+  D:"Local Security"}, correct:["C"]},
+{q:"What is the purpose of Local Security?", opts:{
+  A:"To prevent units from being surprised by the enemy",
+  B:"To intercept and destroy the enemy",
+  C:"To protect only key infrastructure",
+  D:"To operate independently of the main body"}, correct:["A"]},
+{q:"Who conducts Local Security?", opts:{
+  A:"Only reconnaissance units",
+  B:"Only security forces",
+  C:"All elements of the force",
+  D:"Only the main body"}, correct:["C"]},
+{q:"When do units perform Local Security?", opts:{
+  A:"Only during defensive operations",
+  B:"Only when enemy contact is expected",
+  C:"During all operations/activities despite their size and tasks",
+  D:"Only in rear areas"}, correct:["C"]},
+{q:"What does Area Security focus on protecting?", opts:{
+  A:"Only the main body",
+  B:"Forces, installations, key infrastructure, LOC and specific terrain within a given area",
+  C:"Only reconnaissance forces",
+  D:"Only command posts"}, correct:["B"]},
+{q:"Area Security is usually associated with:", opts:{
+  A:"Forward security",
+  B:"Offensive operations",
+  C:"Rear area / base security",
+  D:"Screening operations"}, correct:["C"]},
+{q:"What is the purpose of an Advance to Contact?", opts:{
+  A:"To destroy the enemy immediately",
+  B:"To gain or regain contact with an enemy under the most favorable conditions",
+  C:"To withdraw from contact with the enemy",
+  D:"To protect the main body"}, correct:["B"]},
+{q:"Advance to Contact is normally executed in preparation for:", opts:{
+  A:"Defensive activities",
+  B:"Withdrawal",
+  C:"Subsequent offensive activities",
+  D:"Stability activities"}, correct:["C"]},
+{q:"When does an Advance to Contact end?", opts:{
+  A:"When the enemy withdraws",
+  B:"When a force is positioned for the subsequent activity",
+  C:"When two moving forces unexpectedly meet",
+  D:"When contact with the enemy is lost"}, correct:["B"]},
+{q:"What is the purpose of a Meeting Engagement?", opts:{
+  A:"To regain contact with the enemy",
+  B:"To wrest the initiative from the enemy when two moving forces meet",
+  C:"To avoid contact with the enemy",
+  D:"To prepare for defensive activities"}, correct:["B"]},
+{q:"When does a Meeting Engagement generally occur?", opts:{
+  A:"When two opposing forces meet unexpectedly while conducting another tactical activity",
+  B:"When one force deliberately attacks a prepared enemy position",
+  C:"During a planned withdrawal",
+  D:"Only during defensive operations"}, correct:["A"]},
+{q:"What characterizes a Meeting Engagement?", opts:{
+  A:"One side knows exactly where the enemy is",
+  B:"There is surprise on both sides",
+  C:"Only the enemy is surprised",
+  D:"Both forces are stationary"}, correct:["B"]},
+{q:"What is the key difference between Advance to Contact and Meeting Engagement?", opts:{
+  A:"Both are conducted only in defence",
+  B:"Advance to Contact seeks to establish contact, while Meeting Engagement occurs unexpectedly when two moving forces meet",
+  C:"Meeting Engagement seeks to avoid contact",
+  D:"There is no difference"}, correct:["B"]},
+{q:"Which activity seeks to establish contact with the enemy?", opts:{
+  A:"Meeting Engagement",
+  B:"Withdrawal",
+  C:"Advance to Contact",
+  D:"Guard"}, correct:["C"]},
+{q:"Which activity occurs unexpectedly?", opts:{
+  A:"Advance to Contact",
+  B:"Meeting Engagement",
+  C:"March",
+  D:"Security"}, correct:["B"]},
+{q:"What is a Link-up?", opts:{
+  A:"A meeting of two or more friendly forces on the battlefield",
+  B:"A meeting of friendly and enemy forces",
+  C:"A movement of forces to the rear",
+  D:"A replacement of one unit by another"}, correct:["A"]},
+{q:"What are the key reasons to conduct a Link-up?", opts:{
+  A:"To assist breakout, join/support a force, complete encirclement, or conduct a subsequent activity",
+  B:"Only to assist an encircled force",
+  C:"Only to conduct passage of lines",
+  D:"To avoid contact with enemy forces"}, correct:["A"]},
+{q:"A Link-up may be conducted to assist:", opts:{
+  A:"The withdrawal of an enemy force",
+  B:"The breakout of an encircled friendly force",
+  C:"Enemy reconnaissance",
+  D:"The movement of civilians"}, correct:["B"]},
+{q:"A Link-up may be conducted to complete:", opts:{
+  A:"The withdrawal of a friendly force",
+  B:"The encirclement of an enemy force",
+  C:"A tactical road march",
+  D:"A reconnaissance mission"}, correct:["B"]},
+{q:"Which subsequent activities may follow a Link-up?", opts:{
+  A:"Relief in place, passage of lines, attack or defence",
+  B:"Only reconnaissance and security",
+  C:"Only withdrawal and retirement",
+  D:"Only attack"}, correct:["A"]},
+{q:"During a Link-up, the moving force and the in-place force should be:", opts:{
+  A:"Under separate commands",
+  B:"Under a single command",
+  C:"Under enemy control",
+  D:"Without a designated command"}, correct:["B"]},
+{q:"Does Link-up have a task verb?", opts:{
+  A:"Yes",
+  B:"No"}, correct:["B"]},
+{q:"What is the purpose of Relief of Troops (ROT)?", opts:{
+  A:"To allow one force to take over the actions or activities from another",
+  B:"To establish contact with the enemy",
+  C:"To conduct reconnaissance",
+  D:"To encircle an enemy force"}, correct:["A"]},
+{q:"When can Relief of Troops be undertaken?", opts:{
+  A:"When forces are unable to continue their mission",
+  B:"When forces are required for activities in another area",
+  C:"When forces have accomplished their mission",
+  D:"All of the above"}, correct:["D"]},
+{q:"What is Relief in Place (RIP)?", opts:{
+  A:"One force moves through another force",
+  B:"All or part of a force is replaced in an operating area by an incoming unit",
+  C:"A force withdraws from enemy contact",
+  D:"Two friendly forces meet"}, correct:["B"]},
+{q:"What is Forward Passage of Lines (FPOL)?", opts:{
+  A:"One force moves through another force, e.g. to continue an attack",
+  B:"A force is replaced by another force",
+  C:"A force moves from contact through another unit in defence",
+  D:"A force conducts a tactical road march"}, correct:["A"]},
+{q:"What is Rearward Passage of Lines (RPOL)?", opts:{
+  A:"A force moves forward through another force to attack",
+  B:"A force moving, usually from contact, passes through another unit in defence",
+  C:"One force replaces another in the same position",
+  D:"Two friendly forces link up"}, correct:["B"]},
+{q:"Which type of relief is commonly used when rotating forces in area defence?", opts:{
+  A:"FPOL",
+  B:"RPOL",
+  C:"RIP",
+  D:"Link-up"}, correct:["C"]},
+{q:"Which type involves a force passing through another force to continue an attack?", opts:{
+  A:"RIP",
+  B:"FPOL",
+  C:"RPOL",
+  D:"ROT"}, correct:["B"]},
+{q:"Which type involves a force usually moving from contact through another unit in defence?", opts:{
+  A:"RIP",
+  B:"FPOL",
+  C:"RPOL",
+  D:"Link-up"}, correct:["C"]},
+{q:"Why may forces be relieved?", opts:{
+  A:"Rotation to avoid exhaustion",
+  B:"They have accomplished their mission",
+  C:"They are required in another area",
+  D:"All of the above"}, correct:["D"]},
+{q:"What is a Passage Point (PP)?", opts:{
+  A:"An area free of mines and obstacles",
+  B:"A specifically designated place where passing units pass through the stationary unit",
+  C:"A line where responsibility transitions between forces",
+  D:"A lane through an enemy obstacle"}, correct:["B"]},
+{q:"What is a Passage Lane?", opts:{
+  A:"A lane through an enemy or friendly obstacle that provides safe passage for a passing force",
+  B:"A designated place where units report",
+  C:"An area completely free of obstacles",
+  D:"A line separating friendly and enemy forces"}, correct:["A"]},
+{q:"What is a Passage Gap?", opts:{
+  A:"A single designated passage point",
+  B:"A lane through an obstacle",
+  C:"An area free of armed mines or obstacles whose width and direction allow a friendly force to pass through in tactical formation",
+  D:"A line where command is transferred"}, correct:["C"]},
+{q:"What is a Battle Handover Line (BHL)?", opts:{
+  A:"A line indicating the most forward friendly forces",
+  B:"A designated phase line where responsibility transitions from the stationary force to the moving force or vice versa",
+  C:"A line used only during FPOL",
+  D:"A boundary between two enemy units"}, correct:["B"]},
+{q:"What is Withdrawal?", opts:{
+  A:"To move away from a hostile entity while out of contact",
+  B:"To disengage and move away from a hostile entity",
+  C:"To move towards the enemy",
+  D:"To replace another force"}, correct:["B"]},
+{q:"What is Retirement?", opts:{
+  A:"To disengage from an enemy while in contact",
+  B:"To attack a hostile entity",
+  C:"To move away from a hostile entity while out of contact",
+  D:"To establish contact with the enemy"}, correct:["C"]},
+{q:"What is the key difference between Withdrawal and Retirement?", opts:{
+  A:"Withdrawal involves disengagement from the enemy, while Retirement occurs when the force is not in contact",
+  B:"Retirement involves disengagement, while Withdrawal occurs out of contact",
+  C:"Both are conducted while in contact",
+  D:"There is no difference"}, correct:["A"]},
+{q:"What is the purpose of Demonstrations and Feints?", opts:{
+  A:"To destroy the enemy",
+  B:"To deceive an enemy while avoiding becoming decisively engaged",
+  C:"To withdraw from the enemy",
+  D:"To seize terrain"}, correct:["B"]},
+{q:"What is the purpose of a Demonstration?", opts:{
+  A:"To distract the enemy's attention without seeking contact",
+  B:"To seek contact with the enemy",
+  C:"To destroy enemy forces",
+  D:"To seize enemy positions"}, correct:["A"]},
+{q:"What is the purpose of a Feint?", opts:{
+  A:"To distract the enemy without contact",
+  B:"To distract an enemy force by seeking contact with it",
+  C:"To avoid the enemy",
+  D:"To conduct reconnaissance"}, correct:["B"]},
+{q:"What is the key difference between Demonstration and Feint?", opts:{
+  A:"Demonstration involves contact; Feint does not",
+  B:"Demonstration is without actual contact; Feint seeks contact",
+  C:"Both are without contact",
+  D:"Both always seek decisive engagement"}, correct:["B"]},
+{q:"What are the key requirements of a Feint?", opts:{
+  A:"It must avoid contact and use minimum combat power",
+  B:"It must involve contact, have sufficient combat power, and appear real",
+  C:"It must only use reconnaissance forces",
+  D:"It must become decisively engaged"}, correct:["B"]},
+{q:"What are the three reconnaissance methods?", opts:{
+  A:"Reconnaissance by stealth, reconnaissance by fire, reconnaissance in force",
+  B:"Route, area, zone reconnaissance",
+  C:"Screen, guard, cover",
+  D:"Observation, surveillance, patrol"}, correct:["A"]},
+{q:"Which reconnaissance form focuses on a specific area or objective?", opts:{
+  A:"Route reconnaissance",
+  B:"Area (Objective) reconnaissance",
+  C:"Zone reconnaissance",
+  D:"Reconnaissance in force"}, correct:["B"]},
+{q:"Which reconnaissance form focuses on a specific route?", opts:{
+  A:"Area reconnaissance",
+  B:"Special reconnaissance",
+  C:"Route reconnaissance",
+  D:"Zone reconnaissance"}, correct:["C"]},
+{q:"Which reconnaissance form covers a designated zone?", opts:{
+  A:"Route reconnaissance",
+  B:"Zone reconnaissance",
+  C:"Area reconnaissance",
+  D:"Special reconnaissance"}, correct:["B"]}
 ];
 
-let ACTIVE = [];
 let current = 0;
-let userAnswers = [];
-let answered = [];
+let userAnswers = new Array(QUESTIONS.length).fill(null).map(()=>[]);
+let answered = new Array(QUESTIONS.length).fill(false);
 
-const menuArea = document.getElementById('menuArea');
 const quizArea = document.getElementById('quizArea');
 const resultsArea = document.getElementById('resultsArea');
 const counter = document.getElementById('counter');
 const progressFill = document.getElementById('progressFill');
 
-function showMenu(){
-  quizArea.style.display = 'none';
-  resultsArea.style.display = 'none';
-  menuArea.style.display = 'block';
-  progressFill.style.width = '0%';
-  counter.textContent = 'CHOOSE A SECTION';
-  document.getElementById('menuHeaderBtn').style.visibility = 'hidden';
-
-  const abbrCount = QUESTIONS.filter(q=>q.cat==='abbr').length;
-  const notesCount = QUESTIONS.filter(q=>q.cat==='notes').length;
-  const generalCount = QUESTIONS.length - abbrCount - notesCount;
-
-  let html = `<div class="menu-title">Choose which questions you'd like to practice.</div>`;
-  html += `<div class="menu-options">`;
-  html += `<button class="menu-opt" data-cat="all"><span><span class="mtitle">All questions</span><span class="mcount">${QUESTIONS.length} questions</span></span><span class="marrow">→</span></button>`;
-  html += `<button class="menu-opt" data-cat="general"><span><span class="mtitle">General questions</span><span class="mcount">${generalCount} questions</span></span><span class="marrow">→</span></button>`;
-  html += `<button class="menu-opt" data-cat="abbr"><span><span class="mtitle">Abbreviations</span><span class="mcount">${abbrCount} questions</span></span><span class="marrow">→</span></button>`;
-  html += `<button class="menu-opt" data-cat="notes"><span><span class="mtitle">Notes</span><span class="mcount">${notesCount} questions</span></span><span class="marrow">→</span></button>`;
-  html += `</div>`;
-  menuArea.innerHTML = html;
-
-  document.querySelectorAll('.menu-opt').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const cat = btn.dataset.cat;
-      if(cat === 'all') ACTIVE = QUESTIONS.slice();
-      else if(cat === 'general') ACTIVE = QUESTIONS.filter(q=>!q.cat);
-      else ACTIVE = QUESTIONS.filter(q=>q.cat===cat);
-      startQuiz();
-    });
-  });
-}
-
-function startQuiz(){
-  current = 0;
-  userAnswers = new Array(ACTIVE.length).fill(null).map(()=>[]);
-  answered = new Array(ACTIVE.length).fill(false);
-  menuArea.style.display = 'none';
-  resultsArea.style.display = 'none';
-  quizArea.style.display = 'block';
-  document.getElementById('menuHeaderBtn').style.visibility = 'visible';
-  renderQuestion();
-}
-
 function renderQuestion(){
-  const q = ACTIVE[current];
+  const q = QUESTIONS[current];
   const isMulti = !!q.multi;
-  counter.textContent = `QUESTION ${current+1} / ${ACTIVE.length}`;
-  progressFill.style.width = `${(current/ACTIVE.length)*100}%`;
+  counter.textContent = `QUESTION ${current+1} / ${QUESTIONS.length}`;
+  progressFill.style.width = `${(current/QUESTIONS.length)*100}%`;
 
   const isAnswered = answered[current];
   let html = `<div class="qnum">Q${current+1}${isMulti ? ' · select one or more' : ''}</div>`;
@@ -671,7 +650,7 @@ function renderQuestion(){
   if(!isAnswered && isMulti){
     html += `<button class="action" id="checkBtn" disabled>Check</button>`;
   } else if(isAnswered){
-    html += `<button class="action" id="nextBtn">${current === ACTIVE.length-1 ? 'Results' : 'Next →'}</button>`;
+    html += `<button class="action" id="nextBtn">${current === QUESTIONS.length-1 ? 'Results' : 'Next →'}</button>`;
   } else {
     html += `<span></span>`;
   }
@@ -682,14 +661,14 @@ function renderQuestion(){
 }
 
 function isCorrectAnswer(idx){
-  const q = ACTIVE[idx];
+  const q = QUESTIONS[idx];
   const sel = userAnswers[idx].slice().sort();
   const cor = q.correct.slice().sort();
   return sel.length === cor.length && sel.every((v,i)=>v===cor[i]);
 }
 
 function attachHandlers(){
-  const q = ACTIVE[current];
+  const q = QUESTIONS[current];
   const isMulti = !!q.multi;
   const isAnswered = answered[current];
 
@@ -720,7 +699,7 @@ function attachHandlers(){
   } else {
     const nextBtn = document.getElementById('nextBtn');
     nextBtn.addEventListener('click', ()=>{
-      if(current === ACTIVE.length-1){
+      if(current === QUESTIONS.length-1){
         showResults();
       } else {
         current++;
@@ -741,13 +720,13 @@ function showResults(){
   resultsArea.style.display = 'block';
 
   let correctCount = 0;
-  ACTIVE.forEach((q,i)=>{ if(isCorrectAnswer(i)) correctCount++; });
-  const pct = Math.round((correctCount/ACTIVE.length)*100);
+  QUESTIONS.forEach((q,i)=>{ if(isCorrectAnswer(i)) correctCount++; });
+  const pct = Math.round((correctCount/QUESTIONS.length)*100);
 
-  let html = `<div class="score-headline">${correctCount} / ${ACTIVE.length}</div>`;
+  let html = `<div class="score-headline">${correctCount} / ${QUESTIONS.length}</div>`;
   html += `<div class="score-sub">${pct}% answered correctly</div>`;
 
-  ACTIVE.forEach((q,i)=>{
+  QUESTIONS.forEach((q,i)=>{
     const correct = isCorrectAnswer(i);
     html += `<div class="review-item">`;
     html += `<span class="tag ${correct ? 'ok':'bad'}">${correct ? 'CORRECT' : 'INCORRECT'}</span>`;
@@ -761,14 +740,17 @@ function showResults(){
     html += `</div>`;
   });
 
-  html += `<div class="restart-row" style="gap:14px;">
-    <button class="action" id="restartBtn">Retry this section</button>
-    <button class="action" id="menuBtn">Choose another section</button>
-  </div>`;
+  html += `<div class="restart-row"><button class="action" id="restartBtn">Retry quiz</button></div>`;
   resultsArea.innerHTML = html;
 
-  document.getElementById('restartBtn').addEventListener('click', startQuiz);
-  document.getElementById('menuBtn').addEventListener('click', showMenu);
+  document.getElementById('restartBtn').addEventListener('click', ()=>{
+    current = 0;
+    userAnswers = new Array(QUESTIONS.length).fill(null).map(()=>[]);
+    answered = new Array(QUESTIONS.length).fill(false);
+    resultsArea.style.display = 'none';
+    quizArea.style.display = 'block';
+    renderQuestion();
+  });
 }
 
 function escapeHtml(str){
@@ -777,8 +759,7 @@ function escapeHtml(str){
   return div.innerHTML;
 }
 
-document.getElementById('menuHeaderBtn').addEventListener('click', showMenu);
-showMenu();
+renderQuestion();
 </script>
 </body>
 </html>
