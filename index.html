@@ -1,765 +1,913 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M102 — Quiz</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division Theory – Test Prep</title>
 <style>
   :root{
-    --bg: #1b1c16;
-    --panel: #24261d;
-    --line: #3a3c2d;
-    --khaki: #8d8f5f;
-    --khaki-bright: #b7ba82;
-    --cream: #e9e6d8;
-    --muted: #9a9c86;
-    --ok: #6f8f57;
-    --ok-bg: #2a3320;
-    --bad: #a24b3f;
-    --bad-bg: #332019;
+    --bg:#f3f2ec; --card:#ffffff; --ink:#1d2219; --muted:#5f6657; --line:#dcdccf;
+    --olive:#2f3d27; --olive2:#45593a; --gold:#b8963a;
+    --ok:#2e7d32; --okbg:#e8f3e8; --bad:#b3261e; --badbg:#fbeae8; --sel:#e9eee3;
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--cream);
-    font-family: Georgia, "Times New Roman", serif;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding: 40px 20px 80px;
-  }
-  .wrap{
-    width:100%;
-    max-width:680px;
-  }
-  header{
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 18px;
-    margin-bottom: 28px;
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  h1{
-    font-size: 1.5rem;
-    letter-spacing: 0.02em;
-    margin:0;
-    font-weight:700;
-    color:var(--khaki-bright);
-  }
-  .counter{
-    font-family: "Courier New", monospace;
-    font-size:0.85rem;
-    color:var(--muted);
-    white-space:nowrap;
-  }
-  .progress-track{
-    height:3px;
-    background:var(--line);
-    margin-bottom:36px;
-    position:relative;
-  }
-  .progress-fill{
-    height:3px;
-    background:var(--khaki);
-    transition:width 0.3s ease;
-  }
-  .qnum{
-    font-family:"Courier New",monospace;
-    color:var(--khaki);
-    font-size:0.9rem;
-    margin-bottom:8px;
-  }
-  .qtext{
-    font-size:1.25rem;
-    line-height:1.45;
-    margin: 0 0 24px 0;
-    color:var(--cream);
-  }
-  .options{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-bottom: 28px;
-  }
-  .opt{
-    display:flex;
-    align-items:flex-start;
-    gap:14px;
-    padding:14px 16px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    cursor:pointer;
-    text-align:left;
-    font-family:inherit;
-    font-size:1rem;
-    color:var(--cream);
-    line-height:1.4;
-  }
-  .opt:hover{ border-color:var(--khaki); }
-  .opt .mark{
-    flex:0 0 20px;
-    font-family:"Courier New",monospace;
-    color:var(--muted);
-  }
-  .opt.selected{
-    border-color:var(--khaki-bright);
-    background:#2c2e21;
-  }
-  .opt.selected .mark{ color:var(--khaki-bright); }
-  .opt.correct{
-    border-color:var(--ok);
-    background:var(--ok-bg);
-  }
-  .opt.incorrect{
-    border-color:var(--bad);
-    background:var(--bad-bg);
-  }
-  .opt.disabled{ cursor:default; }
-  .controls{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-  }
-  button.action{
-    font-family:"Courier New",monospace;
-    font-size:0.9rem;
-    letter-spacing:0.02em;
-    background:transparent;
-    color:var(--khaki-bright);
-    border:1px solid var(--khaki);
-    padding:11px 22px;
-    cursor:pointer;
-  }
-  button.action:hover{ background:var(--khaki); color:var(--bg); }
-  button.action:disabled{
-    opacity:0.35;
-    cursor:not-allowed;
-    background:transparent;
-    color:var(--muted);
-    border-color:var(--line);
-  }
-  button.ghost{
-    background:transparent;
-    border:none;
-    color:var(--muted);
-    font-family:"Courier New",monospace;
-    font-size:0.85rem;
-    cursor:pointer;
-    text-decoration:underline;
-  }
-  .feedback{
-    font-family:"Courier New",monospace;
-    font-size:0.85rem;
-    margin-bottom:18px;
-    min-height:1.2em;
-  }
-  .feedback.ok{ color:var(--ok); }
-  .feedback.bad{ color:var(--bad); }
-
-  /* results screen */
-  .score-headline{
-    font-size:2.4rem;
-    color:var(--khaki-bright);
-    margin:0 0 4px 0;
-  }
-  .score-sub{
-    color:var(--muted);
-    margin-bottom:32px;
-    font-size:0.95rem;
-  }
-  .review-item{
-    border-top:1px solid var(--line);
-    padding:16px 0;
-  }
-  .review-item .rq{
-    font-size:1rem;
-    margin-bottom:8px;
-    line-height:1.4;
-  }
-  .review-item .ra{
-    font-family:"Courier New",monospace;
-    font-size:0.85rem;
-    margin:3px 0;
-  }
-  .review-item .ra.your-wrong{ color:var(--bad); }
-  .review-item .ra.correct{ color:var(--ok); }
-  .review-item .tag{
-    display:inline-block;
-    font-family:"Courier New",monospace;
-    font-size:0.75rem;
-    padding:2px 8px;
-    margin-bottom:8px;
-  }
-  .tag.ok{ background:var(--ok-bg); color:var(--ok); }
-  .tag.bad{ background:var(--bad-bg); color:var(--bad); }
-  .restart-row{
-    margin-top:36px;
-    display:flex;
-    justify-content:center;
-  }
-  .menu-title{
-    font-size:1.15rem;
-    color:var(--cream);
-    margin: 0 0 24px 0;
-    line-height:1.4;
-  }
-  .menu-options{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
-  .menu-opt{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:14px;
-    padding:18px 20px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    cursor:pointer;
-    text-align:left;
-    font-family:inherit;
-    color:var(--cream);
-    width:100%;
-  }
-  .menu-opt:hover{ border-color:var(--khaki); }
-  .menu-opt .mtitle{
-    font-size:1.05rem;
-    margin-bottom:4px;
-  }
-  .menu-opt .mcount{
-    font-family:"Courier New",monospace;
-    font-size:0.8rem;
-    color:var(--muted);
-  }
-  .menu-opt .marrow{
-    color:var(--khaki);
-    font-family:"Courier New",monospace;
-    flex:0 0 auto;
-  }
-  .empty-note{
-    color:var(--muted);
-    font-size:0.95rem;
-    line-height:1.5;
-  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:var(--olive);color:#fff}
+  .bar{max-width:820px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .badge{width:34px;height:34px;border:2px solid var(--gold);border-radius:6px;display:grid;place-items:center;
+    font-weight:800;font-size:13px;letter-spacing:.5px;color:var(--gold);flex:none}
+  .bar h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.3px}
+  .bar small{display:block;color:#c9d1bf;font-weight:400;font-size:12.5px}
+  main{max-width:820px;margin:0 auto;padding:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.8px;color:var(--olive2);margin:0 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;
+    font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;user-select:none}
+  .chip .n{font-size:12px;color:var(--muted)}
+  .chip.on{border-color:var(--olive2);background:var(--sel)}
+  .chip.on::before{content:"✓";color:var(--olive2);font-weight:700}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:1.5px solid var(--line)}
+  .seg button.on{background:var(--olive2);color:#fff}
+  .lbl{font-size:13px;color:var(--muted);margin:14px 0 6px}
+  .btn{white-space:nowrap;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;background:var(--olive);color:#fff}
+  .btn:hover{background:var(--olive2)}
+  .btn.ghost{background:#fff;color:var(--olive);border:1.5px solid var(--olive2)}
+  .btn.ghost:hover{background:var(--sel)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0}
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px;gap:10px}
+  .tag{background:var(--sel);color:var(--olive2);border-radius:6px;padding:2px 8px;font-weight:600;font-size:12.5px}
+  .prog{height:6px;background:#e5e5dc;border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+  .q{font-size:18.5px;font-weight:650;margin:2px 0 16px;line-height:1.4}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);
+    background:#fff;border-radius:10px;padding:12px 14px;font:inherit;font-size:15.5px;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--olive2);background:#fafbf7}
+  .opt .k{flex:none;width:26px;height:26px;border-radius:6px;background:#eef0e8;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--olive2)}
+  .opt.sel{border-color:var(--olive2);background:var(--sel)}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.ok .k{background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:var(--badbg)}
+  .opt.bad .k{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:14.5px;border-left:4px solid var(--ok);background:var(--okbg)}
+  .fb.bad{border-left-color:var(--bad);background:var(--badbg)}
+  .fb b{display:block;margin-bottom:3px}
+  .src{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+  .hint{font-size:12px;color:var(--muted)}
+  .big{font-size:46px;font-weight:800;color:var(--olive);line-height:1}
+  .sub{color:var(--muted);margin-top:4px}
+  .tb{display:grid;grid-template-columns:minmax(120px,210px) 1fr 54px;gap:8px 10px;align-items:center;font-size:14px}
+  .tb .track{height:10px;background:#e8e8de;border-radius:99px;overflow:hidden}
+  .tb .track i{display:block;height:100%;background:var(--olive2)}
+  .tb .pct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .rev{border-top:1px solid var(--line);padding:14px 0}
+  .rev:first-child{border-top:0;padding-top:0}
+  .rev .qq{font-weight:650;margin-bottom:6px}
+  .a-ok{color:var(--ok)} .a-bad{color:var(--bad);text-decoration:line-through}
+  .rev .ex{font-size:14px;color:var(--muted);margin-top:4px}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:650}
+  .hidden{display:none!important}
+  .center{text-align:center}
+  footer{max-width:820px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:var(--muted)}
+  @media (max-width:560px){ .nav .hint{display:none} .tag{white-space:nowrap} .q{font-size:17px} .tb{grid-template-columns:110px 1fr 44px} .big{font-size:38px} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>M102</h1>
-    <div class="counter" id="counter"></div>
-  </header>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div id="quizArea"></div>
-  <div id="resultsArea" style="display:none;"></div>
-  <footer style="margin-top:50px; text-align:center; color:var(--line); font-family:'Courier New',monospace; font-size:0.75rem;">Results are calculated locally — nothing is sent anywhere.</footer>
-</div>
+<header><div class="bar"><div class="badge">XX</div>
+  <div><h1>Division Theory – Test Prep</h1><small>M111/112 Division module · L2B · built from the course lectures</small></div></div></header>
+
+<main>
+  <!-- START -->
+  <section id="start">
+    <div class="card">
+      <h2>1 · Topics</h2>
+      <div class="chips" id="chips"></div>
+      <div class="row" style="margin-top:10px"><button class="linkbtn" id="allT">Select all</button><span class="hint">·</span><button class="linkbtn" id="noneT">Clear</button></div>
+      <div class="lbl">2 · Number of questions</div>
+      <div class="seg" id="segN"></div>
+      <div class="lbl">3 · Mode</div>
+      <div class="seg" id="segM">
+        <button data-m="practice" class="on">Practice – answer shown at once</button>
+        <button data-m="exam">Exam – results at the end</button>
+      </div>
+      <div style="margin-top:18px" class="row">
+        <button class="btn" id="go">Start test</button>
+        <span class="hint" id="poolInfo"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Study</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px">Browse every question with the correct answer and the explanation, grouped by topic.</p>
+      <button class="btn ghost" id="study">Open answer list</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="meta"><span class="tag" id="qTopic"></span><span id="qCount"></span></div>
+      <div class="prog"><i id="qProg"></i></div>
+      <div class="q" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div id="qFb"></div>
+      <div class="nav">
+        <button class="linkbtn" id="quit">Quit</button>
+        <span class="hint">Keys: 1–4 / A–D to answer · Enter = next</span>
+        <button class="btn" id="next" disabled>Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card center">
+      <div class="big" id="rPct"></div>
+      <div class="sub" id="rSub"></div>
+      <div class="row" style="justify-content:center;margin-top:16px">
+        <button class="btn" id="retryWrong">Retry wrong answers</button>
+        <button class="btn ghost" id="again">Same settings, new questions</button>
+        <button class="btn ghost" id="home">Home</button>
+      </div>
+    </div>
+    <div class="card"><h2>By topic</h2><div class="tb" id="rTopics"></div></div>
+    <div class="card"><h2 id="rRevTitle">Review</h2><div id="rRev"></div></div>
+  </section>
+
+  <!-- STUDY LIST -->
+  <section id="studyList" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Answer list</h2><button class="btn ghost" id="studyBack">← Back</button></div>
+      <div id="studyBody"></div>
+    </div>
+  </section>
+</main>
+<footer>Questions are drawn only from the course lectures (DIV OPS, DIV INTRO, COS brief, DIV CLOSE, DIV REAR, BSM, FS enablers, Air-Ground, EW, ISTAR, MND-N). Options are shuffled every time.</footer>
 
 <script>
-// Question bank. Each question: {q, opts:{A,B,C[,D]}, correct:["X"], multi?:true}
+// Question bank: first option in "o" is always the correct one (options are shuffled at runtime).
+const TOPICS = {
+  env:   "Operational environment",
+  units: "Unit types & enablers",
+  mdo:   "Multi-domain",
+  frame: "Frameworks (geographic & others)",
+  hml:   "Heavy / Medium / Light",
+  cp:    "Command posts & HQ",
+  core:  "Core functions & roles"
+};
+
 const QUESTIONS = [
-{q:"What are Tactical Activities?", opts:{
-  A:"Defensive, Offensive, Stability, Enabling",
-  B:"Defensive, Offensive, Security, Warfighting",
-  C:"Peace Support, Security, Stability, Enabling",
-  D:"Defensive, Security, Peace Support, Warfighting"}, correct:["A"]},
-{q:"What are Land Tactical Operations?", opts:{
-  A:"Defensive, Offensive, Stability",
-  B:"Defensive, Offensive, Enabling",
-  C:"Offensive, Security, Warfighting",
-  D:"Defensive, Stability, Enabling"}, correct:["A"]},
-{q:"What are Operations Themes?", opts:{
-  A:"Defensive, Offensive, Stability, Enabling",
-  B:"Peacetime Military Engagement, Peace Support, Security, Warfighting",
-  C:"Defensive, Offensive, Security, Stability",
-  D:"Peace Support, Defensive, Enabling, Warfighting"}, correct:["B"]},
-{q:"What is FEBA?", opts:{
-  A:"A line indicating the most forward positions of friendly forces",
-  B:"The foremost limits of areas in which ground combat units are deployed, excluding areas where covering, guard or screening forces operate",
-  C:"A line used only for coordination of fire support",
-  D:"The maximum range of friendly artillery"}, correct:["B"]},
-{q:"What is FLOT?", opts:{
-  A:"A line indicating the most forward positions of friendly forces at a specific time",
-  B:"A line where troops must report to their command echelon",
-  C:"The boundary of the friendly rear area",
-  D:"The foremost limit of ground combat units, excluding security forces"}, correct:["A"]},
-{q:"What is a Phase Line (PL)?", opts:{
-  A:"A line separating friendly and enemy forces",
-  B:"A line used for control and coordination of military operations",
-  C:"A line showing maximum artillery range",
-  D:"A line where troops must stop and report"}, correct:["B"]},
-{q:"What is a Report Line (RL)?", opts:{
-  A:"A line used to identify enemy positions",
-  B:"A line indicating the most forward friendly forces",
-  C:"A line at which troops, after reaching it, must report to their command echelon",
-  D:"A line separating the main body from security forces"}, correct:["C"]},
-{q:"What is the main difference between FLOT and FEBA?", opts:{
-  A:"FLOT indicates the most forward friendly positions, while FEBA marks the foremost limits of areas where ground combat units are deployed",
-  B:"FEBA is always farther forward than FLOT",
-  C:"FLOT applies only to enemy forces",
-  D:"There is no difference"}, correct:["A"]},
-{q:"Where is the FLOT located in relation to friendly security forces?", opts:{
-  A:"Behind the friendly main body",
-  B:"At the rear boundary",
-  C:"Forward of the areas where covering, guard or screening forces are operating",
-  D:"At the same position as FEBA"}, correct:["C"]},
-{q:"What are the three types of forces?", opts:{
-  A:"Heavy, Medium, Light",
-  B:"Heavy, Mechanized, Light",
-  C:"Armored, Medium, Infantry",
-  D:"Heavy, Mobile, Light"}, correct:["A"]},
-{q:"What are the three key characteristics used to classify forces?", opts:{
-  A:"Protection, Firepower, Mobility",
-  B:"Protection, Speed, Firepower",
-  C:"Mobility, Intelligence, Protection",
-  D:"Firepower, Sustainability, Mobility"}, correct:["A"]},
-{q:"What is a Start Point (SP)?", opts:{
-  A:"A point where units return under the authority of their respective commanders",
-  B:"A point where vehicle movement begins to be under the control of the march commander",
-  C:"A point used to assist units in complying with the timetable",
-  D:"A manned post used to control traffic"}, correct:["B"]},
-{q:"What is a Release Point (RP)?", opts:{
-  A:"A point where the march begins",
-  B:"A point used to check the timetable",
-  C:"A point where elements of a column return under the authority of their respective commanders",
-  D:"A point where military police stop all movement"}, correct:["C"]},
-{q:"What is a Check Point (CP)?", opts:{
-  A:"A well-defined point on a route used to assist marching units in complying with the timetable",
-  B:"A point where the column returns to unit control",
-  C:"A point where the march commander assumes control",
-  D:"A manned traffic-control position"}, correct:["A"]},
-{q:"What is a Traffic Control Post (TCP)?", opts:{
-  A:"A point marking the beginning of a march",
-  B:"A manned post used to prevent interruption of traffic flow or movement along a designated route",
-  C:"A point where units leave the march column",
-  D:"A point used only to calculate movement time"}, correct:["B"]},
-{q:"What are the three march techniques?", opts:{
-  A:"Open Column, Close Column, Infiltration",
-  B:"Open Column, Tactical Column, Infiltration",
-  C:"Close Column, March Column, Dispersion",
-  D:"Open Column, Close Column, Tactical March"}, correct:["A"]},
-{q:"What are the three main security tasks?", opts:{
-  A:"Screen, Guard, Cover",
-  B:"Screen, Protect, Defend",
-  C:"Guard, Attack, Cover",
-  D:"Observe, Guard, Defend"}, correct:["A"]},
-{q:"What is the main task of a Screen force?", opts:{
-  A:"Protect the main body by fighting to gain time",
-  B:"Observe, identify and report information",
-  C:"Operate independently of the main body",
-  D:"Protect key infrastructure"}, correct:["B"]},
-{q:"How does a Screen force ordinarily fight?", opts:{
-  A:"To destroy the enemy",
-  B:"To gain time",
-  C:"Only in self-defence",
-  D:"Independently of the main body"}, correct:["C"]},
-{q:"What is the main task of a Guard force?", opts:{
-  A:"Observe and report only",
-  B:"Protect the main body by observing and reporting information on the enemy and fighting to gain time",
-  C:"Protect key infrastructure in the rear area",
-  D:"Operate independently of the main body"}, correct:["B"]},
-{q:"What is the main task of a Cover force?", opts:{
-  A:"Observe and identify the enemy only",
-  B:"Protect the main body by intercepting, engaging, disrupting and deceiving the enemy",
-  C:"Fight only in self-defence",
-  D:"Protect installations and LOC"}, correct:["B"]},
-{q:"Which security force operates independently of the main body?", opts:{
-  A:"Screen",
-  B:"Guard",
-  C:"Cover",
-  D:"Local Security"}, correct:["C"]},
-{q:"What is the purpose of Local Security?", opts:{
-  A:"To prevent units from being surprised by the enemy",
-  B:"To intercept and destroy the enemy",
-  C:"To protect only key infrastructure",
-  D:"To operate independently of the main body"}, correct:["A"]},
-{q:"Who conducts Local Security?", opts:{
-  A:"Only reconnaissance units",
-  B:"Only security forces",
-  C:"All elements of the force",
-  D:"Only the main body"}, correct:["C"]},
-{q:"When do units perform Local Security?", opts:{
-  A:"Only during defensive operations",
-  B:"Only when enemy contact is expected",
-  C:"During all operations/activities despite their size and tasks",
-  D:"Only in rear areas"}, correct:["C"]},
-{q:"What does Area Security focus on protecting?", opts:{
-  A:"Only the main body",
-  B:"Forces, installations, key infrastructure, LOC and specific terrain within a given area",
-  C:"Only reconnaissance forces",
-  D:"Only command posts"}, correct:["B"]},
-{q:"Area Security is usually associated with:", opts:{
-  A:"Forward security",
-  B:"Offensive operations",
-  C:"Rear area / base security",
-  D:"Screening operations"}, correct:["C"]},
-{q:"What is the purpose of an Advance to Contact?", opts:{
-  A:"To destroy the enemy immediately",
-  B:"To gain or regain contact with an enemy under the most favorable conditions",
-  C:"To withdraw from contact with the enemy",
-  D:"To protect the main body"}, correct:["B"]},
-{q:"Advance to Contact is normally executed in preparation for:", opts:{
-  A:"Defensive activities",
-  B:"Withdrawal",
-  C:"Subsequent offensive activities",
-  D:"Stability activities"}, correct:["C"]},
-{q:"When does an Advance to Contact end?", opts:{
-  A:"When the enemy withdraws",
-  B:"When a force is positioned for the subsequent activity",
-  C:"When two moving forces unexpectedly meet",
-  D:"When contact with the enemy is lost"}, correct:["B"]},
-{q:"What is the purpose of a Meeting Engagement?", opts:{
-  A:"To regain contact with the enemy",
-  B:"To wrest the initiative from the enemy when two moving forces meet",
-  C:"To avoid contact with the enemy",
-  D:"To prepare for defensive activities"}, correct:["B"]},
-{q:"When does a Meeting Engagement generally occur?", opts:{
-  A:"When two opposing forces meet unexpectedly while conducting another tactical activity",
-  B:"When one force deliberately attacks a prepared enemy position",
-  C:"During a planned withdrawal",
-  D:"Only during defensive operations"}, correct:["A"]},
-{q:"What characterizes a Meeting Engagement?", opts:{
-  A:"One side knows exactly where the enemy is",
-  B:"There is surprise on both sides",
-  C:"Only the enemy is surprised",
-  D:"Both forces are stationary"}, correct:["B"]},
-{q:"What is the key difference between Advance to Contact and Meeting Engagement?", opts:{
-  A:"Both are conducted only in defence",
-  B:"Advance to Contact seeks to establish contact, while Meeting Engagement occurs unexpectedly when two moving forces meet",
-  C:"Meeting Engagement seeks to avoid contact",
-  D:"There is no difference"}, correct:["B"]},
-{q:"Which activity seeks to establish contact with the enemy?", opts:{
-  A:"Meeting Engagement",
-  B:"Withdrawal",
-  C:"Advance to Contact",
-  D:"Guard"}, correct:["C"]},
-{q:"Which activity occurs unexpectedly?", opts:{
-  A:"Advance to Contact",
-  B:"Meeting Engagement",
-  C:"March",
-  D:"Security"}, correct:["B"]},
-{q:"What is a Link-up?", opts:{
-  A:"A meeting of two or more friendly forces on the battlefield",
-  B:"A meeting of friendly and enemy forces",
-  C:"A movement of forces to the rear",
-  D:"A replacement of one unit by another"}, correct:["A"]},
-{q:"What are the key reasons to conduct a Link-up?", opts:{
-  A:"To assist breakout, join/support a force, complete encirclement, or conduct a subsequent activity",
-  B:"Only to assist an encircled force",
-  C:"Only to conduct passage of lines",
-  D:"To avoid contact with enemy forces"}, correct:["A"]},
-{q:"A Link-up may be conducted to assist:", opts:{
-  A:"The withdrawal of an enemy force",
-  B:"The breakout of an encircled friendly force",
-  C:"Enemy reconnaissance",
-  D:"The movement of civilians"}, correct:["B"]},
-{q:"A Link-up may be conducted to complete:", opts:{
-  A:"The withdrawal of a friendly force",
-  B:"The encirclement of an enemy force",
-  C:"A tactical road march",
-  D:"A reconnaissance mission"}, correct:["B"]},
-{q:"Which subsequent activities may follow a Link-up?", opts:{
-  A:"Relief in place, passage of lines, attack or defence",
-  B:"Only reconnaissance and security",
-  C:"Only withdrawal and retirement",
-  D:"Only attack"}, correct:["A"]},
-{q:"During a Link-up, the moving force and the in-place force should be:", opts:{
-  A:"Under separate commands",
-  B:"Under a single command",
-  C:"Under enemy control",
-  D:"Without a designated command"}, correct:["B"]},
-{q:"Does Link-up have a task verb?", opts:{
-  A:"Yes",
-  B:"No"}, correct:["B"]},
-{q:"What is the purpose of Relief of Troops (ROT)?", opts:{
-  A:"To allow one force to take over the actions or activities from another",
-  B:"To establish contact with the enemy",
-  C:"To conduct reconnaissance",
-  D:"To encircle an enemy force"}, correct:["A"]},
-{q:"When can Relief of Troops be undertaken?", opts:{
-  A:"When forces are unable to continue their mission",
-  B:"When forces are required for activities in another area",
-  C:"When forces have accomplished their mission",
-  D:"All of the above"}, correct:["D"]},
-{q:"What is Relief in Place (RIP)?", opts:{
-  A:"One force moves through another force",
-  B:"All or part of a force is replaced in an operating area by an incoming unit",
-  C:"A force withdraws from enemy contact",
-  D:"Two friendly forces meet"}, correct:["B"]},
-{q:"What is Forward Passage of Lines (FPOL)?", opts:{
-  A:"One force moves through another force, e.g. to continue an attack",
-  B:"A force is replaced by another force",
-  C:"A force moves from contact through another unit in defence",
-  D:"A force conducts a tactical road march"}, correct:["A"]},
-{q:"What is Rearward Passage of Lines (RPOL)?", opts:{
-  A:"A force moves forward through another force to attack",
-  B:"A force moving, usually from contact, passes through another unit in defence",
-  C:"One force replaces another in the same position",
-  D:"Two friendly forces link up"}, correct:["B"]},
-{q:"Which type of relief is commonly used when rotating forces in area defence?", opts:{
-  A:"FPOL",
-  B:"RPOL",
-  C:"RIP",
-  D:"Link-up"}, correct:["C"]},
-{q:"Which type involves a force passing through another force to continue an attack?", opts:{
-  A:"RIP",
-  B:"FPOL",
-  C:"RPOL",
-  D:"ROT"}, correct:["B"]},
-{q:"Which type involves a force usually moving from contact through another unit in defence?", opts:{
-  A:"RIP",
-  B:"FPOL",
-  C:"RPOL",
-  D:"Link-up"}, correct:["C"]},
-{q:"Why may forces be relieved?", opts:{
-  A:"Rotation to avoid exhaustion",
-  B:"They have accomplished their mission",
-  C:"They are required in another area",
-  D:"All of the above"}, correct:["D"]},
-{q:"What is a Passage Point (PP)?", opts:{
-  A:"An area free of mines and obstacles",
-  B:"A specifically designated place where passing units pass through the stationary unit",
-  C:"A line where responsibility transitions between forces",
-  D:"A lane through an enemy obstacle"}, correct:["B"]},
-{q:"What is a Passage Lane?", opts:{
-  A:"A lane through an enemy or friendly obstacle that provides safe passage for a passing force",
-  B:"A designated place where units report",
-  C:"An area completely free of obstacles",
-  D:"A line separating friendly and enemy forces"}, correct:["A"]},
-{q:"What is a Passage Gap?", opts:{
-  A:"A single designated passage point",
-  B:"A lane through an obstacle",
-  C:"An area free of armed mines or obstacles whose width and direction allow a friendly force to pass through in tactical formation",
-  D:"A line where command is transferred"}, correct:["C"]},
-{q:"What is a Battle Handover Line (BHL)?", opts:{
-  A:"A line indicating the most forward friendly forces",
-  B:"A designated phase line where responsibility transitions from the stationary force to the moving force or vice versa",
-  C:"A line used only during FPOL",
-  D:"A boundary between two enemy units"}, correct:["B"]},
-{q:"What is Withdrawal?", opts:{
-  A:"To move away from a hostile entity while out of contact",
-  B:"To disengage and move away from a hostile entity",
-  C:"To move towards the enemy",
-  D:"To replace another force"}, correct:["B"]},
-{q:"What is Retirement?", opts:{
-  A:"To disengage from an enemy while in contact",
-  B:"To attack a hostile entity",
-  C:"To move away from a hostile entity while out of contact",
-  D:"To establish contact with the enemy"}, correct:["C"]},
-{q:"What is the key difference between Withdrawal and Retirement?", opts:{
-  A:"Withdrawal involves disengagement from the enemy, while Retirement occurs when the force is not in contact",
-  B:"Retirement involves disengagement, while Withdrawal occurs out of contact",
-  C:"Both are conducted while in contact",
-  D:"There is no difference"}, correct:["A"]},
-{q:"What is the purpose of Demonstrations and Feints?", opts:{
-  A:"To destroy the enemy",
-  B:"To deceive an enemy while avoiding becoming decisively engaged",
-  C:"To withdraw from the enemy",
-  D:"To seize terrain"}, correct:["B"]},
-{q:"What is the purpose of a Demonstration?", opts:{
-  A:"To distract the enemy's attention without seeking contact",
-  B:"To seek contact with the enemy",
-  C:"To destroy enemy forces",
-  D:"To seize enemy positions"}, correct:["A"]},
-{q:"What is the purpose of a Feint?", opts:{
-  A:"To distract the enemy without contact",
-  B:"To distract an enemy force by seeking contact with it",
-  C:"To avoid the enemy",
-  D:"To conduct reconnaissance"}, correct:["B"]},
-{q:"What is the key difference between Demonstration and Feint?", opts:{
-  A:"Demonstration involves contact; Feint does not",
-  B:"Demonstration is without actual contact; Feint seeks contact",
-  C:"Both are without contact",
-  D:"Both always seek decisive engagement"}, correct:["B"]},
-{q:"What are the key requirements of a Feint?", opts:{
-  A:"It must avoid contact and use minimum combat power",
-  B:"It must involve contact, have sufficient combat power, and appear real",
-  C:"It must only use reconnaissance forces",
-  D:"It must become decisively engaged"}, correct:["B"]},
-{q:"What are the three reconnaissance methods?", opts:{
-  A:"Reconnaissance by stealth, reconnaissance by fire, reconnaissance in force",
-  B:"Route, area, zone reconnaissance",
-  C:"Screen, guard, cover",
-  D:"Observation, surveillance, patrol"}, correct:["A"]},
-{q:"Which reconnaissance form focuses on a specific area or objective?", opts:{
-  A:"Route reconnaissance",
-  B:"Area (Objective) reconnaissance",
-  C:"Zone reconnaissance",
-  D:"Reconnaissance in force"}, correct:["B"]},
-{q:"Which reconnaissance form focuses on a specific route?", opts:{
-  A:"Area reconnaissance",
-  B:"Special reconnaissance",
-  C:"Route reconnaissance",
-  D:"Zone reconnaissance"}, correct:["C"]},
-{q:"Which reconnaissance form covers a designated zone?", opts:{
-  A:"Route reconnaissance",
-  B:"Zone reconnaissance",
-  C:"Area reconnaissance",
-  D:"Special reconnaissance"}, correct:["B"]}
+// ── Operational environment ──
+{t:"env", q:"Successful targeting requires an appreciation of the key aspects of each domain and of which three dimensions of the operational environment (OE)?",
+ o:["Physical, information and human","Land, air and maritime","Strategic, operational and tactical","Deep, close and rear"],
+ e:"Foundational guideline for targeting: appreciate the key aspects of each domain and the physical, information and human dimensions of the OE.",
+ s:"Air-Ground Integration (mjr. Dulke) – FM 3-60"},
+{t:"env", q:"In the BSM lecture the “multi-domain extended battlefield” (physical / cognitive / virtual) includes:",
+ o:["Cyber, EMS, space and the information dimension of the OE","Land, air and maritime domains up to the FSCL","The division’s area of influence and area of interest only","The airspace and ground of the division AO only"],
+ e:"Extended battlefield (physical/cognitive/virtual) includes cyber, EMS, space and the information dimension of the OE.",
+ s:"BSM – Division Operational Framework (mjr. Kalinauskas)"},
+{t:"env", q:"According to the Bi-SC capability statement, a division can conduct offensive, defensive, stability and enabling activities throughout the entire mission spectrum in:",
+ o:["Any physical environment","Only open, unrestricted terrain","Only the framework nation’s territory","Only urban and forested terrain"],
+ e:"DIV is capable of planning, organizing, commanding and controlling … land tactical activities throughout the entire mission spectrum, in any physical environment.",
+ s:"DIV OPS (maj. Gailius) – Bi-SC Capability Codes 2020"},
+{t:"env", q:"On the manoeuvre employment slides, which force types are shown as suitable for UNRESTRICTED terrain?",
+ o:["Heavy, medium and light","Light only","Medium and light only","Heavy only"],
+ e:"Unrestricted terrain: H / M / L. Restricted terrain: M / L. Severely restricted terrain: L.",
+ s:"DIV OPS (maj. Gailius) – AJP-3.2"},
+{t:"env", q:"On the manoeuvre employment slides, which force types are shown as suitable for RESTRICTED terrain?",
+ o:["Medium and light","Heavy and medium","Heavy only","Heavy, medium and light"],
+ e:"Unrestricted: H/M/L. Restricted: M/L. Severely restricted: L only.",
+ s:"DIV OPS (maj. Gailius) – AJP-3.2"},
+{t:"env", q:"Which force type is shown as suitable for SEVERELY RESTRICTED terrain?",
+ o:["Light forces","Heavy forces","Medium forces","Heavy and medium forces"],
+ e:"Severely restricted terrain = light forces. Heavy and medium forces have limitations in close terrain.",
+ s:"DIV OPS (maj. Gailius) – AJP-3.2"},
+{t:"env", q:"Light forces are often optimized and trained for operations in:",
+ o:["Close terrain, incl. specific environments where heavy vehicles are constrained","Open terrain, where long-range direct fire and shock effect dominate","Deep area operations beyond the FSCL, out of contact","Littoral and maritime areas under JFMCC control"],
+ e:"Light forces are rapidly deployable and often optimized for close terrain, including specific environments where heavy vehicles are constrained.",
+ s:"DIV OPS (maj. Gailius) – AJP-3.2"},
+{t:"env", q:"In an anti-access / area-denial (A2/AD) environment, what is a key consideration for DIVARTY counterfire?",
+ o:["Positioning counterfire delivery systems forward","Keeping all delivery systems inside the DSA","Relying only on CAS for counterfire","Switching off all counterfire radars"],
+ e:"Positioning of DIVARTY counterfire delivery systems forward is a key consideration, especially in an A2/AD environment; quick fire channels help sensor-to-shooter links.",
+ s:"DIV FS enablers (mjr. Kalinauskas) – ATP 3-09.90"},
+{t:"env", q:"Which of these is listed as a “contested-environment vulnerability” of a division?",
+ o:["Dependence on higher HQ for theatre logistics; possible gaps in SHORAD, C-UAS or long-range fires","Full independence from corps for theatre logistics and strategic direction, with no capability gaps","Too much organic strategic airlift and sealift, which slows the division’s deployment","Excess SHORAD and counter-drone coverage that limits the freedom of friendly aviation"],
+ e:"Divisions still depend on higher HQ (corps/theatre) for theatre-level logistics and strategic direction, and can face gaps in SHORAD, counter-drone or long-range fires.",
+ s:"1 LTU DIV COS brief (Col Kisielius)"},
+{t:"env", q:"In the MND-N “Conditions” comparison, which statement describes the ENEMY?",
+ o:["Offensive – defines time, scope, place and method; unilateral C2; short supply lines","Defensive by nature and exposed in the first phase of the battle","Owns the battle space and the people","Multinational with long supply lines"],
+ e:"Enemy: offensive, defines time/scope/place/method, unilateral C2, short supply lines, battle-hardened. NATO: defensive, exposed in first phase, owns the battle space (& people), multinational, long supply lines, core values.",
+ s:"MND-N (Col Mirbahs)"},
+{t:"env", q:"In the MND-N “Conditions” comparison, which is a NATO (friendly) condition?",
+ o:["We own the battle space (and the people), but have long supply lines","We define the time, scope, place and method of battle","We have unilateral C2","We have short supply lines"],
+ e:"NATO is defensive by nature, exposed in the first phase, owns the battle space and the people, is multinational and has long supply lines.",
+ s:"MND-N (Col Mirbahs)"},
+{t:"env", q:"Electromagnetic defence is aimed at which threats?",
+ o:["Enemy jamming, enemy SIGINT and friendly interference","Enemy SOF raids and sabotage against the DSA","Enemy armour and artillery in the close area","Enemy propaganda in the information environment"],
+ e:"EW lecture: Electromagnetic defence – THREAT: ENY jamming, ENY SIGINT, friendly interference (passive and active measures).",
+ s:"EW in Division Operations (maj. Kardelis)"},
+{t:"env", q:"Information operations effects are typically:",
+ o:["Indirect rather than direct – so IO targets also go through targeting","Direct and immediate, so IO needs no targeting process","Limited to the land domain and the close area","Only used in the rear area for CIMIC tasks"],
+ e:"IO effects are typically indirect; like offensive cyberspace and space targets, IO targets are part of the targeting process and nominated to the targeting board.",
+ s:"DIV FS enablers – ATP 3-09.90 para 1-30"},
+{t:"env", q:"MND-N’s “Defend to Deter” task is to defend Latvia’s sovereignty and its land borders to Russia and Belarus of approximately:",
+ o:["460 km","120 km","1 200 km","45 km"],
+ e:"To defend Latvia’s sovereignty and its 460 km land borders to Russia & Belarus.",
+ s:"MND-N (Col Mirbahs)"},
+// ── Unit types & enablers ──
+{t:"units", q:"Which list matches the “minimum desirable requirements for DIV level” in the 1 LTU DIV COS brief?",
+ o:["3–5 MBDEs, AAVN, fires ≥155 mm, MILENG, CBRN, CSS, AD, STRATCOM, ISTAR, EW, CIMIC, MP","1–2 MBDEs, naval infantry, fighter wing, strategic bombers, CSS, MP","3–5 MBDEs, fires ≥105 mm, MILENG – no AD, EW or ISTAR (held at corps)","2 infantry BNs, logistics COY, MP, CIMIC – all other enablers at corps"],
+ e:"Minimum desirable: 3/5 MBDEs (2x2, 3x1), AAVN, FIRES (=/>155), MILENG (x3), CBRN, CSS (regiment/BDE), AD, STRATCOM (PSYOPS/INFO), ISTAR, EW, CIMIC, MP.",
+ s:"1 LTU DIV COS brief"},
+{t:"units", q:"What minimum artillery calibre is listed as a desirable division requirement?",
+ o:["155 mm or more","120 mm mortars","105 mm","60 mm"],
+ e:"FIRES (=/>155) is among the minimum desirable requirements for DIV level.",
+ s:"1 LTU DIV COS brief"},
+{t:"units", q:"Doctrinally, how many manoeuvre brigades can a division command?",
+ o:["Two to five","Exactly one","Six to ten","Three to eight"],
+ e:"Bi-SC: C2 of up to five manoeuvre brigades plus CS and CSS brigade-sized units. FM 3-94: the division commands between two and five BCTs.",
+ s:"DIV OPS (Bi-SC 2020); DIV CLOSE (FM 3-94)"},
+{t:"units", q:"Besides BCTs, which functional brigades does a division typically command?",
+ o:["Combat aviation, fires and sustainment","Naval surface group and fighter wing","Strategic missile forces","Only MP and medical companies"],
+ e:"The division also commands several functional brigades including combat aviation, fires and sustainment. Other enablers may be attached by corps.",
+ s:"DIV CLOSE (Ltc. Buiva) – FM 3-94"},
+{t:"units", q:"Which attachments may a division receive from corps (beyond the standard doctrinal division)?",
+ o:["Medical brigades, an engineer brigade, an MP battalion, PA detachments","A carrier strike group and a maritime patrol squadron","A field army HQ and a theatre sustainment command","A JFAC with fighter wings and a tanker squadron"],
+ e:"Attachments from corps may include one or more medical brigades, engineer brigade, MP Bn and enablers such as public affairs detachments.",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+{t:"units", q:"Roughly how many troops does a division HQ coordinate?",
+ o:["10 000 – 20 000","1 000 – 3 000","3 000 – 5 000","40 000 – 60 000"],
+ e:"The division HQ is the C2 nerve centre of a formation of 10 000 to 20 000 troops.",
+ s:"1 LTU DIV COS brief"},
+{t:"units", q:"Which division types are listed in the COS brief (different types and capabilities)?",
+ o:["Armored/mechanized, medium, light infantry, airborne, air assault","Armoured, mechanized, motorized, mountain, marine and naval","Strategic, operational, tactical, joint and multinational divisions","Infantry, armour, artillery, logistics and signal divisions"],
+ e:"Types: Armored and Mechanized Division, Medium Division, Light Infantry Division, Airborne Division, Air Assault Division.",
+ s:"1 LTU DIV COS brief"},
+{t:"units", q:"Under AJP-3.2, a land force consists of which four types of elements (by role)?",
+ o:["HQ, combat, combat support (CS), combat service support (CSS)","Deep, close, rear and support area elements","Manoeuvre, fires, intelligence and protection cells","Heavy, medium, light and airborne elements"],
+ e:"In general, a land force consists of HQ, combat, CS and CSS elements, defined by the role they perform.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"units", q:"Combat elements are those that:",
+ o:["Engage the enemy directly, typically with direct-fire weapons","Provide fire support, protection and operational assistance","Provide the resources to sustain land forces over time","Support the commander in planning and execution"],
+ e:"Combat elements engage the enemy directly; they include armoured, infantry and recce units and aviation units with attack helicopters.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"units", q:"Which group consists only of COMBAT SUPPORT (CS) elements under AJP-3.2?",
+ o:["Fire support, air defence, engineers, EW, JISR","Armour, infantry, reconnaissance","Supply, maintenance, medical, transport","Commander and staff"],
+ e:"CS: fire support, CIMIC, PSYOPS, air defence, JISR, combat/military engineering, MP, CBRN defence, cyber, EW, manoeuvre & transport army aviation.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"units", q:"Military police have five doctrinal functions. Which one is NOT related to combat support?",
+ o:["Stability policing","Mobility support","Security","Detention"],
+ e:"MP functions: mobility support, security, detention, police, stability policing – only the first four are related to CS. Nations differ on whether MP is CS or CSS.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"units", q:"Which division enabler provides mobility, counter-mobility and survivability (e.g. bridging, obstacle clearing)?",
+ o:["Engineers","Air and missile defence","ISR and EW","Aviation"],
+ e:"Engineers: combat engineering, mobility, counter-mobility and survivability assets such as bridging and obstacle clearing.",
+ s:"1 LTU DIV COS brief – Enablers"},
+{t:"units", q:"“Sensors, drones, signal intelligence and jamming/cyber assets to locate threats and disrupt enemy command networks” describes which enabler?",
+ o:["ISR and EW","Logistics and sustainment","Engineers","Air and missile defence"],
+ e:"ISR and EW enabler – sensors, drones, SIGINT and jamming/cyber.",
+ s:"1 LTU DIV COS brief – Enablers"},
+{t:"units", q:"In the COS enabler list, military police are grouped under:",
+ o:["Logistics and sustainment","Fires and artillery","Aviation and air mobility","Command, control and communications"],
+ e:"Logistics and sustainment: supply, transport, maintenance, medical support and military police.",
+ s:"1 LTU DIV COS brief – Enablers"},
+{t:"units", q:"Air and missile defence enablers protect manoeuvre forces and critical nodes from:",
+ o:["Aircraft, missiles and drones","Enemy SOF and saboteurs","Enemy SIGINT and jamming","Mines, obstacles and IEDs"],
+ e:"Short- and medium-range AD systems protect manoeuvre forces and critical nodes from aircraft, missiles and drones.",
+ s:"1 LTU DIV COS brief – Enablers"},
+{t:"units", q:"What is the DIVARTY role?",
+ o:["Plan, prepare, execute and assess fires (precision and area) for the division","Plan and direct division sustainment, movement control and the DSA","Control the division rear area and provide area security for the MSRs","Provide CAS and air interdiction for the brigades through the ATO"],
+ e:"DIVARTY role: plan, prepare, execute and assess fires using precision and area munitions for the division.",
+ s:"DIV FS enablers – ATP 3-09.90"},
+{t:"units", q:"The DIVARTY carries out the three tasks of the fires warfighting function. They are:",
+ o:["Deliver fires; integrate Army/joint/multinational fires; conduct targeting","Find and fix enemy artillery; manage survey and MET data","Shape the deep, synchronize the close, coordinate the rear","Plan airspace, clear fires and control CAS for the brigades"],
+ e:"DIVARTY functions = deliver fires, integrate all forms of Army/Joint/Multinational fires, and conduct targeting.",
+ s:"DIV FS enablers – ATP 3-09.90"},
+{t:"units", q:"“Engaging the enemy’s command and control and medium- to long-range artillery assets” is which form of fires?",
+ o:["Counterfire","Strike","SEAD","Close support fires"],
+ e:"Counterfire – engaging enemy C2 and medium to long artillery assets. The DIV CDR can make DIVARTY, a FA brigade or a BCT FA BN the counterfire HQ.",
+ s:"DIV FS enablers – ATP 3-09.90"},
+{t:"units", q:"Which statement about a STRIKE is correct?",
+ o:["A deliberate operation against a specific formation, lasting hours to days","A quick fire mission against a target of opportunity reported by an FO","An attack that can be conducted only by CAS aircraft under JTAC control","Fires limited to suppressing enemy air defences ahead of aviation"],
+ e:"Strike = attack to damage or destroy an objective or capability; deliberate, several hours to several days; NOT a fire mission against a target of opportunity.",
+ s:"DIV FS enablers – ATP 3-09.90"},
+{t:"units", q:"Who can the division commander assign as the counterfire headquarters?",
+ o:["DIVARTY, an attached FA brigade, or a BCT FA battalion","Only the corps artillery HQ, never a division unit","Only the DSA commander or the division G4 cell","Only the JAGIC, through the JTACs in the brigades"],
+ e:"The DIV CDR can assign the counterfire HQ role to DIVARTY, an assigned or attached FAB, or one of the BCT FA battalions.",
+ s:"DIV FS enablers – ATP 3-09.90"},
+{t:"units", q:"What is the key difference between CAS and air interdiction (AI)?",
+ o:["CAS needs detailed integration with friendly fire and movement; AI does not","AI is flown closer to friendly troops than CAS, so it needs a JTAC","CAS is flown only by attack helicopters, AI only by jets","Both always need detailed integration with every friendly unit"],
+ e:"CAS: targets in close proximity to friendly forces, detailed integration needed. AI: conducted at such distances that detailed integration with friendly fire and movement is not required.",
+ s:"Air-Ground Integration (mjr. Dulke) – JP 3-09.3"},
+{t:"units", q:"The JAGIC brings together the functions of:",
+ o:["The ASOC, the TACP and the division COIC","The G1, the G4 and the DSA operations cell","The JFMCC, the JFSOCC and the corps G3","The FARP, the LRP and the DREAR"],
+ e:"JAGIC – Army and Air Force personnel enabling division CUOPS through rapid execution of fires and clearance of fires and airspace; it organizes ASOC, TACP and division COIC functions.",
+ s:"Air-Ground Integration (mjr. Dulke)"},
+{t:"units", q:"A JTAC is:",
+ o:["A certified service member directing combat aircraft in CAS from a forward position","The air officer in the AOCC who writes and publishes the daily ATO","The commander of the division combat aviation brigade and its FARPs","The G2 collection manager tasking UAS sensors over the deep area"],
+ e:"JTAC – certified and qualified service member directing the action of combat aircraft in CAS and other offensive air operations from a forward position.",
+ s:"Air-Ground Integration (mjr. Dulke)"},
+{t:"units", q:"EMCON, frequency management, hardening, dispersion and signature management are measures of:",
+ o:["Electromagnetic defence","Electromagnetic attack","Electromagnetic surveillance","Electromagnetic deception"],
+ e:"Electromagnetic defence – use of EM energy to provide protection and ensure effective friendly use of the EM spectrum.",
+ s:"EW in Division Operations (maj. Kardelis)"},
+{t:"units", q:"What is the correct sequence of Electromagnetic Surveillance (ES)?",
+ o:["Search → Intercept → Direction finding → Analyse","Intercept → Jam → Deceive → Neutralize","Find → Fix → Strike → Exploit","Detect → Decide → Deliver → Assess"],
+ e:"ES = use of EM energy for situational awareness and intelligence: 1 Search, 2 Intercept, 3 DF, 4 Analyse.",
+ s:"EW in Division Operations (maj. Kardelis)"},
+{t:"units", q:"Spot, barrage, swept and responsive are types of:",
+ o:["Jamming (electromagnetic attack)","Electromagnetic surveillance","Frequency management","Signature management"],
+ e:"EA – deliberate emission of EM energy to degrade adversary systems: jamming (spot, barrage, swept, responsive), deception, neutralization; includes DEW, HPM, EMP.",
+ s:"EW in Division Operations (maj. Kardelis)"},
+{t:"units", q:"Which is one of the INTEL / ISTAR tasks in the 1 LTU DIV ISTAR brief?",
+ o:["INTEL collection to determine the enemy COA","Movement control on MSRs and ASRs","Casualty replacement for the brigades","Fuel and ammunition distribution"],
+ e:"ISTAR tasks: support to targeting, early warning, INTEL collection to determine ECOA, force protection, situational awareness.",
+ s:"ISTAR architecture (1 LTU DIV)"},
+{t:"units", q:"Task-organizing is:",
+ o:["Designing a force or package of specific size and composition for a unique task","Setting the battle rhythm, the working groups and the boards of the division HQ","Assigning call signs, frequencies and crypto to all subordinate units","Dividing the AO into deep, close and rear areas with PLs and boundaries"],
+ e:"ADP 3-0: task-organizing is the act of designing a force, support staff or sustainment package of specific size and composition to meet a unique task or mission.",
+ s:"DIV CLOSE (Ltc. Buiva) – ADP 3-0"},
+{t:"units", q:"Which is a principle of division task organization?",
+ o:["Weight the division’s decisive operation","Spread combat power equally across all brigades","Keep all enablers centralized and unavailable to brigades","Avoid setting command and support relationships"],
+ e:"Task org should: facilitate CDR intent, retain flexibility, mass combat power at the decisive point, weight the decisive operation, keep combined arms teams, mutual support, unity of command, exploit ENY vulnerabilities.",
+ s:"DIV CLOSE (Ltc. Buiva) – FM 3-94"},
+{t:"units", q:"When dividing the AoO between subordinates, the DIV CLOSE lecture suggests the rule:",
+ o:["One enemy – one unit; one unit – one battle","Two enemies per unit to save forces","Every unit fights every enemy","The reserve always takes the widest sector"],
+ e:"One ENY – one unit (easier to predict ECOA and plan); one unit – one battle (ability to reconstitute and prepare for follow-on ops).",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+// ── Multi-domain ──
+{t:"mdo", q:"Which echelon is typically the LOWEST tactical echelon that employs capabilities from multiple domains to achieve convergence during LSCO?",
+ o:["Division","Battalion","Brigade","Field army"],
+ e:"The division is typically the lowest tactical echelon that employs capabilities from multiple domains to achieve convergence during LSCO.",
+ s:"DIV CLOSE (Ltc. Buiva) – FM 3-0"},
+{t:"mdo", q:"Which echelon is best positioned and resourced to achieve convergence with Army and joint capabilities?",
+ o:["Corps","Brigade","Battalion","Company"],
+ e:"The corps is the most versatile echelon above brigade and is best positioned and resourced to achieve convergence with Army and joint capabilities.",
+ s:"DIV CLOSE (Ltc. Buiva) – FM 3-0"},
+{t:"mdo", q:"The multi-domain approach in targeting aims to:",
+ o:["Create more problems than the enemy commander can solve","Concentrate all effects in a single domain","Avoid non-lethal means","Wait for the enemy to commit before shaping"],
+ e:"Multidomain approach: degrade ENY freedom of action, reduce ENY flexibility and endurance, upset ENY plans and coordination, create more problems than the ENY commander can solve.",
+ s:"Air-Ground Integration (mjr. Dulke)"},
+{t:"mdo", q:"Targeting is described as:",
+ o:["A multidisciplinary process integrating capabilities across warfighting functions","A purely artillery process run by the brigade FSO and the DIVARTY S3","A G4 process for allocating ammunition and fuel to the firing units","An intelligence product delivered once per operation by the G2 ACE"],
+ e:"Targeting is a multidisciplinary process that integrates and synchronizes capabilities across warfighting functions and information advantage into operations.",
+ s:"Air-Ground Integration (mjr. Dulke)"},
+{t:"mdo", q:"NATO’s 3P concept (MND-N) stands for:",
+ o:["Presence, Posture, Profile","Plan, Prepare, Protect","Power, People, Places","Phase, Priority, Purpose"],
+ e:"Presence – physical deployment and visibility; Posture – force disposition, readiness and ability to respond across all domains; Profile – visibility, signalling and communication of deterrence.",
+ s:"MND-N (Col Mirbahs)"},
+{t:"mdo", q:"In the 3P concept, “Posture” is the Alliance’s force disposition, readiness and ability to respond across which domains?",
+ o:["Land, air, maritime, cyber and space","Land and air only","Land, air and maritime only","Land, cyber and space only"],
+ e:"Posture: ability to respond across all domains – land, air, maritime, cyber and space.",
+ s:"MND-N (Col Mirbahs)"},
+{t:"mdo", q:"Incorporating cyberspace electromagnetic activities (CEMA) with fires in all phases allows:",
+ o:["Freedom of manoeuvre in land and cyberspace while denying it to the enemy","Removing the need for airspace control measures and fire coordination","Replacing all kinetic fires with non-lethal effects in every phase","Bypassing the targeting board for cyber and EW targets entirely"],
+ e:"CEMA with fires throughout all phases allows freedom of manoeuvre in land and cyberspace domains while denying the same to enemies.",
+ s:"DIV FS enablers – ATP 3-09.90 para 1-25"},
+{t:"mdo", q:"The COS brief’s “Joint & Multidomain Convergence” means the division:",
+ o:["Bridging ground forces with corps, JTFs, airlift, CAS and SOF","Fighting only in the land domain with organic assets","Owning all joint capabilities organically at division","Handing all deep targets to NATO strategic HQ"],
+ e:"Joint & Multidomain Convergence: bridges ground forces with corps, JTFs, airlift, close air support and special operations.",
+ s:"1 LTU DIV COS brief"},
+{t:"mdo", q:"Why does the COS stress launched effects and loitering munitions when nesting with corps convergence windows?",
+ o:["They give the division freedom from the ATO cycle","They replace the need for division ISR and collection","They need no airspace coordination or clearance of fires","They are controlled and released only by the corps HQ"],
+ e:"Understand corps convergence windows and nest actions to get e.g. EW protection. Launched effects and loitering munitions give you freedom from the ATO cycle.",
+ s:"1 LTU DIV COS brief – principle 7"},
+{t:"mdo", q:"According to the COS brief, if the division is being jammed it should:",
+ o:["Execute the PACE plan AND treat the jammer as something to be targeted","Only switch to the PACE plan","Stop all radio traffic until the end of the operation","Ignore it – jamming has no tactical effect"],
+ e:"If you are jammed, that is not just a reason to execute the PACE plan – it is something that should be targeted.",
+ s:"1 LTU DIV COS brief – principle 6"},
+{t:"mdo", q:"Which capabilities does the corps HQ use to resource divisions to identify and exploit windows of opportunity?",
+ o:["Information collection, cyberspace operations, space and EW","Field kitchens, transport and replacement personnel","MP, CIMIC and public affairs detachments","Additional tank and IFV battalions only"],
+ e:"Corps assigns tasks and resources divisions with information collection, cyberspace operations, space and EW; it also reinforces with aviation, fires, mobility, intelligence, sustainment.",
+ s:"DIV CLOSE – FM 3-0"},
+{t:"mdo", q:"Which capabilities does the division HQ provide or coordinate in support of its BCTs in the close area?",
+ o:["Indirect fires, AMD, aviation, EW, mobility and joint fires","Only replacement personnel and medical evacuation","Only CL I and CL III resupply from the DSA","Only public affairs and CIMIC teams"],
+ e:"DIV HQ provides or coordinates indirect fires, AMD, aviation support, EW, mobility and joint fires to shape close operations or reinforce BCTs.",
+ s:"DIV CLOSE – FM 3-0"},
+// ── Frameworks (geographic & others) ──
+{t:"frame", q:"An operational framework is:",
+ o:["A cognitive tool to visualize combat power in time, space, purpose and resources","A map overlay that shows only unit boundaries, phase lines and objectives","A list of tasks and coordinating instructions to subordinates in the OPORD","The division’s battle rhythm, planning horizons and decision points"],
+ e:"ADP 1-01: a framework is a cognitive tool used to assist commanders and staffs in visualizing and describing the application of combat power in time, space, purpose and resources.",
+ s:"DIV CLOSE; BSM – ADP 1-01"},
+{t:"frame", q:"Which are the three conceptual frameworks in AJP-3.2?",
+ o:["Operations, functional and geographic frameworks","Offence, defence and stability frameworks","Plan, prepare and execute frameworks","Heavy, medium and light force frameworks"],
+ e:"Operations, functional and geographic frameworks – they can all be used, sometimes in parallel.",
+ s:"DIV CLOSE (Ltc. Buiva) – AJP-3.2"},
+{t:"frame", q:"The functional framework is:",
+ o:["Find – fix – strike – exploit","Decisive – shaping – sustaining","Deep – close – rear","Shape – synchronize – coordinate"],
+ e:"Functional framework = find–fix–strike–exploit. Operations framework = decisive–shaping–sustaining. Geographic = deep–close–rear.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"frame", q:"Which framework describes WHERE and WHEN activities take place in relation to the force?",
+ o:["Geographic framework","Operations framework","Functional framework","None – all frameworks only group actions by effects"],
+ e:"Operations and functional frameworks group actions by their desired effects; the geographic framework describes where and when activities take place in relation to the force.",
+ s:"DIV CLOSE – AJP-3.2"},
+{t:"frame", q:"Deep operations are:",
+ o:["Actions against enemy forces, usually out of contact, to shape future close ops and protect rear ops","Actions of subordinate manoeuvre forces closing with and destroying the enemy","Actions behind manoeuvre forces that extend operational reach and tempo","Actions securing LOCs, bases and base clusters for sustainment and C2"],
+ e:"FM 3-0: deep operations – out of direct contact, shape future close operations and protect rear operations.",
+ s:"DIV REAR (Ltc. Simčič) – FM 3-0"},
+{t:"frame", q:"Rear operations are:",
+ o:["Actions behind major manoeuvre forces that facilitate movement, extend reach and keep tempo","Actions against uncommitted enemy forces beyond the CFL to shape the close fight","Actions of BCTs in direct contact to close with and destroy the enemy","Information operations in the deep area to deceive enemy commanders"],
+ e:"FM 3-0: rear operations facilitate movement, extend operational reach and maintain desired tempo.",
+ s:"DIV REAR – FM 3-0"},
+{t:"frame", q:"Support area operations are:",
+ o:["Actions securing LOCs, bases and base clusters for sustainment and C2","Long-range fires against second-echelon forces","Close combat by brigades against the enemy main effort","Air assault operations behind enemy lines"],
+ e:"FM 3-0: support area operations secure lines of communications, bases and base clusters enabling sustainment and C2.",
+ s:"DIV REAR – FM 3-0"},
+{t:"frame", q:"Which operation must the commander establish FIRST?",
+ o:["Rear operations","Deep operations","Close operations","Stability operations"],
+ e:"“Commanders establish rear operations before they can conduct deep and close operations.” (FM 3-0, p. 3-30)",
+ s:"DIV REAR (Ltc. Simčič) – FM 3-0"},
+{t:"frame", q:"As a tactical HQ, what does the division do in each area?",
+ o:["Shapes the DEEP, synchronizes the CLOSE, coordinates the REAR","Fights the CLOSE itself, coordinates the DEEP, shapes the REAR","Coordinates the DEEP, shapes the CLOSE, synchronizes the REAR","Synchronizes the DEEP, fights the CLOSE, ignores the REAR"],
+ e:"FM 3-94: shapes enemy forces in the deep area, synchronizes subordinate forces in the close area, coordinates friendly activities in the rear/support areas, and allocates resources to all.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"frame", q:"How far into the future does division DEEP planning roughly look?",
+ o:["72–96 hours","0–12 hours","12–24 hours","More than 30 days"],
+ e:"Division deep planning is roughly 72–96 hours into the future; rear/sustainment planning exceeds 96 hours.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"frame", q:"Geographically, the division deep area often lies between:",
+ o:["The CFL and the FSCL","The FLOT and the BCT rear boundary","The DSA and the corps rear boundary","The LD and the limit of advance"],
+ e:"The deep area is usually beyond the BCT’s CFL, often between the CFL and the FSCL.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"frame", q:"What is the division’s focus in the deep fight (compared with corps)?",
+ o:["Find the ECOA and ENY main effort; break the enemy into pieces BCTs can defeat","Determine how the enemy prepares for the next phase of the campaign","Fight the enemy main body in direct contact with the BCTs’ direct fire","Secure LOCs, bases and base clusters for sustainment and C2"],
+ e:"Corps looks deep at how the enemy prepares for the next phase; division identifies ECOA, the ENY main effort and disintegrates ENY forces for BCTs.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"frame", q:"What is the doctrinal division frontage?",
+ o:["18–28 km","5–8 km","55–85 km","100–150 km"],
+ e:"Division frontage 18–28 km (2 or 3 BCTs abreast). Corps frontage 55–85 km.",
+ s:"DIV OPS / DIV CLOSE – FM 3-94"},
+{t:"frame", q:"How far does the division CLOSE area extend from the FLOT (doctrinal template)?",
+ o:["Out to 15 km","Out to 5 km","Out to 45 km","Out to 90 km"],
+ e:"Division close area out to 15 km; deep area 15–24 km; rear area 29–36 km behind the FLOT.",
+ s:"DIV CLOSE – FM 3-94 App. C"},
+{t:"frame", q:"The division DEEP area (doctrinal template) extends:",
+ o:["15–24 km from the FLOT","0–15 km from the FLOT","24–45 km from the FLOT","45–300 km from the FLOT"],
+ e:"DIV deep 15–24 km. Corps close to 24 km, corps deep 24–45 km. Field army deep 45–300 km.",
+ s:"DIV CLOSE – FM 3-94 App. C"},
+{t:"frame", q:"The division REAR area extends how far behind the FLOT?",
+ o:["29–36 km","5–10 km","70–90 km","150–200 km"],
+ e:"DIV rear area 29–36 km behind the FLOT. Corps rear area 70–90 km behind the FLOT.",
+ s:"DIV OPS – FM 3-94"},
+{t:"frame", q:"Echelon focus: what is the DIVISION’s focus in time and space?",
+ o:["24–48 h, 20–40 km – sets conditions","12–24 h, 5–25 km – close combat","48 h–5 days, 30–70 km – manoeuvres divisions","72 h–9 days, 50–100 km – manoeuvres corps"],
+ e:"LCC 72 h–9 days / 50–100 km; Corps 48 h–5 days / 30–70 km; DIV 24–48 h / 20–40 km (sets conditions); BDE 12–24 h / 5–25 km (close combat).",
+ s:"DIV CLOSE (Ltc. Buiva) – Integrating echelons"},
+{t:"frame", q:"Echelon focus: what is the BRIGADE’s focus?",
+ o:["12–24 h, 5–25 km – close combat","24–48 h, 20–40 km – sets conditions","48 h–5 days, 30–70 km","72 h–9 days, 50–100 km"],
+ e:"BDE focus 12–24 h, 05–25 km, close combat.",
+ s:"DIV CLOSE – Integrating echelons"},
+{t:"frame", q:"The close area is:",
+ o:["Where most subordinate manoeuvre forces conduct close combat","The area behind the BCT rear boundary with the DSA","The area beyond the FSCL shaped by corps fires","The corps area of interest including enemy territory"],
+ e:"ADP 3-0: the close area is where the majority of subordinate manoeuvre forces conduct close combat; it is primarily where BCTs operate.",
+ s:"DIV CLOSE – ADP 3-0"},
+{t:"frame", q:"Where do commanders normally plan to conduct the DECISIVE operation and position most of the manoeuvre force?",
+ o:["In the close area","In the deep area","In the support area","In the consolidation area"],
+ e:"Commanders plan decisive operations using manoeuvre and fires in the close area and position most of the manoeuvre force in it.",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+{t:"frame", q:"Why do commanders designate deep, close and rear areas?",
+ o:["To show the arrangement of forces in time, space and purpose and ease deconfliction","To decide which units receive priority of replacements and reconstitution","To replace the task organization and the command and support relationships","To fix the ATO day, the targeting cycle and the battle rhythm of the HQ"],
+ e:"Areas describe the physical arrangement of forces in time, space and focus; boundaries facilitate coordination and deconfliction between adjacent units.",
+ s:"DIV CLOSE – FM 3-0"},
+{t:"frame", q:"In a NONCONTIGUOUS AO:",
+ o:["Units get distinct AOs; higher HQ keeps the unassigned area","Subordinate AOs share boundaries; all of the AO is allocated","There are no boundaries – units coordinate by radio only","Only the corps operates; divisions have no AO of their own"],
+ e:"Contiguous: subordinate AOs share boundaries; higher allocates all of the AO. Noncontiguous: distinct AOs; higher keeps the unassigned area.",
+ s:"BSM – Division Operational Framework"},
+{t:"frame", q:"The area of influence is:",
+ o:["The area a commander can directly influence by manoeuvre or fire support systems","The area of concern including adjacent areas and enemy territory","The area assigned by higher HQ","The area behind the rear boundary"],
+ e:"Area of influence – directly influenced by manoeuvre or fires (ideally covers the whole AO). Area of interest – wider area of concern incl. adjacent and enemy-held areas.",
+ s:"BSM – Division Operational Framework"},
+{t:"frame", q:"The FSCL is:",
+ o:["Beyond it all fire support means may attack without further coordination; set by corps or an independent DIV","Beyond it surface indirect fires need no coordination; set by a manoeuvre BN or higher","A line between converging friendly forces that prohibits fires across it without coordination","An area where specific fire restrictions are imposed by the establishing HQ"],
+ e:"FSCL – corps or independent division. CFL – manoeuvre BN or higher, surface indirect fires. RFL – between converging forces. RFA – area with specific restrictions.",
+ s:"BSM (mjr. Kalinauskas)"},
+{t:"frame", q:"Which factors influence AO size (DIV CLOSE)?",
+ o:["Political constraints, geography, partners, force availability, enemy","Only the number of MSRs, ASRs and bridges available in the area","Only the weather, light data and moon illumination for the period","Only the brigade commanders’ personal preferences and experience"],
+ e:"Factors influencing AO size: political constraints, geography, alliance/partner dynamics, force availability, enemy.",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+{t:"frame", q:"What primarily drives the physical DEPTH of the deep, close and rear areas in the doctrinal template?",
+ o:["Ranges of friendly, joint and enemy fire systems plus each echelon’s recce assets","The number of staff officers and liaison officers in the division HQ","The length of the division battle rhythm and the planning horizons","The distance between national border crossing points and the DSA"],
+ e:"Physical depths are primarily driven by the effective ranges of friendly, joint and adversary fire systems combined with reconnaissance assets.",
+ s:"DIV CLOSE – FM 3-94"},
+{t:"frame", q:"Where are support areas generally placed?",
+ o:["Out of range of most enemy indirect fire systems","As close to the FLOT as possible to shorten LOCs","Inside the deep area to support deep strikes","At the main MSR intersection in the close area"],
+ e:"The placement of support areas is influenced by enemy artillery and rocket ranges – generally out of range of most enemy IDF to increase survivability.",
+ s:"DIV CLOSE / DIV REAR – FM 3-94"},
+{t:"frame", q:"Which is a minimum-essential stability task in rear operations?",
+ o:["Establish civil security and provide immediate needs (food, water, shelter, medical)","Conduct deep strikes on enemy second-echelon reserves with long-range fires","Breach enemy obstacle belts in front of the FEBA with armoured engineers","Run the targeting board and approve the high-payoff target list"],
+ e:"Rear considerations include minimum-essential stability tasks: establish civil security; provide immediate needs.",
+ s:"DIV REAR (Ltc. Simčič) – FM 3-0"},
+{t:"frame", q:"To set conditions for brigades in the close fight, which measure limits the impact of rear activities on BCTs?",
+ o:["Extend the division rear boundary","Move the DSA into the close area","Give all sustainment tasks to BCTs","Remove brigade boundaries"],
+ e:"Divisions should establish priorities of support and extend the division rear boundary to limit impact on BCTs.",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+// ── Heavy / Medium / Light ──
+{t:"hml", q:"Which three key characteristics are used to classify heavy, medium and light forces?",
+ o:["Protection, firepower, mobility","Size, cost, nationality","Range, speed, altitude","Training, morale, discipline"],
+ e:"AJP-3.2: protection, firepower and mobility.",
+ s:"DIV OPS (maj. Gailius) – AJP-3.2"},
+{t:"hml", q:"How do LIGHT forces mainly achieve protection?",
+ o:["Dispersal and concealment rather than integral armour","Heavy integral armour on their fighting vehicles","Organic short-range air defence systems only","Tracked armoured personnel carriers and IFVs"],
+ e:"Protection ranges from heavy forces (armoured) to light forces, which rely on dispersal or concealment.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Heavy forces move and fight with:",
+ o:["Heavily armoured vehicles – MBTs, armoured recce, infantry in heavy AFVs","Light wheeled vehicles with limited protection and high strategic mobility","Attack and utility helicopters only, inserted by air assault","On foot, with limited organic lift and no protection from direct fire"],
+ e:"Heavy forces – main battle tanks, armoured recce elements and infantry mounted in heavy armoured fighting vehicles.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Which task is ideally suited to HEAVY forces?",
+ o:["Lead force in the assault and break-in (breaching) of a defensive position","Airmobile insertion into close terrain behind enemy lines","Convoy escort of wheeled CSS vehicles on the MSR","Population-centric operations in dense urban terrain"],
+ e:"Heavy: lead force in assault/break-in, breaching (with armoured engineers), pursuit & exploitation, recce in force, countermoves, reserve, fixing/blocking.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"In the 1 LTU DIV mobile defence, the tank brigade conducts the main counter-attack. Which doctrinal heavy-force task matches this?",
+ o:["Countermoves when defending (counter-attacks)","Follow-and-assume behind a lead force","Vital point security against light threats","Route security of main supply routes"],
+ e:"Heavy forces are suited to countermoves when defending – counter-attacks and spoiling attacks – and to reserve tasks.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Medium forces are:",
+ o:["Tracked or wheeled, some mobility and armour – between heavy and light","Dismounted forces with no organic lift, relying on concealment","Armoured forces built around MBTs and heavy IFVs for shock action","Airborne units inserted by parachute with no organic vehicles"],
+ e:"Medium forces can manoeuvre within the direct fire zone and afford greater tactical and operational mobility.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Why are medium (wheeled) forces a good choice for main supply route security?",
+ o:["Their speed and minimal route damage","Their heavy armour","They are dismounted","They have organic attack helicopters"],
+ e:"The speed and minimal route damage caused by wheeled mechanized vehicles make them a good choice for MSR security.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"What limits the suitability of medium forces as a covering force?",
+ o:["Lack of heavy protection","Lack of tactical mobility","Too much heavy armour","Inability to keep pace with CSS vehicles"],
+ e:"Medium forces suit screens and flank protection; suitability for covering forces is limited by lack of heavy protection.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Why are medium forces suitable for follow-and-assume tasks behind heavy forces?",
+ o:["Their speed lets them keep pace with heavy forces","They have more armour than heavy forces","They are fully dismounted","They need no fuel"],
+ e:"Follow-and-assume, particularly as echelon/depth to heavy forces – their speed enables them to keep pace.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Medium forces conduct SEIZE tasks against:",
+ o:["Lightly defended positions","Prepared armoured defences","Enemy main defensive belt","Fortified urban strongpoints held by heavy forces"],
+ e:"Seize tasks against lightly defended positions and secure against lightly armed enemies.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Light forces are described as:",
+ o:["Dismounted / limited lift, little or no direct-fire protection, rapidly deployable","Heavily armoured, slow to deploy, built for open and unrestricted terrain","Wheeled forces with medium armour and high tactical and operational mobility","Tank-heavy forces optimized for counter-attacks and spoiling attacks"],
+ e:"Light forces – dismounted and/or limited organic lift; limited or no direct-fire protection; rapidly deployable (tactical, operational, strategic).",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Light forces can provide vital point security and protection:",
+ o:["Only if facing a similarly light threat","Against any heavy armoured threat","Only in open desert terrain","Only with attached MBTs"],
+ e:"Security and protection tasks (flank security, vital point security) – the latter possible only if facing a similarly light forces threat.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Which statement about light forces is correct?",
+ o:["They need not be dismounted – they may use light wheeled vehicles","They must always fight dismounted, on foot","They cannot conduct airmobile insertion tasks","They are the preferred breaching force for obstacles"],
+ e:"Light forces need not be dismounted; they may be mounted in light wheeled vehicles, particularly when AOs are large.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Which task is listed as suitable for LIGHT forces?",
+ o:["Tasks with airmobile insertion","Lead force in a break-in against armour","Reconnaissance in force against heavy forces","Pursuit of a mechanized enemy in open terrain"],
+ e:"Light: airmobile insertion, security, reserve (close terrain / non-heavy enemy), population interaction, follow-on echelon in close terrain, R&S, stability, enabling.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"An ARM-H-BDE (armoured heavy brigade) has:",
+ o:["Strong firepower, protection and mobility – but significant limits in close terrain","Limited firepower and protection; optimized for dismounted roles","Wheeled vehicles with limited protection; best for convoy escort","Optimized for close terrain and air assault insertion"],
+ e:"ARM-H-BDE – significant anti-armour firepower, manoeuvre, survivability and shock effect; significant limitations in close terrain.",
+ s:"DIV OPS – Bi-SC Capability Codes"},
+{t:"hml", q:"An INF-M-BDE (medium infantry brigade) has:",
+ o:["Significant firepower, but limited protection and cross-country mobility","Heavy armour and shock effect, but significant limitations in close terrain","Limited firepower and protection; best used in a dismounted role","Air assault capability with no organic vehicles or heavy weapons"],
+ e:"INF-M-BDE delivers battlefield and operational agility; wide range of tasks; significant firepower but limitations in protection and cross-country mobility.",
+ s:"DIV OPS – Bi-SC Capability Codes"},
+{t:"hml", q:"Which statement about mobility is correct?",
+ o:["Tracked armour: limited strategic but great tactical mobility over rough terrain","Tracked armour has the best strategic mobility of all forces","Light forces have the best tactical mobility in open terrain","Mobility is the same at the strategic and tactical level"],
+ e:"Mobility differs at strategic, operational and tactical levels: tracked armour – limited strategic, great tactical mobility over rough terrain, limited in close terrain.",
+ s:"DIV OPS – AJP-3.2"},
+{t:"hml", q:"Type-specific trade-off (COS brief): light, airborne and Stryker divisions:",
+ o:["Gain strategic mobility and rapid deployment, but lack heavy armour","Have the highest firepower and protection, but move slowest and need lift","Have no deployment constraints and full armour protection","Cannot operate in close or urban terrain under any conditions"],
+ e:"Light/airborne/Stryker – strategic mobility and rapid deployment, lack heavy armour. Heavy armoured – high firepower and protection, slower, terrain/lift constraints.",
+ s:"1 LTU DIV COS brief"},
+{t:"hml", q:"Which manoeuvre brigade types are shown in the LTU DIV INTEL/ISTAR architecture?",
+ o:["Light, heavy and medium brigades","Only light brigades","Only heavy brigades","Airborne and marine brigades"],
+ e:"LTU DIV architecture (INTEL/ISTAR): manoeuvre – light BDE, heavy BDE, medium BDE; plus support and HQ elements.",
+ s:"ISTAR architecture (ISTAR part I)"},
+// ── Command posts & HQ ──
+{t:"cp", q:"Who is the OIC of the Mobile Command Group (MCG)?",
+ o:["The commander","The S3 / G3","The XO","The G4"],
+ e:"MCG – a command group of the commander and selected staff members who assist the commander in controlling operations. OIC: CDR.",
+ s:"1 LTU DIV COS brief – Types of CPs (FM 6-0)"},
+{t:"cp", q:"Which task belongs to the MCG?",
+ o:["Personal leadership, intent and guidance at the critical place and time","Conducting 24-hour operations indefinitely with the majority of the staff","Planning and directing division sustainment and movement control","Terrain management and area security in the support area"],
+ e:"MCG: staff representation that can affect CUOPS, personal leadership/intent/guidance, personal assessment, SU while moving, travel with key staff.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"A Tactical CP (TAC) is:",
+ o:["A portion of the unit HQ designed to C2 operations as directed","The part of the HQ containing the majority of the staff","A CP formed to control the rear and consolidation areas","The commander’s personal vehicle group"],
+ e:"TAC – portion of a unit HQ designed to C2 operations as directed (e.g. decisive ops, gap crossing, passage of lines, RIP, AASLT).",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"When does the TAC control the overall unit operation?",
+ o:["For a limited time, when the MCP is displacing or unavailable","Always – the MCP only plans future operations beyond 96 hours","Only during peacetime training, exercises and certification","Only when it operates in the division rear or support area"],
+ e:"The TAC controls the overall unit’s operations for a LIMITED TIME when the MCP is displacing or unavailable.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"Which specific task within a larger operation is a typical TAC task?",
+ o:["Gap crossing, passage of lines, relief in place or air assault","Planning branches and sequels for the next phase","Planning and directing sustainment","Running the assessment board"],
+ e:"TAC controls specific tasks within larger operations such as a gap crossing, passage of lines, relief in place or AASLT operations.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"The Main CP (MCP) is:",
+ o:["The part of the HQ with most of the staff: C2 of CUOPS, analysis, future planning","A small forward element for limited-time control of a specific task","The commander and a few staff moving around the AO","A CP formed only to plan and direct sustainment"],
+ e:"MCP – capable of 24-hour operations indefinitely; reports, planning incl. branches & sequels, integrating intelligence, synchronizing targeting, assessing progress. OIC: CDR or XO.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"Which CP is capable of 24-hour operations indefinitely?",
+ o:["Main CP (MCP)","Tactical CP (TAC)","Mobile Command Group (MCG)","None of them"],
+ e:"The MCP is capable of 24-hour operations indefinitely.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"A Rear CP (RCP) is formed depending on:",
+ o:["The threat, the rear area size and the number of units in support/consolidation areas","The number of tanks and IFVs committed in the division main effort","The ATO cycle, the airspace control order and the ACMs in force","The weather forecast, light data and moon illumination for the AO"],
+ e:"Depending on the situation – threat, size of rear area, number of units within the support and consolidation areas – DIV commanders may form a rear CP.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"Which tasks belong to the Rear CP?",
+ o:["Sustainment, terrain management, movement control, area security","Controlling decisive operations and breaching","Forming a task force HQ for a gap crossing","Personal leadership at the critical place and time"],
+ e:"RCP: CDR decides composition and scope; planning & directing sustainment, terrain management, movement control, area security. OIC: DCG, XO or varies.",
+ s:"COS brief – Types of CPs"},
+{t:"cp", q:"In the 1 LTU DIV command post composition, who leads the DTAC and what is its time horizon?",
+ o:["DCOM O, –24/+48 h","COS, +48/+96 h","G4, +24/+120 h","COM, +72/+120 h"],
+ e:"DTAC – DCOM O, –24/+48 (COIC, LO’s cell, JFCC, CUOPS, STRIKE, OPS team, IM).",
+ s:"ISTAR part I – Command post composition (1 LTU DIV)"},
+{t:"cp", q:"In the 1 LTU DIV CP composition, the DMAIN is led by ___ with a horizon of ___ .",
+ o:["COS; +48/+96 h","DCOM O; –24/+48 h","COM; –24/+48 h","G4; +24/+120 h"],
+ e:"DMAIN – COS, +48/+96 (INTEL, CIS, IKM, FIRES, IACC, PLANC, CPT 1/2).",
+ s:"ISTAR part I – Command post composition"},
+{t:"cp", q:"Which 1 LTU DIV command posts are collocated?",
+ o:["DREAR and DMAIN","DTAC and MCG","DMAIN and DTAC","All four"],
+ e:"DREAR (+24/+120) and DMAIN (+48/+96) are shown as collocated; DTAC and MCG are separate.",
+ s:"ISTAR part I – Command post composition"},
+{t:"cp", q:"Where does the COIC (current operations integration cell) sit in the 1 LTU DIV CP composition?",
+ o:["DTAC","DREAR","MCG","DMAIN"],
+ e:"DTAC contains COIC, LO’s C, JFCC, CUOPS, STRIKE, OPS team and IM.",
+ s:"ISTAR part I – Command post composition"},
+{t:"cp", q:"Which elements make up the DREAR in the 1 LTU DIV CP composition?",
+ o:["G4 BH, PERS, SUST, PROT, rear SMEs, INTEL G2X","COIC, LO’s cell, JFCC, CUOPS, STRIKE","COM, CG, INTEL, FSCOORD","COS, FIRES, PLANC, IACC, CIS"],
+ e:"DREAR: G4 BH, PERS, SUST, PROT, REAR SMEs, INTEL G2X – horizon +24/+120.",
+ s:"ISTAR part I – Command post composition"},
+{t:"cp", q:"Which are considerations for CP survivability (FM 6-0)?",
+ o:["Dispersion, size, redundancy, mobility, EM emissions and signatures","Tent colour, number of flags, vehicle markings and staff uniforms","Only the distance from the FLOT measured on the map","Only the number of guards, checkpoints and access badges"],
+ e:"CPs need to remain as small as possible and highly mobile; considerations include dispersion, size, redundancy, mobility, EM emissions and signatures.",
+ s:"COS brief – FP / CP survivability"},
+{t:"cp", q:"What is the difference between survivability and survivability operations?",
+ o:["Survivability is a capability; survivability operations are tasks that enhance it","They mean exactly the same thing in FM 6-0 and are used interchangeably","Survivability operations apply only to aviation units and their FARPs","Survivability is only an engineer task, not a command post issue"],
+ e:"Survivability refers to a quality or capability, while survivability operations are a specific group of tasks that enhance survivability.",
+ s:"COS brief – FP / CP survivability"},
+{t:"cp", q:"Division planning horizons (COS brief): which cell works 24–96 h?",
+ o:["FUOPS","PLANS","COIC / CUOPS","Assessment cell"],
+ e:"PLANS > 96 h; FUOPS 24–96 h; COIC/CUOPS 0–24 h.",
+ s:"1 LTU DIV COS brief – Planning horizons"},
+{t:"cp", q:"In the W5 table of the operations process, who leads EXECUTE and with what product?",
+ o:["G3 – in the TOC, < 24 h, Flash FRAGO","G5 – OPG/OPT, > 72 h, OPORD","G3/5 – DASM WG/WB, 72–24 h, Daily FRAGO","OPSA – Assess WG, through all, MOP/MOE"],
+ e:"PLAN – G5, > 72 h, OPG/OPT, OPORD. PREPARE – G3/5, 72–24 h, DASM WG/WB, Daily FRAGO. EXECUTE – G3, < 24 h, TOC, Flash FRAGO. ASSESS – OPSA, MOP/MOE.",
+ s:"1 LTU DIV COS brief – W5"},
+{t:"cp", q:"A battle rhythm is:",
+ o:["A routine cycle of command and staff activities synchronizing current and future ops","The order of march of the division HQ convoy when the CPs displace","The artillery firing schedule from H-hour to the end of the preparation","The daily duty roster, shift change times and PT plan of the HQ staff"],
+ e:"Battle rhythm – series of meetings, report requirements and activities; routine for staff interaction and CDR–staff interaction, synchronizes staff, facilitates planning and decision-making.",
+ s:"1 LTU DIV COS brief – Battle rhythm"},
+{t:"cp", q:"In the DIV HQ structure, CIMIC, PSYOPS, INFOACT and MPA sit under:",
+ o:["IACC (G9)","PROTECT","SUSTAIN (G4)","CIS (G6)"],
+ e:"IACC (G9): INFOACT, PSYOPS, CIMIC, MPA. PROTECT: MILENG, CBRN, AMD, MP, PERS RECOVERY, OPSEC.",
+ s:"1 LTU DIV COS brief – DIV HQ branches & cells"},
+{t:"cp", q:"In the DIV HQ structure, MILENG, CBRN, AMD, MP, personnel recovery and OPSEC sit under:",
+ o:["PROTECT","IACC (G9)","M&M (G3)","PLANC (G5)"],
+ e:"PROTECT cell: MILENG, CBRN, AMD, MP, PERS RECOVERY, OPSEC.",
+ s:"1 LTU DIV COS brief – DIV HQ branches & cells"},
+{t:"cp", q:"Which CP typically controls the division’s setting of conditions for brigades in the close fight?",
+ o:["The division tactical CP","The division rear CP","The DSA operations cell","The corps main CP"],
+ e:"Setting conditions for brigades in the close fight is typically controlled by the division tactical CP.",
+ s:"DIV CLOSE (Ltc. Buiva)"},
+{t:"cp", q:"According to the COS, resilient command and control at division depends on:",
+ o:["More than comms – shared understanding of intent, priorities, decision rights and risk","Only redundant radios, SATCOM links and a well-rehearsed PACE plan","Only keeping the MCP fixed in one protected location for the whole fight","Only the commander being present forward with the MCG at all times"],
+ e:"Subordinate commanders and CPs must understand the CDR’s intent, priorities, decision rights and acceptable risk to continue when comms are degraded.",
+ s:"1 LTU DIV COS brief – principle 15"},
+// ── Core functions & roles ──
+{t:"core", q:"Which of these is a division’s core function as a tactical headquarters (FM 3-94)?",
+ o:["Massing effects at decisive points","Setting national defence policy","Running theatre-level strategic logistics","Commanding NATO maritime forces"],
+ e:"Core functions: task-organizing, employing, integrating and synchronizing brigades and battalions; training and preparing for LSCO; conducting shaping operations in the DIV AO; massing effects at decisive points; employing joint capabilities; assuming directed Army, joint and multinational authorities and responsibilities.",
+ s:"1 LTU DIV COS brief – FM 3-94"},
+{t:"core", q:"Which of the following is NOT one of the division’s core functions as a tactical HQ?",
+ o:["Setting the national defence budget","Conducting shaping operations in the division AO","Employing joint capabilities","Training and preparing for large-scale combat operations"],
+ e:"The six core functions are about task-organizing and synchronizing brigades/battalions, training for LSCO, shaping in the AO, massing effects, employing joint capabilities, assuming directed authorities.",
+ s:"1 LTU DIV COS brief – FM 3-94"},
+{t:"core", q:"Complete the core function: “Task-organizing, employing, integrating and synchronizing …”",
+ o:["… brigades and battalions","… corps and field armies","… national ministries","… only logistics units"],
+ e:"First core function: task-organizing, employing, integrating and synchronizing brigades and battalions.",
+ s:"1 LTU DIV COS brief – FM 3-94"},
+{t:"core", q:"Complete the core function: “Assuming directed Army, joint and multinational …”",
+ o:["… authorities and responsibilities","… budgets and procurement contracts","… training areas and ranges","… strategic and political objectives"],
+ e:"Core function: assuming directed Army, joint, and multinational authorities and responsibilities.",
+ s:"1 LTU DIV COS brief – FM 3-94"},
+{t:"core", q:"Which four roles can an Army division perform (FM 3-94)?",
+ o:["Tactical HQ, ARFOR HQ, JFLCC, JTF HQ","Deep HQ, close HQ, rear HQ, support HQ","G2 HQ, G3 HQ, G4 HQ, G5 HQ","Heavy, medium, light and airborne HQ"],
+ e:"Four roles: tactical HQ, ARFOR HQ, JFLCC, JTF HQ. Primary role – tactical HQ.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"core", q:"What is the division’s PRIMARY role?",
+ o:["Tactical HQ commanding brigades","Joint task force (JTF) HQ","Theatre sustainment command","ARFOR headquarters"],
+ e:"The division’s primary role is to serve as a tactical HQ – higher HQ normally a corps, commanding brigades, conducting decisive action.",
+ s:"DIV OPS – FM 3-94"},
+{t:"core", q:"What remains the division’s primary PURPOSE?",
+ o:["Winning battles and engagements","Producing 40-slide PowerPoint decks","Peacetime administration","Host-nation support"],
+ e:"Winning battles and engagements remains the division’s primary purpose.",
+ s:"DIV OPS – FM 3-94"},
+{t:"core", q:"The division is the Army’s principal ___ formation during large-scale combat operations.",
+ o:["Tactical warfighting","Strategic planning","Training","Logistics"],
+ e:"The division is the Army’s principal tactical warfighting formation during LSCO.",
+ s:"COS brief; DIV CLOSE – FM 3-94"},
+{t:"core", q:"A division plans, organizes, commands and controls which types of land tactical activities (Bi-SC)?",
+ o:["Offensive, defensive, stability and enabling","Only offensive","Only defensive and delay","Strategic, operational and tactical"],
+ e:"Combined offensive, defensive, stability and enabling land tactical activities.",
+ s:"DIV OPS – Bi-SC 2020"},
+{t:"core", q:"The division must look in four directions at once. What does “FORWARD” ask?",
+ o:["What must we do now to create the conditions required 24, 48 and 72 hours from now?","What do my brigades need to win?","What are adjacent formations doing?","What do we need from higher, and what risk does higher assume?"],
+ e:"Down – what brigades need; Across – adjacent formations; Forward – conditions for 24/48/72 h; Up – what we need from higher and the risk higher assumes.",
+ s:"1 LTU DIV COS brief"},
+{t:"core", q:"The division must look in four directions. Which question belongs to “UP”?",
+ o:["What do we need from higher, and what risk does higher assume if not provided?","What do my brigades need from the division to win the current fight?","What must we do now to set the conditions needed 24, 48 and 72 h out?","How do we keep synchronization and mutual support with adjacent formations?"],
+ e:"Up – what do we need from our higher HQ, and what risk does higher assume if it is not provided?",
+ s:"1 LTU DIV COS brief"},
+{t:"core", q:"What is “the shift” from brigade to division thinking?",
+ o:["A brigade wins its fight; a division sets conditions for brigades to win and preserves itself for what’s next","A division fights the close battle itself, while its brigades only shape the deep area for it","A brigade plans 72–96 h ahead, while a division only looks at the next 12 h of the fight","Nothing changes – a division HQ is just a bigger brigade HQ with more staff officers"],
+ e:"The shift: a brigade is primarily focused on winning its fight; a division must create the conditions for its brigades to win while positioning and preserving the division for what comes next.",
+ s:"1 LTU DIV COS brief"},
+{t:"core", q:"Central idea of the COS brief: the division HQ must …",
+ o:["Create and preserve options before time, the enemy or the battlefield makes them","Centralize every tactical decision at division level to keep tight control","Wait for brigade reports before starting to plan the next operation","Avoid committing the reserve until the end state has been reached"],
+ e:"Central idea: create and preserve options for the commander and subordinate formations before time, the enemy or the battlefield makes them for you.",
+ s:"1 LTU DIV COS brief"},
+{t:"core", q:"How should the division treat its reserve (COS principle 11)?",
+ o:["As a commander option – know what problem it solves and commit it in time","As a pool of individual replacements for brigade losses during the fight","As a force that should never be committed so that it stays intact","As a sustainment asset to guard the DSA and the main supply routes"],
+ e:"The reserve’s value is not that it exists, but that the division understands what problem it is intended to solve and can commit it in time.",
+ s:"1 LTU DIV COS brief – principle 11"},
+{t:"core", q:"“Clarify authorities and decision rights” – which example does the COS give of a capability the division may have but not be authorized to employ?",
+ o:["Long-duration FASCAM","Organic mortars","Field kitchens","Unit medics"],
+ e:"Having a capability does not mean the division has authority to employ it – e.g. long-duration FASCAM. Understand authorities early so approval timelines don’t remove options.",
+ s:"1 LTU DIV COS brief – principle 10"},
+{t:"core", q:"When should the division forecast culmination?",
+ o:["Before a brigade reports it can no longer maintain tempo","Only after a brigade has culminated and reported it","Only at the end of the operation during the AAR","Never – culmination is only a brigade-level issue"],
+ e:"Forecast culmination before a brigade reports it can no longer maintain tempo; tactical success creates a period of exceptional vulnerability during consolidation.",
+ s:"1 LTU DIV COS brief – principle 12"},
+{t:"core", q:"Who described the division as “the smallest formation that is a complete orchestra of war and the largest in which every man can know you”?",
+ o:["Field Marshal William Slim","General George S. Patton","General Omar Bradley","Philip Hammond"],
+ e:"Field Marshal William Slim, Defeat Into Victory (1956).",
+ s:"COS brief; DIV CLOSE"},
+{t:"core", q:"What are the two types of defensive activities listed for the division?",
+ o:["Defence and delay","Raid and ambush","Exploitation and pursuit","Cordon and search"],
+ e:"Defensive activities: defence – defeat an enemy force; delay – trade space for time.",
+ s:"DIV OPS (maj. Gailius)"},
+{t:"core", q:"Which groupings does the division use in the defence?",
+ o:["Security element, main defence force, reserve","Assault force, support force, breach force","Find, fix, strike elements","Deep, close, rear brigades"],
+ e:"DIV defence groupings: security element (FEBA security, deceive, shape, facilitate covering force RPOL), main defence force (hold ground, local CATK, prevent penetration), reserve (counter-attack any breakthrough).",
+ s:"DIV OPS (maj. Gailius)"},
+{t:"core", q:"Which list shows the types of OFFENSIVE activities?",
+ o:["Attack, exploitation, pursuit, raid, ambush","Defence, delay, withdrawal, relief in place","Cordon & search, route control, demining","Screen, guard, cover, area security"],
+ e:"Offensive activities: attack, exploitation, pursuit, raid, ambush.",
+ s:"DIV OPS (maj. Gailius) – ATP-3.2.1.1"},
+{t:"core", q:"What is the purpose of division STABILITY operations?",
+ o:["Create conditions for transition to a legitimate civilian authority","Destroy remaining enemy forces in the deep area with long-range fires","Trade space for time in the security zone until the reserve arrives","Seize decisive terrain from enemy forces to deny them resources"],
+ e:"Stability: create conditions for transition to a legitimate civilian authority or a unified action partner acting as transitional authority.",
+ s:"DIV OPS (maj. Gailius) – FM 3-94"},
+{t:"core", q:"“The division is not the HQ, it is …”",
+ o:["… what this HQ can give to its MSUs – information and effects","… the number of staff officers in its branches","… the location and size of the main CP","… the length of its daily battle rhythm"],
+ e:"Division is not the HQ – it is what the HQ can give to MSUs: what information it can produce and provide and the effects it can create.",
+ s:"1 LTU DIV COS brief"}
 ];
 
-let current = 0;
-let userAnswers = new Array(QUESTIONS.length).fill(null).map(()=>[]);
-let answered = new Array(QUESTIONS.length).fill(false);
 
-const quizArea = document.getElementById('quizArea');
-const resultsArea = document.getElementById('resultsArea');
-const counter = document.getElementById('counter');
-const progressFill = document.getElementById('progressFill');
+(function(){
+  const $ = id => document.getElementById(id);
+  const show = id => ["start","quiz","results","studyList"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const escH = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  QUESTIONS.forEach((q, i) => q.id = i);
 
-function renderQuestion(){
-  const q = QUESTIONS[current];
-  const isMulti = !!q.multi;
-  counter.textContent = `QUESTION ${current+1} / ${QUESTIONS.length}`;
-  progressFill.style.width = `${(current/QUESTIONS.length)*100}%`;
+  // ---------- start screen ----------
+  const sel = new Set(Object.keys(TOPICS));
+  let nChoice = 20, mode = "practice", lastSettings = null;
+  const counts = {}; QUESTIONS.forEach(q => counts[q.t] = (counts[q.t] || 0) + 1);
 
-  const isAnswered = answered[current];
-  let html = `<div class="qnum">Q${current+1}${isMulti ? ' · select one or more' : ''}</div>`;
-  html += `<div class="qtext">${escapeHtml(q.q)}</div>`;
-  html += `<div class="options">`;
-  Object.entries(q.opts).forEach(([key,text])=>{
-    let cls = "opt";
-    const isSelected = userAnswers[current].includes(key);
-    if(isSelected && !isAnswered) cls += " selected";
-    if(isAnswered){
-      cls += " disabled";
-      const isCorrectOpt = q.correct.includes(key);
-      if(isCorrectOpt) cls += " correct";
-      else if(isSelected && !isCorrectOpt) cls += " incorrect";
-    }
-    html += `<button class="${cls}" data-key="${key}" ${isAnswered ? 'disabled' : ''}>
-      <span class="mark">${key}</span><span>${escapeHtml(text)}</span>
-    </button>`;
-  });
-  html += `</div>`;
-
-  html += `<div class="feedback ${isAnswered ? (isCorrectAnswer(current) ? 'ok' : 'bad') : ''}">`;
-  if(isAnswered){
-    html += isCorrectAnswer(current) ? "Correct." : `Incorrect. Correct answer: ${q.correct.join(', ')}.`;
+  function drawChips(){
+    $("chips").innerHTML = Object.entries(TOPICS).map(([k, v]) =>
+      `<div class="chip ${sel.has(k) ? "on" : ""}" data-k="${k}">${escH(v)} <span class="n">${counts[k] || 0}</span></div>`).join("");
+    const pool = QUESTIONS.filter(q => sel.has(q.t)).length;
+    $("poolInfo").textContent = pool ? `${pool} questions in the selected topics` : "Select at least one topic";
+    $("go").disabled = !pool;
   }
-  html += `</div>`;
+  $("chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return;
+    sel.has(c.dataset.k) ? sel.delete(c.dataset.k) : sel.add(c.dataset.k); drawChips(); });
+  $("allT").onclick = () => { Object.keys(TOPICS).forEach(k => sel.add(k)); drawChips(); };
+  $("noneT").onclick = () => { sel.clear(); drawChips(); };
 
-  html += `<div class="controls">`;
-  html += `<button class="ghost" id="prevBtn" ${current===0 ? 'style="visibility:hidden;"' : ''}>&larr; Back</button>`;
-  if(!isAnswered && isMulti){
-    html += `<button class="action" id="checkBtn" disabled>Check</button>`;
-  } else if(isAnswered){
-    html += `<button class="action" id="nextBtn">${current === QUESTIONS.length-1 ? 'Results' : 'Next →'}</button>`;
-  } else {
-    html += `<span></span>`;
+  const nOpts = [10, 20, 40, "All"];
+  $("segN").innerHTML = nOpts.map(n => `<button data-n="${n}" class="${n === nChoice ? "on" : ""}">${n}</button>`).join("");
+  $("segN").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    nChoice = b.dataset.n === "All" ? "All" : +b.dataset.n;
+    [...$("segN").children].forEach(x => x.classList.toggle("on", x === b)); });
+  $("segM").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    mode = b.dataset.m; [...$("segM").children].forEach(x => x.classList.toggle("on", x === b)); });
+
+  // ---------- quiz ----------
+  let run = null;
+  function startRun(list, m){
+    run = { items: list.map(q => ({ q, opts: shuffle(q.o.map((t, i) => ({ t, ok: i === 0 }))), pick: null })),
+            i: 0, mode: m, t0: Date.now() };
+    show("quiz"); drawQ();
   }
-  html += `</div>`;
+  $("go").onclick = () => {
+    const pool = shuffle(QUESTIONS.filter(q => sel.has(q.t)));
+    const n = nChoice === "All" ? pool.length : Math.min(nChoice, pool.length);
+    lastSettings = { topics: new Set(sel), n: nChoice, mode };
+    startRun(pool.slice(0, n), mode);
+  };
 
-  quizArea.innerHTML = html;
-  attachHandlers();
-}
-
-function isCorrectAnswer(idx){
-  const q = QUESTIONS[idx];
-  const sel = userAnswers[idx].slice().sort();
-  const cor = q.correct.slice().sort();
-  return sel.length === cor.length && sel.every((v,i)=>v===cor[i]);
-}
-
-function attachHandlers(){
-  const q = QUESTIONS[current];
-  const isMulti = !!q.multi;
-  const isAnswered = answered[current];
-
-  if(!isAnswered){
-    document.querySelectorAll('.opt').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const key = btn.dataset.key;
-        if(isMulti){
-          const idx = userAnswers[current].indexOf(key);
-          if(idx > -1) userAnswers[current].splice(idx,1);
-          else userAnswers[current].push(key);
-          renderQuestion();
-        } else {
-          userAnswers[current] = [key];
-          answered[current] = true;
-          renderQuestion();
-        }
-      });
-    });
-    if(isMulti){
-      const checkBtn = document.getElementById('checkBtn');
-      checkBtn.disabled = userAnswers[current].length === 0;
-      checkBtn.addEventListener('click', ()=>{
-        answered[current] = true;
-        renderQuestion();
-      });
-    }
-  } else {
-    const nextBtn = document.getElementById('nextBtn');
-    nextBtn.addEventListener('click', ()=>{
-      if(current === QUESTIONS.length-1){
-        showResults();
-      } else {
-        current++;
-        renderQuestion();
-      }
-    });
+  function drawQ(){
+    const it = run.items[run.i], total = run.items.length;
+    const done = run.items.filter(x => x.pick !== null);
+    const right = done.filter(x => x.opts[x.pick].ok).length;
+    $("qTopic").textContent = TOPICS[it.q.t];
+    $("qCount").textContent = `Question ${run.i + 1} / ${total}` + (run.mode === "practice" && done.length ? ` · ${right}/${done.length} correct` : "");
+    $("qProg").style.width = (run.i / total * 100) + "%";
+    $("qText").textContent = it.q.q;
+    $("qOpts").innerHTML = it.opts.map((o, k) =>
+      `<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${escH(o.t)}</span></button>`).join("");
+    $("qFb").innerHTML = "";
+    $("next").disabled = true;
+    $("next").textContent = run.i === total - 1 ? "Finish" : "Next →";
+    if (it.pick !== null) markQ();
   }
-  const prevBtn = document.getElementById('prevBtn');
-  if(prevBtn) prevBtn.addEventListener('click', ()=>{
-    if(current > 0){ current--; renderQuestion(); }
-  });
-}
-
-function showResults(){
-  progressFill.style.width = '100%';
-  counter.textContent = 'RESULTS';
-  quizArea.style.display = 'none';
-  resultsArea.style.display = 'block';
-
-  let correctCount = 0;
-  QUESTIONS.forEach((q,i)=>{ if(isCorrectAnswer(i)) correctCount++; });
-  const pct = Math.round((correctCount/QUESTIONS.length)*100);
-
-  let html = `<div class="score-headline">${correctCount} / ${QUESTIONS.length}</div>`;
-  html += `<div class="score-sub">${pct}% answered correctly</div>`;
-
-  QUESTIONS.forEach((q,i)=>{
-    const correct = isCorrectAnswer(i);
-    html += `<div class="review-item">`;
-    html += `<span class="tag ${correct ? 'ok':'bad'}">${correct ? 'CORRECT' : 'INCORRECT'}</span>`;
-    html += `<div class="rq">Q${i+1}. ${escapeHtml(q.q)}</div>`;
-    if(!correct){
-      const yourText = userAnswers[i].map(k=>`${k}: ${q.opts[k]}`).join(' | ') || '(not answered)';
-      html += `<div class="ra your-wrong">Your answer — ${escapeHtml(yourText)}</div>`;
-    }
-    const corText = q.correct.map(k=>`${k}: ${q.opts[k]}`).join(' | ');
-    html += `<div class="ra correct">Correct answer — ${escapeHtml(corText)}</div>`;
-    html += `</div>`;
+  function choose(k){
+    const it = run.items[run.i];
+    if (run.mode === "practice" && it.pick !== null) return;
+    it.pick = k;
+    if (run.mode === "practice") markQ();
+    else { [...$("qOpts").children].forEach((b, j) => b.classList.toggle("sel", j === k)); $("next").disabled = false; }
+  }
+  function markQ(){
+    const it = run.items[run.i], btns = [...$("qOpts").children];
+    btns.forEach((b, j) => { b.disabled = true;
+      if (it.opts[j].ok) b.classList.add("ok"); else if (j === it.pick) b.classList.add("bad"); });
+    const ok = it.opts[it.pick].ok;
+    $("qFb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "Correct." : "Not quite."}</b>${escH(it.q.e)}<span class="src">Source: ${escH(it.q.s)}</span></div>`;
+    $("next").disabled = false;
+    // keep count line fresh
+    const done = run.items.filter(x => x.pick !== null), right = done.filter(x => x.opts[x.pick].ok).length;
+    $("qCount").textContent = `Question ${run.i + 1} / ${run.items.length} · ${right}/${done.length} correct`;
+  }
+  $("qOpts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b && !b.disabled) choose(+b.dataset.k); });
+  $("next").onclick = () => { if ($("next").disabled) return;
+    if (run.i < run.items.length - 1) { run.i++; drawQ(); window.scrollTo({top:0}); } else finish(); };
+  $("quit").onclick = () => { run = null; show("start"); };
+  document.addEventListener("keydown", e => {
+    if ($("quiz").classList.contains("hidden") || !run) return;
+    const key = e.key.toLowerCase(); const map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+    if (key in map) { const b = $("qOpts").children[map[key]]; if (b && !b.disabled) choose(map[key]); }
+    else if (e.key === "Enter") { e.preventDefault(); $("next").click(); }
   });
 
-  html += `<div class="restart-row"><button class="action" id="restartBtn">Retry quiz</button></div>`;
-  resultsArea.innerHTML = html;
+  // ---------- results ----------
+  function finish(){
+    const items = run.items, total = items.length;
+    const right = items.filter(x => x.opts[x.pick].ok).length;
+    const pct = Math.round(right / total * 100);
+    const mins = Math.max(1, Math.round((Date.now() - run.t0) / 60000));
+    $("rPct").textContent = pct + "%";
+    $("rSub").textContent = `${right} of ${total} correct · ${mins} min`;
+    const by = {};
+    items.forEach(x => { const b = by[x.q.t] || (by[x.q.t] = { n: 0, r: 0 }); b.n++; if (x.opts[x.pick].ok) b.r++; });
+    $("rTopics").innerHTML = Object.keys(TOPICS).filter(k => by[k]).map(k => {
+      const p = Math.round(by[k].r / by[k].n * 100);
+      return `<div>${escH(TOPICS[k])}</div><div class="track"><i style="width:${p}%"></i></div><div class="pct">${by[k].r}/${by[k].n}</div>`; }).join("");
+    const wrong = items.filter(x => !x.opts[x.pick].ok);
+    $("retryWrong").classList.toggle("hidden", !wrong.length);
+    $("retryWrong").textContent = `Retry wrong answers (${wrong.length})`;
+    $("retryWrong").onclick = () => startRun(shuffle(wrong.map(x => x.q)), run.mode);
+    $("rRevTitle").textContent = wrong.length ? `Wrong answers (${wrong.length})` : "All correct – well done";
+    $("rRev").innerHTML = wrong.map(x => `<div class="rev"><div class="qq">${escH(x.q.q)}</div>
+        <div class="a-bad">${escH(x.opts[x.pick].t)}</div>
+        <div class="a-ok">✓ ${escH(x.q.o[0])}</div>
+        <div class="ex">${escH(x.q.e)}<span class="src">Source: ${escH(x.q.s)}</span></div></div>`).join("");
+    $("qProg").style.width = "100%";
+    show("results"); window.scrollTo({top:0});
+  }
+  $("again").onclick = () => {
+    const s = lastSettings || { topics: sel, n: nChoice, mode };
+    const pool = shuffle(QUESTIONS.filter(q => s.topics.has(q.t)));
+    startRun(pool.slice(0, s.n === "All" ? pool.length : Math.min(s.n, pool.length)), s.mode);
+  };
+  $("home").onclick = () => show("start");
 
-  document.getElementById('restartBtn').addEventListener('click', ()=>{
-    current = 0;
-    userAnswers = new Array(QUESTIONS.length).fill(null).map(()=>[]);
-    answered = new Array(QUESTIONS.length).fill(false);
-    resultsArea.style.display = 'none';
-    quizArea.style.display = 'block';
-    renderQuestion();
-  });
-}
+  // ---------- study list ----------
+  $("study").onclick = () => {
+    $("studyBody").innerHTML = Object.entries(TOPICS).map(([k, v]) => {
+      const qs = QUESTIONS.filter(q => q.t === k);
+      return `<details><summary>${escH(v)} (${qs.length})</summary>` + qs.map(q =>
+        `<div class="rev"><div class="qq">${escH(q.q)}</div><div class="a-ok">✓ ${escH(q.o[0])}</div>
+         <div class="ex">${escH(q.e)}<span class="src">Source: ${escH(q.s)}</span></div></div>`).join("") + `</details>`;
+    }).join("");
+    show("studyList"); window.scrollTo({top:0});
+  };
+  $("studyBack").onclick = () => show("start");
 
-function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-renderQuestion();
+  drawChips();
+})();
 </script>
 </body>
 </html>
